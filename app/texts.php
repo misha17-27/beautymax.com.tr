@@ -10,7 +10,8 @@ declare(strict_types=1);
 /** Human names of the page groups, in the order shown in the admin panel. */
 function text_groups(): array
 {
-    return [
+    // Labels are shown only in the admin panel, in its interface language.
+    $groups = [
         'index'               => ['Главная', '/'],
         'urunler'             => ['Продукция', '/urunler'],
         'katalog'             => ['Каталог', '/katalog'],
@@ -28,6 +29,13 @@ function text_groups(): array
         'product'             => ['Страница товара (общие тексты)', '/beautymax-fine'],
         '404'                 => ['Страница 404', '/404-test'],
     ];
+    if (function_exists('__')) {
+        foreach ($groups as &$g) {
+            $g[0] = __($g[0]);
+        }
+        unset($g);
+    }
+    return $groups;
 }
 
 /** Default texts: ['key' => ['g' => group, 'type' => text|attr|img, 'tag' => ..., 'value' => ...]]. */

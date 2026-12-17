@@ -54,13 +54,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var done = function () {
         btn.classList.add('copied');
         var old = btn.textContent;
-        btn.textContent = 'Скопировано';
+        btn.textContent = document.body.dataset.copied || 'Скопировано';
         setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1300);
       };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () { window.prompt('Скопируйте путь:', text); });
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt(document.body.dataset.copyPrompt || 'Скопируйте путь:', text); });
       } else {
-        window.prompt('Скопируйте путь:', text);
+        window.prompt(document.body.dataset.copyPrompt || 'Скопируйте путь:', text);
       }
     });
   });

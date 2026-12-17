@@ -7,17 +7,18 @@ declare(strict_types=1);
 
 function text_tag_label(string $tag): string
 {
-    static $map = [
-        'h1' => 'Заголовок H1', 'h2' => 'Заголовок H2', 'h3' => 'Заголовок H3', 'h4' => 'Подзаголовок',
-        'p' => 'Абзац', 'a' => 'Ссылка / кнопка', 'button' => 'Кнопка', 'li' => 'Пункт списка', 'label' => 'Подпись поля',
-        'option' => 'Вариант в списке', 'figcaption' => 'Подпись к картинке', 'small' => 'Мелкий текст', 'strong' => 'Выделенный текст',
-        'b' => 'Выделенный текст', 'em' => 'Курсив', 'span' => 'Текст', 'div' => 'Текст', 'dt' => 'Название', 'dd' => 'Значение',
-        'th' => 'Заголовок таблицы', 'td' => 'Ячейка таблицы', 'blockquote' => 'Цитата', 'legend' => 'Заголовок группы полей',
-        'text' => 'Подпись на карте', 'tspan' => 'Подпись на карте', 'title' => 'Подсказка', 'summary' => 'Заголовок раскрывающегося блока',
-        'img' => 'Картинка', 'img[alt]' => 'Описание картинки (alt, для SEO)', 'input[placeholder]' => 'Подсказка в поле',
-        'textarea[placeholder]' => 'Подсказка в поле', 'категория' => 'Категория товаров (фильтр)', 'nav' => 'Меню', 'main' => 'Текст',
+    static $map = null;
+    $map ??= [
+        'h1' => __('Заголовок H1'), 'h2' => __('Заголовок H2'), 'h3' => __('Заголовок H3'), 'h4' => __('Подзаголовок'),
+        'p' => __('Абзац'), 'a' => __('Ссылка / кнопка'), 'button' => __('Кнопка'), 'li' => __('Пункт списка'), 'label' => __('Подпись поля'),
+        'option' => __('Вариант в списке'), 'figcaption' => __('Подпись к картинке'), 'small' => __('Мелкий текст'), 'strong' => __('Выделенный текст'),
+        'b' => __('Выделенный текст'), 'em' => __('Курсив'), 'span' => __('Текст'), 'div' => __('Текст'), 'dt' => __('Название'), 'dd' => __('Значение'),
+        'th' => __('Заголовок таблицы'), 'td' => __('Ячейка таблицы'), 'blockquote' => __('Цитата'), 'legend' => __('Заголовок группы полей'),
+        'text' => __('Подпись на карте'), 'tspan' => __('Подпись на карте'), 'title' => __('Подсказка'), 'summary' => __('Заголовок раскрывающегося блока'),
+        'img' => __('Картинка'), 'img[alt]' => __('Описание картинки (alt, для SEO)'), 'input[placeholder]' => __('Подсказка в поле'),
+        'textarea[placeholder]' => __('Подсказка в поле'), 'категория' => __('Категория товаров (фильтр)'), 'nav' => __('Меню'), 'main' => __('Текст'),
     ];
-    return $map[$tag] ?? 'Текст';
+    return $map[$tag] ?? __('Текст');
 }
 
 function admin_texts(): void
@@ -71,7 +72,7 @@ function admin_texts(): void
                 } elseif (isset($vals[$key]) && is_string($vals[$key])) {
                     $path = clean_str($vals[$key], 300);
                     if ($path !== '' && !is_safe_image_path($path)) {
-                        $errors[] = 'Неверный путь к картинке: «' . $path . '». Скопируйте путь в разделе «Изображения».';
+                        $errors[] = __('Неверный путь к картинке: «{path}». Скопируйте путь в разделе «Изображения».', ['{path}' => $path]);
                         continue;
                     }
                 }
@@ -95,7 +96,7 @@ function admin_texts(): void
         foreach ($errors as $err) {
             flash('error', $err);
         }
-        flash('ok', $changed ? "Сохранено изменений: $changed." : 'Изменений нет.');
+        flash('ok', $changed ? __('Сохранено изменений: {n}.', ['{n}' => $changed]) : __('Изменений нет.'));
         admin_redirect('texts', ['group' => $group, 'lang' => $lang]);
     }
 
@@ -115,7 +116,7 @@ function admin_texts(): void
             'az' => $lang !== $base && $item['type'] !== 'img' ? text_value($key, $base) : null];
     }
     admin_view('texts', [
-        'title' => 'Тексты сайта', 'groups' => $groups, 'group' => $group, 'rows' => $rows, 'lang' => $lang,
+        'title' => __('Тексты сайта'), 'groups' => $groups, 'group' => $group, 'rows' => $rows, 'lang' => $lang,
         'counts' => $counts, 'changedCounts' => $changedCounts,
     ]);
 }
@@ -141,10 +142,10 @@ function media_store(array $file, bool $imagesOnly = false): array
     $url = $cfg['media_url'];
     $name = (string) ($file['name'] ?? '');
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_INI_SIZE || ($file['error'] ?? 0) === UPLOAD_ERR_FORM_SIZE) {
-        return ['error' => 'Файл «' . $name . '» больше, чем разрешает сервер (upload_max_filesize).'];
+        return ['error' => __('Файл «{name}» больше, чем разрешает сервер (upload_max_filesize).', ['{name}' => $name])];
     }
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file((string) $file['tmp_name'])) {
-        return ['error' => 'Не удалось загрузить файл «' . $name . '».'];
+        return ['error' => __('Не удалось загрузить файл «{name}».', ['{name}' => $name])];
     }
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
     $prefix = media_name_prefix($name);
@@ -158,20 +159,22 @@ function media_store(array $file, bool $imagesOnly = false): array
     if ($mime === 'image/gif') {
         $info = @getimagesize($file['tmp_name']);
         if (!$info || $info[2] !== IMAGETYPE_GIF || $file['size'] > $cfg['upload_max_bytes']) {
-            return ['error' => 'GIF повреждён или больше ' . round($cfg['upload_max_bytes'] / 1048576) . ' МБ.'];
+            return ['error' => __('GIF повреждён или больше {mb} МБ.', ['{mb}' => round($cfg['upload_max_bytes'] / 1048576)])];
         }
         $ext = 'gif';
     } elseif (!$imagesOnly && in_array($mime, ['video/mp4', 'video/webm'], true)) {
         if ($file['size'] > $cfg['media_max_bytes']) {
-            return ['error' => 'Видео больше ' . round($cfg['media_max_bytes'] / 1048576) . ' МБ.'];
+            return ['error' => __('Видео больше {mb} МБ.', ['{mb}' => round($cfg['media_max_bytes'] / 1048576)])];
         }
         $ext = $mime === 'video/mp4' ? 'mp4' : 'webm';
     } else {
-        return ['error' => 'Файл «' . $name . '»: допустимы ' . ($imagesOnly ? 'JPG, PNG, WEBP и GIF.' : 'JPG, PNG, WEBP, GIF, MP4 и WEBM.')];
+        return ['error' => $imagesOnly
+            ? __('Файл «{name}»: допустимы JPG, PNG, WEBP и GIF.', ['{name}' => $name])
+            : __('Файл «{name}»: допустимы JPG, PNG, WEBP, GIF, MP4 и WEBM.', ['{name}' => $name])];
     }
     $target = $dir . '/' . $prefix . '-' . bin2hex(random_bytes(3)) . '.' . $ext;
     if (!move_uploaded_file($file['tmp_name'], $target)) {
-        return ['error' => 'Не удалось сохранить файл.'];
+        return ['error' => __('Не удалось сохранить файл.')];
     }
     @chmod($target, 0644);
     return ['path' => rtrim($url, '/') . '/' . basename($target)];
@@ -198,13 +201,13 @@ function media_usage(string $path): array
     $like = '%' . $path . '%';
     $st = db()->prepare('SELECT COUNT(*) FROM texts WHERE value = ?');
     $st->execute([$path]);
-    if ($st->fetchColumn()) $where[] = 'Тексты сайта';
+    if ($st->fetchColumn()) $where[] = __('Тексты сайта');
     $st = db()->prepare('SELECT COUNT(*) FROM pages WHERE content LIKE ?');
     $st->execute([$like]);
-    if ($st->fetchColumn()) $where[] = 'Страницы';
+    if ($st->fetchColumn()) $where[] = __('Страницы');
     $st = db()->prepare('SELECT COUNT(*) FROM products WHERE img_front = ? OR img_back = ? OR img_card = ? OR description LIKE ?');
     $st->execute([$path, $path, $path, $like]);
-    if ($st->fetchColumn()) $where[] = 'Товары';
+    if ($st->fetchColumn()) $where[] = __('Товары');
     return $where;
 }
 
@@ -212,7 +215,7 @@ function admin_media(): void
 {
     $cfg = $GLOBALS['config'];
     admin_view('media', [
-        'title' => 'Изображения',
+        'title' => __('Изображения'),
         'uploaded' => media_list($cfg['media_dir'], $cfg['media_url']),
         'productImgs' => media_list($cfg['upload_dir'], $cfg['upload_url']),
         'theme' => media_list(PUBLIC_PATH . '/assets', '/assets', 'webp|png|jpe?g|gif|svg'),
@@ -235,12 +238,12 @@ function admin_media_upload(): void
                 isset($res['error']) ? flash('error', $res['error']) : $ok++;
             }
         } elseif (empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
-            flash('error', 'Файлы слишком большие для настроек сервера (post_max_size).');
+            flash('error', __('Файлы слишком большие для настроек сервера (post_max_size).'));
         }
         if ($ok) {
-            flash('ok', "Загружено файлов: $ok. Нажмите на путь под картинкой, чтобы скопировать его.");
+            flash('ok', __('Загружено файлов: {n}. Нажмите на путь под картинкой, чтобы скопировать его.', ['{n}' => $ok]));
         } elseif (!isset($_SESSION['flash'])) {
-            flash('error', 'Выберите файл для загрузки.');
+            flash('error', __('Выберите файл для загрузки.'));
         }
     }
     admin_redirect('media');
@@ -254,12 +257,12 @@ function admin_media_delete(): void
         $file = $cfg['media_dir'] . '/' . $base;
         $path = rtrim($cfg['media_url'], '/') . '/' . $base;
         if ($base === '' || $base[0] === '.' || !is_file($file)) {
-            flash('error', 'Файл не найден.');
+            flash('error', __('Файл не найден.'));
         } elseif ($used = media_usage($path)) {
-            flash('error', 'Файл используется на сайте (' . implode(', ', $used) . '). Сначала замените его там.');
+            flash('error', __('Файл используется на сайте ({where}). Сначала замените его там.', ['{where}' => implode(', ', $used)]));
         } else {
             @unlink($file);
-            flash('ok', 'Файл удалён.');
+            flash('ok', __('Файл удалён.'));
         }
     }
     admin_redirect('media');
@@ -290,22 +293,22 @@ function admin_contacts(): void
             $in[$k] = clean_str($_POST[$k] ?? '', str_starts_with($k, 'wa_text') ? 500 : 255);
         }
         $in['wa_number'] = preg_replace('/\D+/', '', $in['wa_number']);
-        if (!preg_match('/^\+?[\d\s()-]{7,20}$/', $in['phone'])) $errors[] = 'Телефон указан неверно.';
-        if (strlen($in['wa_number']) < 8) $errors[] = 'Номер WhatsApp — только цифры с кодом страны (например 994555448080).';
-        if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'E-mail указан неверно.';
-        if ($in['address'] === '') $errors[] = 'Укажите адрес.';
-        if ($in['maps_url'] !== '' && !preg_match('#^https://#', $in['maps_url'])) $errors[] = 'Ссылка на карту должна начинаться с https://';
+        if (!preg_match('/^\+?[\d\s()-]{7,20}$/', $in['phone'])) $errors[] = __('Телефон указан неверно.');
+        if (strlen($in['wa_number']) < 8) $errors[] = __('Номер WhatsApp — только цифры с кодом страны (например 994555448080).');
+        if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) $errors[] = __('E-mail указан неверно.');
+        if ($in['address'] === '') $errors[] = __('Укажите адрес.');
+        if ($in['maps_url'] !== '' && !preg_match('#^https://#', $in['maps_url'])) $errors[] = __('Ссылка на карту должна начинаться с https://');
         foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'youtube' => 'YouTube'] as $k => $label) {
             if ($in[$k] !== '' && (!filter_var($in[$k], FILTER_VALIDATE_URL) || !preg_match('#^https://#', $in[$k]))) {
-                $errors[] = "Ссылка на $label должна быть полным адресом, начинающимся с https://";
+                $errors[] = __('Ссылка на {network} должна быть полным адресом, начинающимся с https://', ['{network}' => $label]);
             }
         }
         $values = array_replace($values, $in);
         if (!$errors) {
             settings_save($in);
-            flash('ok', 'Контакты сохранены. Они уже обновились на всех страницах сайта.');
+            flash('ok', __('Контакты сохранены. Они уже обновились на всех страницах сайта.'));
             admin_redirect('contacts');
         }
     }
-    admin_view('contacts', ['title' => 'Контакты и соцсети', 'values' => $values, 'errors' => $errors]);
+    admin_view('contacts', ['title' => __('Контакты и соцсети'), 'values' => $values, 'errors' => $errors]);
 }

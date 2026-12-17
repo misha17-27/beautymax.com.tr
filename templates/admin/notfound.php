@@ -1,1 +1,1 @@
-<div class="card"><p><?= e($message ?? 'Такого раздела нет.') ?> <a href="<?= e(admin_url()) ?>">Вернуться к обзору</a>.</p></div>
+<div class="card"><p><?= e($message ?? __('Такого раздела нет.')) ?> <a href="<?= e(admin_url()) ?>"><?= e(__('Вернуться к обзору')) ?></a>.</p></div>

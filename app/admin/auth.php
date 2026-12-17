@@ -56,7 +56,7 @@ function admin_user(): ?array
 
 function admin_roles(): array
 {
-    return ['admin' => 'Администратор', 'editor' => 'Редактор'];
+    return ['admin' => __('Администратор'), 'editor' => __('Редактор')];
 }
 
 function admin_is_admin(): bool
@@ -91,10 +91,10 @@ function login_record(string $email, bool $success): void
 function admin_attempt_login(string $email, string $password, bool $skipCaptcha = false): ?string
 {
     if (login_blocked()) {
-        return 'Слишком много неудачных попыток. Попробуйте через 15 минут.';
+        return __('Слишком много неудачных попыток. Попробуйте через 15 минут.');
     }
     if (!$skipCaptcha && turnstile_enabled() && !turnstile_verify((string) ($_POST['cf-turnstile-response'] ?? ''))) {
-        return 'Подтвердите, что вы не робот, и попробуйте снова.';
+        return __('Подтвердите, что вы не робот, и попробуйте снова.');
     }
     $st = db()->prepare('SELECT id, password_hash, is_active, session_epoch FROM users WHERE email = ?');
     $st->execute([mb_strtolower(trim($email))]);
@@ -105,7 +105,7 @@ function admin_attempt_login(string $email, string $password, bool $skipCaptcha 
     login_record($email, (bool) $ok);
     if (!$ok) {
         usleep(random_int(200000, 500000));
-        return 'Неверный e-mail или пароль.';
+        return __('Неверный e-mail или пароль.');
     }
     if (password_needs_rehash($row['password_hash'], PASSWORD_DEFAULT)) {
         db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($password, PASSWORD_DEFAULT), $row['id']]);
@@ -141,10 +141,10 @@ function user_bump_epoch(int $id): void
 function password_problem(string $password): ?string
 {
     if (mb_strlen($password) < 10) {
-        return 'Пароль должен быть не короче 10 символов.';
+        return __('Пароль должен быть не короче 10 символов.');
     }
     if (!preg_match('/[a-zа-я]/iu', $password) || !preg_match('/\d/', $password)) {
-        return 'Пароль должен содержать буквы и цифры.';
+        return __('Пароль должен содержать буквы и цифры.');
     }
     return null;
 }
@@ -169,6 +169,6 @@ function csrf_check(): void
     $sent = (string) ($_POST['_csrf'] ?? '');
     if ($sent === '' || !hash_equals(csrf_token(), $sent)) {
         http_response_code(419);
-        exit('Сессия устарела. Обновите страницу и попробуйте снова.');
+        exit(__('Сессия устарела. Обновите страницу и попробуйте снова.'));
     }
 }

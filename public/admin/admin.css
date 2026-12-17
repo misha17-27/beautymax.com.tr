@@ -230,3 +230,12 @@ dl.kv dd{margin:0;white-space:pre-wrap;word-break:break-word}
 .lang-tabs a:hover{border-color:var(--gold,#c9a45c)}
 .lang-tabs a.on{background:var(--navy,#0b1528);border-color:var(--navy,#0b1528);color:#fff}
 .small-head{margin:14px 0 8px;font-size:.95rem;display:flex;align-items:center;gap:8px}
+
+/* Interface language switcher (RU / EN / AZ) */
+.ui-lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line,#dfe3ea);border-radius:999px;background:#fff}
+.ui-lang a{display:inline-grid;place-items:center;min-width:38px;height:32px;padding:0 10px;border-radius:999px;color:#5b6577;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-decoration:none;transition:background .15s,color .15s}
+.ui-lang a:hover{color:var(--navy,#0b1528);background:#f1f3f7}
+.ui-lang a.on{background:var(--navy,#0b1528);color:#fff}
+.ui-lang a:focus-visible{outline:2px solid var(--gold,#c9a45c);outline-offset:2px}
+.auth .ui-lang{position:absolute;top:18px;right:18px}
+@media(max-width:560px){.head-actions .ui-lang a{min-width:32px;height:28px;padding:0 7px;font-size:.72rem}}

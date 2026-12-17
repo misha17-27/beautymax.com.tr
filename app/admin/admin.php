@@ -50,10 +50,10 @@ function admin_lang(): string
 /** AZ / RU / EN tabs that keep the other query parameters of the page. */
 function admin_lang_tabs(string $section, array $params, string $current, string $note = ''): string
 {
-    $out = '<div class="lang-tabs" role="group" aria-label="Язык"><span class="muted small">Язык:</span>';
+    $out = '<div class="lang-tabs" role="group" aria-label="' . e(__('Язык')) . '"><span class="muted small">' . e(__('Язык:')) . '</span>';
     foreach (languages() as $code => $l) {
         $out .= '<a href="' . e(admin_url($section, ['lang' => $code] + $params)) . '"' . ($code === $current ? ' class="on" aria-current="true"' : '')
-            . ' title="' . e($l['admin']) . '">' . e($l['code']) . '</a>';
+            . ' title="' . e(__($l['admin'])) . '">' . e($l['code']) . '</a>';
     }
     if ($note !== '') {
         $out .= '<span class="muted small">' . e($note) . '</span>';
@@ -117,12 +117,12 @@ function admin_dispatch(string $section): void
     [$handler, $role] = $routes[$section] ?? [null, null];
     if ($handler === null) {
         http_response_code(404);
-        admin_view('notfound', ['title' => 'Раздел не найден', 'message' => 'Такого раздела нет.']);
+        admin_view('notfound', ['title' => __('Раздел не найден'), 'message' => __('Такого раздела нет.')]);
         return;
     }
     if ($role === 'admin' && !admin_is_admin()) {
         http_response_code(403);
-        admin_view('notfound', ['title' => 'Нет доступа', 'message' => 'Этот раздел доступен только администраторам.']);
+        admin_view('notfound', ['title' => __('Нет доступа'), 'message' => __('Этот раздел доступен только администраторам.')]);
         return;
     }
     $handler();
@@ -148,9 +148,9 @@ function admin_setup(): void
         $name = clean_str($_POST['name'] ?? '', 100);
         $pass = (string) ($_POST['password'] ?? '');
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $error = 'Введите корректный e-mail.';
+            $error = __('Введите корректный e-mail.');
         } elseif ($pass !== (string) ($_POST['password2'] ?? '')) {
-            $error = 'Пароли не совпадают.';
+            $error = __('Пароли не совпадают.');
         } else {
             $error = password_problem($pass);
         }
@@ -158,11 +158,11 @@ function admin_setup(): void
             db()->prepare("INSERT INTO users(email, name, password_hash, role) VALUES(?,?,?,'admin')")
                 ->execute([$email, $name, password_hash($pass, PASSWORD_DEFAULT)]);
             admin_attempt_login($email, $pass, true);
-            flash('ok', 'Администратор создан. Добро пожаловать!');
+            flash('ok', __('Администратор создан. Добро пожаловать!'));
             admin_redirect('dashboard');
         }
     }
-    admin_view('setup', ['error' => $error, 'email' => $email, 'title' => 'Первичная настройка'], false);
+    admin_view('setup', ['error' => $error, 'email' => $email, 'title' => __('Первичная настройка')], false);
 }
 
 function admin_login(): void
@@ -180,7 +180,7 @@ function admin_login(): void
             admin_redirect('dashboard');
         }
     }
-    admin_view('login', ['error' => $error, 'email' => $email, 'title' => 'Вход'], false);
+    admin_view('login', ['error' => $error, 'email' => $email, 'title' => __('Вход')], false);
 }
 
 function admin_do_logout(): void
@@ -205,19 +205,19 @@ function admin_dashboard(): void
     $latest = db()->query('SELECT * FROM requests ORDER BY id DESC LIMIT 6')->fetchAll();
     $warnings = [];
     if (!is_https()) {
-        $warnings[] = 'Сайт открыт без HTTPS. После установки SSL включите перенаправление на HTTPS в public/.htaccess.';
+        $warnings[] = __('Сайт открыт без HTTPS. После установки SSL включите перенаправление на HTTPS в public/.htaccess.');
     }
     if (!is_writable($GLOBALS['config']['upload_dir'])) {
-        $warnings[] = 'Папка public/uploads/products недоступна для записи — загрузка изображений не будет работать.';
+        $warnings[] = __('Папка public/uploads/products недоступна для записи — загрузка изображений не будет работать.');
     }
-    admin_view('dashboard', ['title' => 'Обзор', 'stats' => $stats, 'latest' => $latest, 'warnings' => $warnings]);
+    admin_view('dashboard', ['title' => __('Обзор'),'stats' => $stats, 'latest' => $latest, 'warnings' => $warnings]);
 }
 
 /* -------------------------------------------------------------- products */
 
 function admin_products(): void
 {
-    admin_view('products', ['title' => 'Товары', 'products' => products(true)]);
+    admin_view('products', ['title' => __('Товары'),'products' => products(true)]);
 }
 
 function reserved_slugs(): array
@@ -273,7 +273,7 @@ function admin_product_edit(): void
         $st->execute([$id]);
         $row = $st->fetch();
         if (!$row) {
-            flash('error', 'Товар не найден.');
+            flash('error', __('Товар не найден.'));
             admin_redirect('products');
         }
         $product = product_decode($row, default_lang());
@@ -301,7 +301,7 @@ function admin_product_edit(): void
         $form['is_active'] = isset($_POST['is_active']) ? 1 : 0;
 
         if ($form['name'] === '') {
-            $errors[] = 'Укажите название товара.';
+            $errors[] = __('Укажите название товара.');
         }
         $slug = slugify(clean_str($_POST['slug'] ?? '', 80));
         if ($slug === '') {
@@ -309,14 +309,14 @@ function admin_product_edit(): void
         }
         $form['slug'] = $slug;
         if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $slug) || strlen($slug) > 80) {
-            $errors[] = 'Адрес страницы (slug) может содержать только латинские буквы, цифры и дефисы.';
+            $errors[] = __('Адрес страницы (slug) может содержать только латинские буквы, цифры и дефисы.');
         } elseif (in_array($slug, reserved_slugs(), true)) {
-            $errors[] = 'Этот адрес занят страницей сайта. Выберите другой.';
+            $errors[] = __('Этот адрес занят страницей сайта. Выберите другой.');
         } else {
             $st = db()->prepare('SELECT id FROM products WHERE slug = ? AND id != ?');
             $st->execute([$slug, $id ?? 0]);
             if ($st->fetch()) {
-                $errors[] = 'Товар с таким адресом уже существует.';
+                $errors[] = __('Товар с таким адресом уже существует.');
             }
         }
 
@@ -338,7 +338,7 @@ function admin_product_edit(): void
             $newFiles['img_card'] = '';
         }
         if ($form['img_front'] === '' && empty($newFiles['img_front'])) {
-            $errors[] = 'Загрузите основное фото товара (лицевая сторона).';
+            $errors[] = __('Загрузите основное фото товара (лицевая сторона).');
         }
 
         if ($errors) {
@@ -356,12 +356,12 @@ function admin_product_edit(): void
             $save['specs'] = json_encode($form['specs'], JSON_UNESCAPED_UNICODE);
             $save['brief_facts'] = json_encode($form['brief_facts'], JSON_UNESCAPED_UNICODE);
             $id = product_save($save, $id);
-            flash('ok', 'Товар сохранён.');
+            flash('ok', __('Товар сохранён.'));
             admin_redirect('product_edit', ['id' => $id]);
         }
     }
     admin_view('product_form', [
-        'title' => $product ? 'Товар: ' . $product['name'] : 'Новый товар',
+        'title' => $product ? __('Товар: {name}', ['{name}' => $product['name']]) : __('Новый товар'),
         'form' => $form, 'id' => $id, 'errors' => $errors,
     ]);
 }
@@ -373,7 +373,7 @@ function admin_product_translate(int $id, string $lang): void
     $st->execute([$id]);
     $row = $st->fetch();
     if (!$row) {
-        flash('error', 'Товар не найден.');
+        flash('error', __('Товар не найден.'));
         admin_redirect('products');
     }
     $base = product_decode($row, default_lang());
@@ -392,10 +392,10 @@ function admin_product_translate(int $id, string $lang): void
         db()->prepare('INSERT INTO product_translations(product_id, lang, data, updated_at) VALUES(?,?,?,CURRENT_TIMESTAMP)
             ON CONFLICT(product_id, lang) DO UPDATE SET data = excluded.data, updated_at = CURRENT_TIMESTAMP')
             ->execute([$id, $lang, json_encode($form, JSON_UNESCAPED_UNICODE)]);
-        flash('ok', 'Перевод сохранён (' . languages()[$lang]['code'] . ').');
+        flash('ok', __('Перевод сохранён ({lang}).', ['{lang}' => languages()[$lang]['code']]));
         admin_redirect('product_edit', ['id' => $id, 'lang' => $lang]);
     }
-    admin_view('product_i18n_form', ['title' => 'Товар: ' . $base['name'] . ' — ' . languages()[$lang]['code'],
+    admin_view('product_i18n_form', ['title' => __('Товар: {name}', ['{name}' => $base['name']]) . ' — ' . languages()[$lang]['code'],
         'form' => $form, 'base' => $base, 'id' => $id, 'lang' => $lang]);
 }
 
@@ -412,7 +412,7 @@ function admin_product_delete(): void
         foreach ($row as $path) {
             delete_uploaded((string) $path);
         }
-        flash('ok', 'Товар удалён.');
+        flash('ok', __('Товар удалён.'));
     }
     admin_redirect('products');
 }
@@ -421,7 +421,7 @@ function admin_product_toggle(): void
 {
     if (is_post()) {
         db()->prepare('UPDATE products SET is_active = 1 - is_active, updated_at = CURRENT_TIMESTAMP WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
-        flash('ok', 'Видимость товара изменена.');
+        flash('ok', __('Видимость товара изменена.'));
     }
     admin_redirect('products');
 }
@@ -436,16 +436,16 @@ function admin_upload_image(array $file, ?string $dir = null, ?string $url = nul
     $dir ??= $cfg['upload_dir'];
     $url ??= $cfg['upload_url'];
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
-        return ['error' => 'Не удалось загрузить файл ' . e($file['name'] ?? '') . '.'];
+        return ['error' => __('Не удалось загрузить файл {name}.', ['{name}' => e($file['name'] ?? '')])];
     }
     if ($file['size'] > $cfg['upload_max_bytes']) {
-        return ['error' => 'Файл слишком большой (максимум ' . round($cfg['upload_max_bytes'] / 1048576) . ' МБ).'];
+        return ['error' => __('Файл слишком большой (максимум {mb} МБ).', ['{mb}' => round($cfg['upload_max_bytes'] / 1048576)])];
     }
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
     $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
     $info = @getimagesize($file['tmp_name']);
     if (!isset($allowed[$mime]) || !$info || $info[0] < 50 || $info[1] < 50 || $info[0] > 8000 || $info[1] > 8000) {
-        return ['error' => 'Допустимы только изображения JPG, PNG или WEBP.'];
+        return ['error' => __('Допустимы только изображения JPG, PNG или WEBP.')];
     }
     if (!is_dir($dir)) {
         mkdir($dir, 0755, true);
@@ -455,7 +455,7 @@ function admin_upload_image(array $file, ?string $dir = null, ?string $url = nul
     if (function_exists('imagecreatefromstring') && function_exists('imagewebp')) {
         $img = @imagecreatefromstring((string) file_get_contents($file['tmp_name']));
         if ($img === false) {
-            return ['error' => 'Изображение повреждено.'];
+            return ['error' => __('Изображение повреждено.')];
         }
         $w = imagesx($img);
         $h = imagesy($img);
@@ -481,7 +481,7 @@ function admin_upload_image(array $file, ?string $dir = null, ?string $url = nul
         $ext = $allowed[$mime];
         $target = "$dir/$name.$ext";
         if (!move_uploaded_file($file['tmp_name'], $target)) {
-            return ['error' => 'Не удалось сохранить файл.'];
+            return ['error' => __('Не удалось сохранить файл.')];
         }
     }
     @chmod($target, 0644);
@@ -506,7 +506,7 @@ function delete_uploaded(string $path): void
 function admin_pages(): void
 {
     $pages = db()->query('SELECT slug, title, meta_description, editable, updated_at FROM pages ORDER BY editable DESC, slug')->fetchAll();
-    admin_view('pages', ['title' => 'Страницы', 'pages' => $pages, 'groups' => text_groups()]);
+    admin_view('pages', ['title' => __('Страницы'),'pages' => $pages, 'groups' => text_groups()]);
 }
 
 /** Removes scripts, event handlers and javascript: URLs from admin HTML. */
@@ -525,7 +525,7 @@ function admin_page_edit(): void
     $lang = admin_lang();
     $base = page_get($slug, default_lang());
     if (!$base) {
-        flash('error', 'Страница не найдена.');
+        flash('error', __('Страница не найдена.'));
         admin_redirect('pages');
     }
     $isBase = $lang === default_lang();
@@ -536,7 +536,7 @@ function admin_page_edit(): void
         $page['title'] = clean_str($_POST['title'] ?? '', 160);
         $page['meta_description'] = clean_str($_POST['meta_description'] ?? '', 320);
         if ($isBase && $page['title'] === '') {
-            $errors[] = 'Заголовок (title) не может быть пустым.';
+            $errors[] = __('Заголовок (title) не может быть пустым.');
         }
         if ($page['editable']) {
             $raw = is_string($_POST['content'] ?? null) ? $_POST['content'] : '';
@@ -552,11 +552,11 @@ function admin_page_edit(): void
                     content = excluded.content, updated_at = CURRENT_TIMESTAMP')
                     ->execute([$slug, $lang, $page['title'], $page['meta_description'], $page['editable'] ? $page['content'] : null]);
             }
-            flash('ok', 'Страница сохранена (' . languages()[$lang]['code'] . ').');
+            flash('ok', __('Страница сохранена ({lang}).', ['{lang}' => languages()[$lang]['code']]));
             admin_redirect('page_edit', ['slug' => $slug, 'lang' => $lang]);
         }
     }
-    admin_view('page_form', ['title' => 'Страница: ' . (text_groups()[$slug][0] ?? $slug), 'page' => $page, 'base' => $base,
+    admin_view('page_form', ['title' => __('Страница: {name}', ['{name}' => text_groups()[$slug][0] ?? $slug]),'page' => $page, 'base' => $base,
         'lang' => $lang, 'errors' => $errors]);
 }
 
@@ -578,7 +578,7 @@ function admin_requests(): void
     $total = (int) $st->fetchColumn();
     $st = db()->prepare('SELECT * FROM requests' . $sqlWhere . ' ORDER BY id DESC LIMIT ' . $per . ' OFFSET ' . (($page - 1) * $per));
     $st->execute($args);
-    admin_view('requests', ['title' => 'Заявки с сайта', 'rows' => $st->fetchAll(), 'status' => $status, 'type' => $type,
+    admin_view('requests', ['title' => __('Заявки с сайта'),'rows' => $st->fetchAll(), 'status' => $status, 'type' => $type,
         'page' => $page, 'pages' => max(1, (int) ceil($total / $per)), 'total' => $total,
         'all' => (int) db()->query('SELECT COUNT(*) FROM requests')->fetchColumn(),
         'unread' => (int) db()->query("SELECT COUNT(*) FROM requests WHERE status = 'new'")->fetchColumn()]);
@@ -605,7 +605,7 @@ function admin_requests_read_all(): void
 {
     if (is_post()) {
         $n = db()->exec("UPDATE requests SET status = 'done' WHERE status = 'new'");
-        flash('ok', $n ? "Отмечено прочитанными: $n." : 'Новых заявок нет.');
+        flash('ok', $n ? __('Отмечено прочитанными: {n}.', ['{n}' => $n]) : __('Новых заявок нет.'));
     }
     admin_redirect('requests');
 }
@@ -621,10 +621,10 @@ function admin_request_view(): void
 {
     $row = request_find((int) ($_GET['id'] ?? 0));
     if (!$row) {
-        flash('error', 'Заявка не найдена.');
+        flash('error', __('Заявка не найдена.'));
         admin_redirect('requests');
     }
-    admin_view('request_view', ['title' => 'Заявка №' . $row['id'], 'row' => $row, 'data' => json_decode($row['data'], true) ?: []]);
+    admin_view('request_view', ['title' => __('Заявка №{id}', ['{id}' => $row['id']]),'row' => $row, 'data' => json_decode($row['data'], true) ?: []]);
 }
 
 function admin_request_status(): void
@@ -633,7 +633,7 @@ function admin_request_status(): void
         $id = (int) ($_POST['id'] ?? 0);
         $status = ($_POST['status'] ?? '') === 'done' ? 'done' : 'new';
         db()->prepare('UPDATE requests SET status = ? WHERE id = ?')->execute([$status, $id]);
-        flash('ok', $status === 'done' ? 'Заявка отмечена прочитанной.' : 'Заявка снова отмечена как новая.');
+        flash('ok', $status === 'done' ? __('Заявка отмечена прочитанной.') : __('Заявка снова отмечена как новая.'));
         requests_back($id);
     }
     admin_redirect('requests');
@@ -643,7 +643,7 @@ function admin_request_delete(): void
 {
     if (is_post()) {
         db()->prepare('DELETE FROM requests WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
-        flash('ok', 'Заявка удалена.');
+        flash('ok', __('Заявка удалена.'));
         $_POST['back'] = 'list';
         requests_back(0);
     }
@@ -660,14 +660,14 @@ function admin_requests_csv(): void
     header('Content-Disposition: attachment; filename="beautymax-requests-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF");
-    fputcsv($out, ['ID', 'Дата', 'Тип', 'Статус', 'Имя', 'Компания', 'Телефон', 'E-mail', 'Товар', 'Подробности'], ';');
+    fputcsv($out, ['ID', __('Дата'), __('Тип'), __('Статус'), __('Имя'), __('Компания'), __('Телефон'), 'E-mail', __('Товар'), __('Подробности')], ';');
     foreach (db()->query('SELECT * FROM requests ORDER BY id DESC') as $r) {
         $details = [];
         foreach (json_decode($r['data'], true) ?: [] as $k => $v) {
             $details[] = "$k: $v";
         }
-        fputcsv($out, array_map($safe, [$r['id'], $r['created_at'], $r['type'] === 'dealer' ? 'Дилерство' : 'Поставка',
-            $r['status'] === 'done' ? 'Прочитана' : 'Новая', $r['name'], $r['company'], $r['phone'], $r['email'], $r['product'],
+        fputcsv($out, array_map($safe, [$r['id'], $r['created_at'], $r['type'] === 'dealer' ? __('Дилерство') : __('Поставка'),
+            $r['status'] === 'done' ? __('Прочитана') : __('Новая'),$r['name'], $r['company'], $r['phone'], $r['email'], $r['product'],
             implode('; ', $details)]), ';');
     }
     fclose($out);
@@ -691,17 +691,17 @@ function admin_settings(): void
                 $in['site_name_' . $l] = clean_str($_POST['site_name_' . $l] ?? '', 120);
             }
         }
-        if ($in['site_name'] === '') $errors[] = 'Укажите название сайта.';
-        if (!filter_var($in['site_url'], FILTER_VALIDATE_URL) || !preg_match('#^https?://#', $in['site_url'])) $errors[] = 'Адрес сайта должен начинаться с https://';
-        if ($in['gtm_id'] !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $in['gtm_id'])) $errors[] = 'ID Google Tag Manager должен иметь вид GTM-XXXXXXX.';
+        if ($in['site_name'] === '') $errors[] = __('Укажите название сайта.');
+        if (!filter_var($in['site_url'], FILTER_VALIDATE_URL) || !preg_match('#^https?://#', $in['site_url'])) $errors[] = __('Адрес сайта должен начинаться с https://');
+        if ($in['gtm_id'] !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $in['gtm_id'])) $errors[] = __('ID Google Tag Manager должен иметь вид GTM-XXXXXXX.');
         $values = array_replace($values, $in);
         if (!$errors) {
             settings_save($in);
-            flash('ok', 'Настройки сохранены.');
+            flash('ok', __('Настройки сохранены.'));
             admin_redirect('settings');
         }
     }
-    admin_view('settings', ['title' => 'Сайт и SEO', 'values' => $values, 'errors' => $errors]);
+    admin_view('settings', ['title' => __('Сайт и SEO'),'values' => $values, 'errors' => $errors]);
 }
 
 /* --------------------------------------------------------------- account */
@@ -715,19 +715,19 @@ function admin_account(): void
         $st->execute([$user['id']]);
         $hash = (string) $st->fetchColumn();
         if (!password_verify((string) ($_POST['current_password'] ?? ''), $hash)) {
-            $errors[] = 'Текущий пароль введён неверно.';
+            $errors[] = __('Текущий пароль введён неверно.');
         }
         $email = mb_strtolower(clean_str($_POST['email'] ?? '', 190));
         $name = clean_str($_POST['name'] ?? '', 100);
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors[] = 'Введите корректный e-mail.';
+            $errors[] = __('Введите корректный e-mail.');
         } elseif (user_email_taken($email, (int) $user['id'])) {
-            $errors[] = 'Этот e-mail уже используется другим пользователем.';
+            $errors[] = __('Этот e-mail уже используется другим пользователем.');
         }
         $new = (string) ($_POST['new_password'] ?? '');
         if ($new !== '') {
             if ($new !== (string) ($_POST['new_password2'] ?? '')) {
-                $errors[] = 'Новые пароли не совпадают.';
+                $errors[] = __('Новые пароли не совпадают.');
             } elseif ($p = password_problem($new)) {
                 $errors[] = $p;
             }
@@ -739,11 +739,11 @@ function admin_account(): void
                 user_bump_epoch((int) $user['id']); // other open sessions of this user end
                 session_regenerate_id(true);
             }
-            flash('ok', 'Профиль обновлён.');
+            flash('ok', __('Профиль обновлён.'));
             admin_redirect('account');
         }
         $user['email'] = $email;
         $user['name'] = $name;
     }
-    admin_view('account', ['title' => 'Профиль', 'user' => $user, 'errors' => $errors]);
+    admin_view('account', ['title' => __('Профиль'),'user' => $user, 'errors' => $errors]);
 }
