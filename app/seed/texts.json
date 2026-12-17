@@ -201,7 +201,7 @@
   "g": "layout",
   "type": "text",
   "tag": "a",
-  "value": "Şəxsi Məlumatların Qorunması Qanununun (KVKK) Aydınlaşdırılması"
+  "value": "Fərdi Məlumatların Qorunması"
  },
  "layout.035": {
   "g": "layout",
@@ -891,25 +891,25 @@
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "Məlumat elektron poçt qaralamasına köçürülür. Ərizəni elektron poçt ərizənizdən təqdim edirsiniz."
+  "value": "Müraciətiniz bizə avtomatik göndərilir. İstəsəniz, hazır mətni öz e-poçt proqramınızdan da göndərə bilərsiniz."
  },
  "bayilik.016": {
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "Şəxsi məlumatlarınızın emalı ilə bağlı məlumat"
+  "value": "Formanı göndərməklə sorğunuza cavab vermək üçün məlumatlarınızın emalına razılıq verirsiniz. Ətraflı məlumat"
  },
  "bayilik.017": {
   "g": "bayilik",
   "type": "text",
   "tag": "a",
-  "value": "Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni"
+  "value": "Fərdi Məlumatların Qorunması"
  },
  "bayilik.018": {
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "ve"
+  "value": "və"
  },
  "bayilik.019": {
   "g": "bayilik",
@@ -921,7 +921,7 @@
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil."
+  "value": "səhifələrindədir; orada razılığı necə geri götürmək də izah olunub."
  },
  "bayilik.021": {
   "g": "bayilik",
@@ -957,19 +957,19 @@
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "Şəxsi məlumatlarınızın emalı ilə bağlı məlumat"
+  "value": "Formanı göndərməklə sorğunuza cavab vermək üçün məlumatlarınızın emalına razılıq verirsiniz. Ətraflı məlumat"
  },
  "bayilik.027": {
   "g": "bayilik",
   "type": "text",
   "tag": "a",
-  "value": "Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni"
+  "value": "Fərdi Məlumatların Qorunması"
  },
  "bayilik.028": {
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "ve"
+  "value": "və"
  },
  "bayilik.029": {
   "g": "bayilik",
@@ -981,7 +981,7 @@
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil."
+  "value": "səhifələrindədir; orada razılığı necə geri götürmək də izah olunub."
  },
  "bayilik.031": {
   "g": "bayilik",
@@ -2739,19 +2739,19 @@
   "g": "siparis-talebi",
   "type": "text",
   "tag": "p",
-  "value": "Şəxsi məlumatlarınızın emalı ilə bağlı məlumat"
+  "value": "Formanı göndərməklə sorğunuza cavab vermək üçün məlumatlarınızın emalına razılıq verirsiniz. Ətraflı məlumat"
  },
  "siparis-talebi.028": {
   "g": "siparis-talebi",
   "type": "text",
   "tag": "a",
-  "value": "Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni"
+  "value": "Fərdi Məlumatların Qorunması"
  },
  "siparis-talebi.029": {
   "g": "siparis-talebi",
   "type": "text",
   "tag": "p",
-  "value": "ve"
+  "value": "və"
  },
  "siparis-talebi.030": {
   "g": "siparis-talebi",
@@ -2763,7 +2763,7 @@
   "g": "siparis-talebi",
   "type": "text",
   "tag": "p",
-  "value": "Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil."
+  "value": "səhifələrindədir; orada razılığı necə geri götürmək də izah olunub."
  },
  "siparis-talebi.032": {
   "g": "siparis-talebi",

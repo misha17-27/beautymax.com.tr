@@ -170,6 +170,36 @@ function db_migrate(PDO $pdo): void
     if ($pdo->query("SELECT value FROM settings WHERE key = 'clean_urls'")->fetchColumn() === false) {
         db_migrate_clean_urls($pdo);
     }
+    // Legal pages rewritten for Azerbaijan (once).
+    if ($pdo->query("SELECT value FROM settings WHERE key = 'legal_az_2026'")->fetchColumn() === false) {
+        db_migrate_legal_pages($pdo);
+    }
+}
+
+/**
+ * The KVKK, privacy and cookie pages were copied from the Turkish site (Turkish law,
+ * Wix, "nothing is stored"). Replaces them with the texts from app/seed, but only
+ * where the old text is still in place: a page already rewritten in the admin panel
+ * no longer mentions "KVKK" and is left alone.
+ */
+function db_migrate_legal_pages(PDO $pdo): void
+{
+    $slugs = ['kvkk', 'gizlilik-politikasi', 'cerez-politikasi'];
+    $pdo->beginTransaction();
+    foreach (['' => 'pages', 'ru' => 'page_translations', 'en' => 'page_translations'] as $lang => $table) {
+        $file = APP_PATH . '/seed/pages' . ($lang === '' ? '' : ".$lang") . '.json';
+        foreach (json_decode((string) @file_get_contents($file), true) ?: [] as $p) {
+            if (!in_array($p['slug'] ?? '', $slugs, true)) {
+                continue;
+            }
+            $sql = "UPDATE $table SET title = ?, meta_description = ?, content = ?, updated_at = CURRENT_TIMESTAMP
+                    WHERE slug = ? AND content LIKE '%KVKK%'" . ($lang === '' ? '' : ' AND lang = ?');
+            $args = [$p['title'], $p['meta_description'], $p['content'], $p['slug']];
+            $pdo->prepare($sql)->execute($lang === '' ? $args : [...$args, $lang]);
+        }
+    }
+    $pdo->prepare("INSERT OR REPLACE INTO settings(key, value) VALUES('legal_az_2026', '1')")->execute();
+    $pdo->commit();
 }
 
 /** Internal links without ".html": href="urunler.html#x" → href="urunler#x", "index.html" → "/". */

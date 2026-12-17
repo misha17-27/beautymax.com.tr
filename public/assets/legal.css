@@ -22,6 +22,15 @@
 .bm-policy-table th,.bm-policy-table td { padding:16px; border-bottom:1px solid #e9e1d5; text-align:left; vertical-align:top; }
 .bm-policy-table thead th { background:#142640; color:#fff; font-weight:700; }
 .bm-policy-table tbody th { color:#263852; font-weight:700; width:30%; }
+.bm-policy-table code { font-size:12.5px; overflow-wrap:anywhere; }
+.bm-policy-term { display:block; margin-top:6px; font-size:13px; color:#7a6a52; }
+@media (max-width:760px) {
+  .bm-policy-table { min-width:0; }
+  .bm-policy-table thead { display:none; }
+  .bm-policy-table tbody tr { display:block; padding:14px 0; border-bottom:1px solid #e9e1d5; }
+  .bm-policy-table tbody th,.bm-policy-table tbody td { display:block; width:auto; padding:0; border:0; }
+  .bm-policy-table tbody th { margin-bottom:6px; }
+}
 .bm-legal-links { display:flex; gap:9px 17px; flex-wrap:wrap; align-items:center; }
 .bm-legal-links a { color:#d9c39e !important; font-size:11px; line-height:1.65; text-decoration:underline; text-decoration-color:#d9c39e80; text-underline-offset:3px; }
 .bm-legal-links a:hover { color:#fff !important; text-decoration-color:#fff; }
