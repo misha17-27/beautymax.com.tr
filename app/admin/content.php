@@ -194,31 +194,105 @@ function media_list(string $dir, string $url, string $exts = 'webp|png|jpe?g|gif
     return $out;
 }
 
-/** Where a file is used on the site (texts, pages, products). */
+/**
+ * Where a picture is used on the site: content in the database (every language) and, for
+ * theme pictures in /assets, the code of the site. Returns readable labels, [] = not used.
+ */
 function media_usage(string $path): array
 {
     $where = [];
+    $has = static function (string $sql, array $args): bool {
+        $st = db()->prepare($sql);
+        $st->execute($args);
+        return (bool) $st->fetchColumn();
+    };
     $like = '%' . $path . '%';
-    $st = db()->prepare('SELECT COUNT(*) FROM texts WHERE value = ?');
-    $st->execute([$path]);
-    if ($st->fetchColumn()) $where[] = __('Тексты сайта');
-    $st = db()->prepare('SELECT COUNT(*) FROM pages WHERE content LIKE ?');
-    $st->execute([$like]);
-    if ($st->fetchColumn()) $where[] = __('Страницы');
-    $st = db()->prepare('SELECT COUNT(*) FROM products WHERE img_front = ? OR img_back = ? OR img_card = ? OR description LIKE ?');
-    $st->execute([$path, $path, $path, $like]);
-    if ($st->fetchColumn()) $where[] = __('Товары');
+    $likeJson = '%' . str_replace('/', '\/', $path) . '%'; // product translations are JSON with escaped slashes
+    if ($has('SELECT COUNT(*) FROM texts WHERE value LIKE ?', [$like])) {
+        $where[] = __('Тексты сайта');
+    }
+    if ($has('SELECT COUNT(*) FROM pages WHERE content LIKE ?', [$like])
+        || $has('SELECT COUNT(*) FROM page_translations WHERE content LIKE ?', [$like])) {
+        $where[] = __('Страницы');
+    }
+    if ($has('SELECT COUNT(*) FROM products WHERE img_front = ? OR img_back = ? OR img_card = ? OR description LIKE ?', [$path, $path, $path, $like])
+        || $has('SELECT COUNT(*) FROM product_translations WHERE data LIKE ? OR data LIKE ?', [$like, $likeJson])) {
+        $where[] = __('Товары');
+    }
+    if ($has("SELECT COUNT(*) FROM settings WHERE key <> 'media_hidden' AND value LIKE ?", [$like])) {
+        $where[] = __('Сайт и SEO');
+    }
+    if (str_starts_with($path, '/assets/') && theme_code_uses($path)) {
+        $where[] = __('оформление сайта');
+    }
     return $where;
+}
+
+/** Source of the templates, stylesheets and scripts, read once per request. */
+function theme_code_files(): array
+{
+    static $files = null;
+    if ($files === null) {
+        $files = [];
+        foreach ([TEMPLATE_PATH, PUBLIC_PATH . '/assets', PUBLIC_PATH . '/admin'] as $root) {
+            $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+            foreach ($it as $f) {
+                if ($f->isFile() && preg_match('/\.(php|css|js)$/', $f->getFilename())) {
+                    $files[] = (string) file_get_contents($f->getPathname());
+                }
+            }
+        }
+    }
+    return $files;
+}
+
+/**
+ * True when the site's code shows a theme picture: written directly into a template,
+ * stylesheet or script, or the default picture of an img_src('key', …) spot whose
+ * key has not been given another picture in «Тексты сайта».
+ */
+function theme_code_uses(string $path): bool
+{
+    $name = basename($path);
+    $overrides = text_overrides(default_lang());
+    $spot = '#img_src\(\s*\'([^\']+)\'\s*,\s*\'' . preg_quote($path, '#') . '\'\s*\)#';
+    foreach (theme_code_files() as $code) {
+        $total = substr_count($code, $name);
+        if ($total === 0) {
+            continue;
+        }
+        $spots = preg_match_all($spot, $code, $m) ?: 0;
+        if ($total > $spots) {
+            return true; // written directly (favicon, logo in the admin, CSS backgrounds …)
+        }
+        foreach ($m[1] as $key) {
+            if (!is_safe_image_path((string) ($overrides[$key] ?? ''))) {
+                return true; // nothing replaces the default picture of this spot
+            }
+        }
+    }
+    return false;
+}
+
+/** Theme pictures removed from the media library (the files stay: they belong to the code). */
+function media_hidden(): array
+{
+    $list = json_decode(setting('media_hidden'), true);
+    return is_array($list) ? array_values(array_filter($list, 'is_string')) : [];
 }
 
 function admin_media(): void
 {
     $cfg = $GLOBALS['config'];
+    $withUsage = static fn (array $list): array => array_map(static fn (array $f): array => $f + ['used' => media_usage($f['path'])], $list);
+    $hidden = media_hidden();
+    $theme = media_list(PUBLIC_PATH . '/assets', '/assets', 'webp|png|jpe?g|gif|svg');
     admin_view('media', [
         'title' => __('Изображения'),
-        'uploaded' => media_list($cfg['media_dir'], $cfg['media_url']),
+        'uploaded' => $withUsage(media_list($cfg['media_dir'], $cfg['media_url'])),
         'productImgs' => media_list($cfg['upload_dir'], $cfg['upload_url']),
-        'theme' => media_list(PUBLIC_PATH . '/assets', '/assets', 'webp|png|jpe?g|gif|svg'),
+        'theme' => $withUsage(array_values(array_filter($theme, static fn (array $f): bool => !in_array($f['path'], $hidden, true)))),
+        'hiddenTheme' => array_values(array_filter($theme, static fn (array $f): bool => in_array($f['path'], $hidden, true))),
         'maxMb' => round($cfg['media_max_bytes'] / 1048576),
     ]);
 }
@@ -264,6 +338,43 @@ function admin_media_delete(): void
             @unlink($file);
             flash('ok', __('Файл удалён.'));
         }
+    }
+    admin_redirect('media');
+}
+
+/** Theme picture path from the form, or '' when it is not an existing picture in /assets. */
+function media_theme_path(): string
+{
+    $base = basename((string) ($_POST['file'] ?? ''));
+    if ($base === '' || $base[0] === '.' || !preg_match('/\.(webp|png|jpe?g|gif|svg)$/i', $base) || !is_file(PUBLIC_PATH . '/assets/' . $base)) {
+        return '';
+    }
+    return '/assets/' . $base;
+}
+
+/** Removes a theme picture from the media library. Only pictures the site does not show. */
+function admin_media_hide(): void
+{
+    if (is_post()) {
+        $path = media_theme_path();
+        if ($path === '') {
+            flash('error', __('Файл не найден.'));
+        } elseif ($used = media_usage($path)) {
+            flash('error', __('Картинка используется на сайте ({where}). Сначала поставьте на её место другую: в «Текстах сайта» или в карточке товара.', ['{where}' => implode(', ', $used)]));
+        } else {
+            settings_save(['media_hidden' => json_encode(array_values(array_unique([...media_hidden(), $path])), JSON_UNESCAPED_SLASHES)]);
+            flash('ok', __('Картинка удалена из медиатеки. Вернуть её можно внизу страницы.'));
+        }
+    }
+    admin_redirect('media');
+}
+
+function admin_media_restore(): void
+{
+    if (is_post()) {
+        $path = media_theme_path();
+        settings_save(['media_hidden' => json_encode(array_values(array_diff(media_hidden(), [$path])), JSON_UNESCAPED_SLASHES)]);
+        flash('ok', __('Картинка возвращена в медиатеку.'));
     }
     admin_redirect('media');
 }

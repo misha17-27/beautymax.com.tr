@@ -133,6 +133,9 @@ td.msg{max-width:340px;color:#3b4252}
 .media-path{flex:1;min-width:0;text-align:left;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:12px Consolas,Menlo,monospace;color:#3b4252;cursor:copy;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-path:hover{border-color:var(--gold)}
 .media-path.copied{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.media-used{margin:0;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.media-removed summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.media-removed[open] summary{margin-bottom:6px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
 .topbar h1{font-size:26px;margin:0}
 .topbar .actions{display:flex;gap:8px;flex-wrap:wrap}

@@ -95,6 +95,8 @@ function admin_dispatch(string $section): void
         'media'             => ['admin_media', 'editor'],
         'media_upload'      => ['admin_media_upload', 'editor'],
         'media_delete'      => ['admin_media_delete', 'editor'],
+        'media_hide'        => ['admin_media_hide', 'editor'],
+        'media_restore'     => ['admin_media_restore', 'editor'],
         'contacts'          => ['admin_contacts', 'editor'],
         'requests'          => ['admin_requests', 'editor'],
         'request_view'      => ['admin_request_view', 'editor'],
