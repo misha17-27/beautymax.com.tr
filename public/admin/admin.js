@@ -47,6 +47,38 @@ document.addEventListener('DOMContentLoaded', function () {
     slug.addEventListener('input', function () { slug.dataset.touched = '1'; });
   }
 
+  // Media library: click a path to copy it
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        btn.classList.add('copied');
+        var old = btn.textContent;
+        btn.textContent = 'Скопировано';
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1300);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt('Скопируйте путь:', text); });
+      } else {
+        window.prompt('Скопируйте путь:', text);
+      }
+    });
+  });
+
+  // Site texts: filter the list while typing
+  var search = document.querySelector('[data-texts-search]');
+  if (search) {
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      document.querySelectorAll('[data-text-row]').forEach(function (row) {
+        var field = row.querySelector('input[type=text], textarea');
+        var hay = (field ? field.value : '') + ' ' + row.textContent;
+        row.hidden = q !== '' && hay.toLowerCase().indexOf(q) === -1;
+      });
+    });
+    search.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+  }
+
   // Warn about unsaved changes
   var dirty = false;
   document.querySelectorAll('form[data-track-changes]').forEach(function (form) {

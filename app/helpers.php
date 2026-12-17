@@ -44,13 +44,12 @@ function site_url(string $path = ''): string
 
 function product_categories(): array
 {
-    return [
-        'dolgular' => 'Doldurucular',
-        'nad-pn'   => 'NAD+',
-        'baxim'    => 'Dəri baxımı',
-        'dudak'    => 'Dodaq baxımı',
-        'diger'    => 'Digər',
-    ];
+    // Labels are editable in Admin → Тексты сайта → «Карточки и фильтры товаров».
+    $out = [];
+    foreach (['dolgular', 'nad-pn', 'baxim', 'dudak', 'diger'] as $key) {
+        $out[$key] = text_value('products.cat-' . $key);
+    }
+    return $out;
 }
 
 function product_decode(array $p): array
@@ -193,7 +192,8 @@ function send_security_headers(bool $admin = false): void
         header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
     }
     if ($admin) {
-        header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+        // Cloudflare Turnstile (captcha) is the only third party allowed in the admin panel.
+        header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
         header('X-Robots-Tag: noindex, nofollow');
         header('Cache-Control: no-store');
     }

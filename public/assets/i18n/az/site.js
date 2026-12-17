@@ -100,6 +100,10 @@ if (application) {
   application.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(application);
+    if (application.querySelector(".cf-turnstile") && !String(data.get("cf-turnstile-response") || "")) {
+      alert("Zəhmət olmasa, robot olmadığınızı təsdiqləyin.");
+      return;
+    }
     const fields = [
       ["company", "Şirkət və ya klinikanın adı"],
       ["person", "Yetkili"],
@@ -116,9 +120,10 @@ if (application) {
     const subject = encodeURIComponent("BeautyMax Françayzinq Ərizəsi");
     mail.href = `mailto:${application.dataset.recipient}?subject=${subject}&body=${encodeURIComponent(body)}`;
     draft.value = body;
-    const payload = { type: "dealer", website: String(data.get("website") || "") };
+    const payload = { type: "dealer", website: String(data.get("website") || ""), "cf-turnstile-response": String(data.get("cf-turnstile-response") || "") };
     fields.forEach(([field]) => { payload[field] = String(data.get(field) || "").trim(); });
-    fetch("/api/request", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(payload) }).catch(() => {});
+    fetch("/api/request", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(payload) })
+      .catch(() => {}).finally(() => { if (window.turnstile) window.turnstile.reset(); });
     result.hidden = false;
     status.focus();
     copy.textContent = "Mətni kopyalayın";
@@ -139,7 +144,7 @@ if (application) {
     } catch {
       draft.focus();
       draft.select();
-      copyStatus.textContent = "Metin seçildi. Kopyalamak için Ctrl+C veya Command+C kullanın.";
+      copyStatus.textContent = "Mətn seçildi. Kopyalamaq üçün Ctrl+C və ya Command+C düymələrini basın.";
     }
   });
 }

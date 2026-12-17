@@ -1,5 +1,5 @@
-<div class="topbar">
-  <h1>Товары</h1>
+<div class="toolbar">
+  <span class="muted">Карточки, фото, описания и SEO каждого товара. Общие подписи страницы товара — в «Тексты сайта».</span>
   <div class="actions"><a class="btn btn-gold" href="<?= e(admin_url('product_edit')) ?>">+ Добавить товар</a></div>
 </div>
 <div class="card">

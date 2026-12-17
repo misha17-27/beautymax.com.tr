@@ -1,0 +1,2762 @@
+{
+ "layout.001": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax"
+ },
+ "layout.002": {
+  "g": "layout",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/beautymax-logo.webp"
+ },
+ "layout.003": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifə"
+ },
+ "layout.004": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsullar"
+ },
+ "layout.005": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Kataloq"
+ },
+ "layout.006": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Haqqımızda"
+ },
+ "layout.007": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Ekspert qeydləri"
+ },
+ "layout.008": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Dünyada BeautyMax"
+ },
+ "layout.009": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Əlaqə"
+ },
+ "layout.010": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Təchizat Tələbi"
+ },
+ "layout.011": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Təchizat Tələbi"
+ },
+ "layout.012": {
+  "g": "layout",
+  "type": "text",
+  "tag": "div",
+  "value": "BEAUTYMAX AZƏRBAYCAN"
+ },
+ "layout.013": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "ŞİRKƏT MƏLUMATI"
+ },
+ "layout.014": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax"
+ },
+ "layout.015": {
+  "g": "layout",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/beautymax-logo.webp"
+ },
+ "layout.016": {
+  "g": "layout",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Azərbaycan məhsul kolleksiyası. Peşəkarlar üçün brend və məhsul məlumatları."
+ },
+ "layout.017": {
+  "g": "layout",
+  "type": "text",
+  "tag": "h3",
+  "value": "BeautyMax"
+ },
+ "layout.018": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifə"
+ },
+ "layout.019": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsullar"
+ },
+ "layout.020": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Kataloq"
+ },
+ "layout.021": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Haqqımızda"
+ },
+ "layout.022": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Ekspert qeydləri"
+ },
+ "layout.023": {
+  "g": "layout",
+  "type": "text",
+  "tag": "h3",
+  "value": "Məlumat və Sorğular"
+ },
+ "layout.024": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsul və Təchizat Sorğusu"
+ },
+ "layout.025": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Dünyada BeautyMax"
+ },
+ "layout.026": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Biznes Tərəfdaşlığı / Françayzinq"
+ },
+ "layout.027": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Əlaqə"
+ },
+ "layout.028": {
+  "g": "layout",
+  "type": "text",
+  "tag": "h3",
+  "value": "Bizimlə əlaqə saxlayın"
+ },
+ "layout.029": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Mobil telefon: {{phone}}"
+ },
+ "layout.030": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Təchizat və kotirovka sorğusu yaradın."
+ },
+ "layout.031": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "WhatsApp: {{phone}}"
+ },
+ "layout.032": {
+  "g": "layout",
+  "type": "text",
+  "tag": "span",
+  "value": "BEAUTYMAX AZƏRBAYCAN · {{address_upper}}"
+ },
+ "layout.033": {
+  "g": "layout",
+  "type": "text",
+  "tag": "span",
+  "value": "© 2026 BeautyMax · Peşəkar məhsul məlumatı"
+ },
+ "layout.034": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Şəxsi Məlumatların Qorunması Qanununun (KVKK) Aydınlaşdırılması"
+ },
+ "layout.035": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Məxfilik Siyasəti"
+ },
+ "layout.036": {
+  "g": "layout",
+  "type": "text",
+  "tag": "a",
+  "value": "Kuki Siyasəti"
+ },
+ "layout.037": {
+  "g": "layout",
+  "type": "text",
+  "tag": "span",
+  "value": "WhatsApp"
+ },
+ "products.001": {
+  "g": "products",
+  "type": "text",
+  "tag": "button",
+  "value": "Hamısı"
+ },
+ "product.001": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "product.002": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifə"
+ },
+ "product.003": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsullar"
+ },
+ "product.004": {
+  "g": "product",
+  "type": "text",
+  "tag": "button",
+  "value": "Ön üz"
+ },
+ "product.005": {
+  "g": "product",
+  "type": "text",
+  "tag": "button",
+  "value": "Arxa tərəf"
+ },
+ "product.006": {
+  "g": "product",
+  "type": "text",
+  "tag": "h2",
+  "value": "Məhsul Məlumatı"
+ },
+ "product.007": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün məhsullar"
+ },
+ "product.008": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "MƏHSULLA YAXINDAN TANIŞ OLUN"
+ },
+ "product.009": {
+  "g": "product",
+  "type": "text",
+  "tag": "em",
+  "value": "Nə üçün istifadə olunur?"
+ },
+ "product.010": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "NƏZƏRDƏ TUTULMUŞ İSTİFADƏ"
+ },
+ "product.011": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "NƏ ÜÇÜN BU MƏHSUL?"
+ },
+ "product.012": {
+  "g": "product",
+  "type": "text",
+  "tag": "div",
+  "value": "Bu səhifə yalnız məhsul haqqında məlumat və peşəkar məsləhət məqsədləri üçündür. Bu, fərdi müalicə üçün tövsiyə, tətbiq üçün təlimat və ya nəticələrin zəmanəti deyil. Rəsmi istifadə təlimatları və mütəxəssis məsləhətləri məhsulun istifadəsi üçün vacibdir."
+ },
+ "product.013": {
+  "g": "product",
+  "type": "text",
+  "tag": "strong",
+  "value": "Bu məhsul üçün məlumat və ya təchizat şərtləri axtarırsınız?"
+ },
+ "product.014": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "Zəhmət olmasa, miqdarı və əlaqə məlumatlarınızı təqdim edin; səlahiyyətli qrup onu nəzərdən keçirəcək."
+ },
+ "product.015": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Təchizat tələbi"
+ },
+ "product.016": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "WhatsApp vasitəsilə məlumat əldə edin."
+ },
+ "product.017": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "Məhsulun spesifikasiyaları, mövcud sənədlər və təchizat şərtləri haqqında ətraflı məlumat üçün"
+ },
+ "product.018": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "bizimlə əlaqə saxlaya bilərsiniz"
+ },
+ "product.019": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "BEAUTYMAX TEXNİKİ XÜSUSİYYƏTLƏRİ"
+ },
+ "product.020": {
+  "g": "product",
+  "type": "text",
+  "tag": "h2",
+  "value": "Texniki"
+ },
+ "product.021": {
+  "g": "product",
+  "type": "text",
+  "tag": "em",
+  "value": "Məhsul Profili"
+ },
+ "product.022": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "kataloq məlumatlarına nəzər salın."
+ },
+ "product.023": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "Texniki məlumat yalnız məhsul təsviri məqsədləri üçün təqdim olunur. İstifadə şərtləri və məhsulun xüsusiyyətləri üçün mövcud məhsul etiketinə və rəsmi istifadə təlimatlarına baxın."
+ },
+ "product.024": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "KOLLEKSİYANI KƏŞF EDİN"
+ },
+ "product.025": {
+  "g": "product",
+  "type": "text",
+  "tag": "h2",
+  "value": "Əlaqəli"
+ },
+ "product.026": {
+  "g": "product",
+  "type": "text",
+  "tag": "em",
+  "value": "Məhsullar"
+ },
+ "product.027": {
+  "g": "product",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax kolleksiyasındakı digər məhsulları kəşf edin. Hər bir məhsulun məqsədi və texniki xüsusiyyətləri haqqında məlumat üçün onların fərdi səhifələrinə baxın."
+ },
+ "product.028": {
+  "g": "product",
+  "type": "text",
+  "tag": "small",
+  "value": "BEAUTYMAX KOLLEKSİYASI"
+ },
+ "product.029": {
+  "g": "product",
+  "type": "text",
+  "tag": "span",
+  "value": "Məhsula baxın ↗"
+ },
+ "product.030": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "texniki kataloq məlumatı"
+ },
+ "product.031": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün BeautyMax məhsullarına baxın"
+ },
+ "404.001": {
+  "g": "404",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "404.002": {
+  "g": "404",
+  "type": "text",
+  "tag": "p",
+  "value": "404"
+ },
+ "404.003": {
+  "g": "404",
+  "type": "text",
+  "tag": "h1",
+  "value": "Səhifə tapılmadı"
+ },
+ "404.004": {
+  "g": "404",
+  "type": "text",
+  "tag": "p",
+  "value": "Axtardığınız səhifə silinib və ya ünvanı dəyişib."
+ },
+ "404.005": {
+  "g": "404",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifəyə qayıdın"
+ },
+ "404.006": {
+  "g": "404",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsullar"
+ },
+ "bayilerimiz.001": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "bayilerimiz.002": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "DÜNYADA BEAUTYMAX"
+ },
+ "bayilerimiz.003": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "a",
+  "value": "Dilerimiz olun"
+ },
+ "bayilerimiz.004": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h1",
+  "value": "Dünyaya açılan"
+ },
+ "bayilerimiz.005": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "em",
+  "value": "BeautyMAX tərəfdaşlığı."
+ },
+ "bayilerimiz.006": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Bölgənizdə məhsul təchizatı haqqında məlumat alın və ya BeautyMAX tərəfdaşlığı üçün ilk addımı atın."
+ },
+ "bayilerimiz.007": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "BEAUTYMAX"
+ },
+ "bayilerimiz.008": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "GLOBAL PARTNERSHIPS"
+ },
+ "bayilerimiz.009": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "Bölgənizi seçin"
+ },
+ "bayilerimiz.010": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "BNC GLOBAL"
+ },
+ "bayilerimiz.011": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "REGİONAL ƏLAQƏ"
+ },
+ "bayilerimiz.012": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h2",
+  "value": "Bölgənizi seçin"
+ },
+ "bayilerimiz.013": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "Türkiyə"
+ },
+ "bayilerimiz.014": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "Azərbaycan"
+ },
+ "bayilerimiz.015": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "Rusiya"
+ },
+ "bayilerimiz.016": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "Digər ölkələr"
+ },
+ "bayilerimiz.017": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h3",
+  "value": "Məhsul təchizatı və tərəfdaşlıq"
+ },
+ "bayilerimiz.018": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Seçdiyiniz bölgədə məhsul təchizatı və dilerlik imkanları barədə komandamızla danışın."
+ },
+ "bayilerimiz.019": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "a",
+  "value": "Bölgəniz haqqında məlumat alın"
+ },
+ "bayilerimiz.020": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Xəritədən və ya ölkə seçimlərindən bölgənizi seçin."
+ },
+ "bayilerimiz.021": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "BİRLİKDƏ BÖYÜYƏK"
+ },
+ "bayilerimiz.022": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h2",
+  "value": "Rəsmi BeautyMAX"
+ },
+ "bayilerimiz.023": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "em",
+  "value": "Dilerimiz Olun."
+ },
+ "bayilerimiz.024": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMAX məhsullarını bölgənizdə təmsil etmək və diler şəbəkəmizə qoşulmaq istəyirsiniz? Biznesinizi tanıyaq və dilerlik şərtlərini birlikdə müzakirə edək."
+ },
+ "bayilerimiz.025": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "a",
+  "value": "WhatsApp vasitəsilə məlumat alın"
+ },
+ "bayilerimiz.026": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "a",
+  "value": "Dilerlik üçün müraciət edin"
+ },
+ "bayilerimiz.027": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "01"
+ },
+ "bayilerimiz.028": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h3",
+  "value": "Biznesinizi tanıyaq"
+ },
+ "bayilerimiz.029": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Biznesinizin adını, ölkənizi və şəhərinizi bizimlə paylaşın."
+ },
+ "bayilerimiz.030": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "02"
+ },
+ "bayilerimiz.031": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h3",
+  "value": "Şərtləri müzakirə edək"
+ },
+ "bayilerimiz.032": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Dilerlik və məhsul təchizatı şərtləri barədə komandamızdan məlumat alın."
+ },
+ "bayilerimiz.033": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "span",
+  "value": "03"
+ },
+ "bayilerimiz.034": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h3",
+  "value": "Birlikdə irəliləyək"
+ },
+ "bayilerimiz.035": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Müraciətiniz qiymətləndirildikdən sonra əməkdaşlığın növbəti addımlarını planlaşdıraq."
+ },
+ "bayilerimiz.036": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Dilerlik müraciətləri BeautyMAX komandası tərəfindən qiymətləndirilir."
+ },
+ "bayilerimiz.037": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "BEAUTYMAX PROFESSIONAL"
+ },
+ "bayilerimiz.038": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "h2",
+  "value": "Peşəkarlar üçün BeautyMAX"
+ },
+ "bayilerimiz.039": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "p",
+  "value": "Həkim, estetist və ya klinika/biznes sahibisiniz? Sizə uyğun məhsul və təchizat seçimlərini kəşf edin."
+ },
+ "bayilerimiz.040": {
+  "g": "bayilerimiz",
+  "type": "text",
+  "tag": "a",
+  "value": "Sizə uyğun seçimlər"
+ },
+ "bayilik.001": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "bayilik.002": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifə"
+ },
+ "bayilik.003": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "li",
+  "value": "Distribütorluq müraciəti"
+ },
+ "bayilik.004": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Azərbaycan"
+ },
+ "bayilik.005": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "h1",
+  "value": "Distribütorluq müraciəti"
+ },
+ "bayilik.006": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Şirkətiniz və ya klinikanız üçün BeautyMax franşizası müraciətinizi təqdim edin."
+ },
+ "bayilik.007": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Tətbiqlə bağlı suallarınız üçün,"
+ },
+ "bayilik.008": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "h2",
+  "value": "Tətbiq Məlumatı"
+ },
+ "bayilik.009": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "Şirkət və ya klinikanın adı"
+ },
+ "bayilik.010": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "Səlahiyyətli şəxsin tam adı"
+ },
+ "bayilik.011": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "İl"
+ },
+ "bayilik.012": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "E-poçt"
+ },
+ "bayilik.013": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "Telefon"
+ },
+ "bayilik.014": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "Ərizə qeydi"
+ },
+ "bayilik.015": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Məlumat elektron poçt qaralamasına köçürülür. Ərizəni elektron poçt ərizənizdən təqdim edirsiniz."
+ },
+ "bayilik.016": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Şəxsi məlumatlarınızın emalı ilə bağlı məlumat"
+ },
+ "bayilik.017": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni"
+ },
+ "bayilik.018": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "ve"
+ },
+ "bayilik.019": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "Məxfilik Siyasəti"
+ },
+ "bayilik.020": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil."
+ },
+ "bayilik.021": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "button",
+  "value": "E-poçt qaralamanızı hazırlayın."
+ },
+ "bayilik.022": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Qaralamanız hazırdır."
+ },
+ "bayilik.023": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "E-poçt tətbiqini açın."
+ },
+ "bayilik.024": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "button",
+  "value": "Mətni kopyalayın"
+ },
+ "bayilik.025": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "label",
+  "value": "Ərizə mətni"
+ },
+ "bayilik.026": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Şəxsi məlumatlarınızın emalı ilə bağlı məlumat"
+ },
+ "bayilik.027": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni"
+ },
+ "bayilik.028": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "ve"
+ },
+ "bayilik.029": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "Məxfilik Siyasəti"
+ },
+ "bayilik.030": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil."
+ },
+ "bayilik.031": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "h2",
+  "value": "E-poçt vasitəsilə müraciət edin."
+ },
+ "bayilik.032": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "p",
+  "value": "Şirkətinizin və ya klinikanızın adını və əlaqə məlumatlarınızı daxil edərək dilerlik ərizənizi BeautyMax Azərbaycana təqdim edin."
+ },
+ "bayilik.033": {
+  "g": "bayilik",
+  "type": "text",
+  "tag": "a",
+  "value": "E-poçt yazın"
+ },
+ "cerez-politikasi.001": {
+  "g": "cerez-politikasi",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "gizlilik-politikasi.001": {
+  "g": "gizlilik-politikasi",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "hakkimizda.001": {
+  "g": "hakkimizda",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "iletisim.001": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "iletisim.002": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifə"
+ },
+ "iletisim.003": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "li",
+  "value": "Əlaqə"
+ },
+ "iletisim.004": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Azərbaycan"
+ },
+ "iletisim.005": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "h1",
+  "value": "BeautyMax Əlaqə"
+ },
+ "iletisim.006": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax məhsulları haqqında daha çox məlumat əldə etmək, qiymətlər və mövcudluq barədə məlumat almaq və ya potensial əməkdaşlıqları müzakirə etmək üçün zəhmət olmasa, birbaşa komandamızla əlaqə saxlayın."
+ },
+ "iletisim.007": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "a",
+  "value": "WhatsApp vasitəsilə yazın"
+ },
+ "iletisim.008": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "a",
+  "value": "İndi zəng edin: {{phone}}"
+ },
+ "iletisim.009": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "p",
+  "value": "Dilerlik və korporativ tərəfdaşlıqlar üçün"
+ },
+ "iletisim.010": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "a",
+  "value": "müraciət səhifəmiz"
+ },
+ "iletisim.011": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "p",
+  "value": "Bunu da yoxlaya bilərsiniz."
+ },
+ "iletisim.012": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "h2",
+  "value": "Rabitə Kanalları"
+ },
+ "iletisim.013": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "small",
+  "value": "Sürətli WhatsApp rabitəsi"
+ },
+ "iletisim.014": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "small",
+  "value": "Birbaşa zəng edin / Mobil telefon"
+ },
+ "iletisim.015": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "small",
+  "value": "E-poçt"
+ },
+ "iletisim.016": {
+  "g": "iletisim",
+  "type": "text",
+  "tag": "small",
+  "value": "Ünvan"
+ },
+ "index.001": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "index.002": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "AZƏRBAYCAN / BEAUTYMAX"
+ },
+ "index.003": {
+  "g": "index",
+  "type": "text",
+  "tag": "strong",
+  "value": "BeautyMax"
+ },
+ "index.004": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "Peşəkar Məhsul Kolleksiyası"
+ },
+ "index.005": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Dermal doldurucu xətlərindən NAD+-a və məhsul kataloquna qədər: BeautyMax kolleksiyası ilə yaxından tanış olun."
+ },
+ "index.006": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Kolleksiyanı araşdırın"
+ },
+ "index.007": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Texniki Kataloq"
+ },
+ "index.008": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "FINE"
+ },
+ "index.009": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "DEEP"
+ },
+ "index.010": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "SUB-Q"
+ },
+ "index.011": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "BEAUTYMAX AZƏRBAYCAN"
+ },
+ "index.012": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/fine-transparent-20261116.webp"
+ },
+ "index.013": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Fine qutusu"
+ },
+ "index.014": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/deep-transparent-20261116.webp"
+ },
+ "index.015": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Deep qutu"
+ },
+ "index.016": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/sub-q-transparent-20261116.webp"
+ },
+ "index.017": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Sub-Q qutusu"
+ },
+ "index.018": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "BEAUTYMAX KOLLEKSİYASI"
+ },
+ "index.019": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "01 / 03"
+ },
+ "index.020": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "AZƏRBAYCAN / BEAUTYMAX"
+ },
+ "index.021": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Peşəkar estetika üçün"
+ },
+ "index.022": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "məhsul kolleksiyası"
+ },
+ "index.023": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax məhsul çeşidini bir yerdə araşdırın. Dermal Doldurucu seriyası, NAD+ məhsulları üçün qablaşdırma şəkillərinə, təqdimatlarına və məhsul səhifələrinə daxil olun."
+ },
+ "index.024": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "SEÇİLMİŞ MƏHSULLAR"
+ },
+ "index.025": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Seçilmiş"
+ },
+ "index.026": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "kolleksiya"
+ },
+ "index.027": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün məhsullara baxın"
+ },
+ "index.028": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "Dermal doldurucu seriyası"
+ },
+ "index.029": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/deep-transparent-20261116.webp"
+ },
+ "index.030": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Deep qutu şəkli"
+ },
+ "index.031": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "BeautyMax Deep"
+ },
+ "index.032": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Dodaqlara və nazolabial qıvrımlara yönəlmiş məhsul məlumatı."
+ },
+ "index.033": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "BeautyMax kolleksiyası"
+ },
+ "index.034": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/nad-plus-transparent-20261116.webp"
+ },
+ "index.035": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax NAD+ qutu şəkli"
+ },
+ "index.036": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "BeautyMax NAD+"
+ },
+ "index.037": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Məzmunu və qablaşdırmanı araşdırın."
+ },
+ "index.038": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Məhsullar"
+ },
+ "index.039": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "məhsul"
+ },
+ "index.040": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "AZƏRBAYCAN / BEAUTYMAX"
+ },
+ "index.041": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "Kolleksiya"
+ },
+ "index.042": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "Hamısı bir baxışda."
+ },
+ "index.043": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Fine, Deep, Sub-Q və NAD+. BeautyMax məhsul ailəsini bir yerdə kəşf edin; məhsulların detallarını və texniki xüsusiyyətlərini araşdırın."
+ },
+ "index.044": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "/ MƏHSUL"
+ },
+ "index.045": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "01 / KOLLEKSİYA"
+ },
+ "index.046": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün məhsullara baxın"
+ },
+ "index.047": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/collection-cover-az.webp"
+ },
+ "index.048": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax kolleksiyası: Fine, Deep, Sub-Q və NAD+ məhsulları."
+ },
+ "index.049": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "YENİ / TEXNİKİ MƏHSUL TƏLİMATI"
+ },
+ "index.050": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "BeautyMax"
+ },
+ "index.051": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "Texniki Kataloq"
+ },
+ "index.052": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Kataloqdakı Fine, Deep və Sub-Q məhsullarının tətbiq sahələrini və texniki xüsusiyyətlərini müqayisə edin. Məhsullara daha yaxından baxmaq üçün Türkiyə təlimatına baxın."
+ },
+ "index.053": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Texniki kataloqu nəzərdən keçirin."
+ },
+ "index.054": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Müqayisə cədvəli"
+ },
+ "index.055": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "MƏHSULLARLA YAXINDAN TANIŞ OLUN"
+ },
+ "index.056": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Hansı məhsul?"
+ },
+ "index.057": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "Hansı məqsədlə?"
+ },
+ "index.058": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Texniki spesifikasiyalardan kənara çıxın və məhsul ailələrinin nəzərdə tutulan istifadəsini başa düşün. Məhsulun istifadə təlimatları və peşəkar qiymətləndirmə vacibdir."
+ },
+ "index.059": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "BEAUTYMAX DƏRİNLİK"
+ },
+ "index.060": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "Dodaqlar və nazolabial qıvrımlar"
+ },
+ "index.061": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BNC Global tərəfindən Beauty Max Deep üçün təyin edilmiş istifadə və formulasiya xüsusiyyətlərini kəşf edin."
+ },
+ "index.062": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "Deep məhsulu ilə tanış olun →"
+ },
+ "index.063": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "BEAUTYMAX İNANILMIŞ"
+ },
+ "index.064": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "İncə xətlər üçün düstur."
+ },
+ "index.065": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BNC Global tərəfindən izah edildiyi kimi Beauty Max Fine-nin istifadəsini və digər doldurucu variantlarından necə fərqləndiyini araşdırın."
+ },
+ "index.066": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "Gözəl məhsulla tanış olun →"
+ },
+ "index.067": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "PEŞƏKARLAR ÜÇÜN"
+ },
+ "index.068": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Ekspert"
+ },
+ "index.069": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "Qeydlər"
+ },
+ "index.070": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün qeydləri nəzərdən keçirin."
+ },
+ "index.071": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "01 / MÜNDƏRİCAT"
+ },
+ "index.072": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "Hialuron turşusu nədir?"
+ },
+ "index.073": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "HA tərkibli dermal doldurucu formulalarının əsas komponentlərini müəyyən edin."
+ },
+ "index.074": {
+  "g": "index",
+  "type": "text",
+  "tag": "strong",
+  "value": "Daha çox oxu →"
+ },
+ "index.075": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "02 / FORMULYASİYA"
+ },
+ "index.076": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "Lidokainin rolu"
+ },
+ "index.077": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Lidokainin preparatda niyə istifadə olunduğunu kəşf edin."
+ },
+ "index.078": {
+  "g": "index",
+  "type": "text",
+  "tag": "strong",
+  "value": "Daha çox oxu →"
+ },
+ "index.079": {
+  "g": "index",
+  "type": "text",
+  "tag": "span",
+  "value": "03 / QABLAŞDIRMA"
+ },
+ "index.080": {
+  "g": "index",
+  "type": "text",
+  "tag": "h3",
+  "value": "Məhsul etiketini oxumaq"
+ },
+ "index.081": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Qablaşdırma məlumatlarına, partiya nömrəsinə, son istifadə tarixinə və istehsalçı məlumatlarına ümumi baxış."
+ },
+ "index.082": {
+  "g": "index",
+  "type": "text",
+  "tag": "strong",
+  "value": "Daha çox oxu →"
+ },
+ "index.083": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Azərbaycan"
+ },
+ "index.084": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "BeautyMax haqqında"
+ },
+ "index.085": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax, BeautyMax Azərbaycan şirkətinin brendidir. Kolleksiyaya beş lidokain əsaslı dermal doldurucu variantı, eləcə də NAD+ daxildir."
+ },
+ "index.086": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "BeautyMax Azərbaycan ilə əlaqə saxlayın"
+ },
+ "index.087": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/deep-transparent-20261116.webp"
+ },
+ "index.088": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/nad-plus-transparent-20261116.webp"
+ },
+ "index.089": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BEAUTYMAX AZƏRBAYCAN"
+ },
+ "index.090": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Güclü bir brend,"
+ },
+ "index.091": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "institusional təməl"
+ },
+ "index.092": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax, 2020-ci ildə İstanbulda qurulan BeautyMax Azərbaycan brendidir. BNC Global-ın estetika və gözəllik sənayesinə korporativ yanaşması haqqında daha çox məlumat əldə edin."
+ },
+ "index.093": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "BeautyMax ilə tanış olun."
+ },
+ "index.094": {
+  "g": "index",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/beautymax-logo.webp"
+ },
+ "index.095": {
+  "g": "index",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax"
+ },
+ "index.096": {
+  "g": "index",
+  "type": "text",
+  "tag": "small",
+  "value": "BeautyMax Azərbaycan brendidir."
+ },
+ "index.097": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "MƏHSUL / TƏCHİZAT / BİZNES TƏRƏFDAŞLIĞI"
+ },
+ "index.098": {
+  "g": "index",
+  "type": "text",
+  "tag": "h2",
+  "value": "Ehtiyaclarınız üçün"
+ },
+ "index.099": {
+  "g": "index",
+  "type": "text",
+  "tag": "em",
+  "value": "Əlaqə saxlayın."
+ },
+ "index.100": {
+  "g": "index",
+  "type": "text",
+  "tag": "p",
+  "value": "Məhsul haqqında məlumat, az miqdarda sifarişlər, toplu alış-verişlər və ya biznes tərəfdaşlıqları üçün sorğunuzu yaradın. Satış şərtləri və uyğunluğu məhsulun hüquqi təsnifatına uyğun olaraq əlavə olaraq qiymətləndiriləcək."
+ },
+ "index.101": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsul və təklif tələbi"
+ },
+ "index.102": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "WhatsApp vasitəsilə ünsiyyət"
+ },
+ "index.103": {
+  "g": "index",
+  "type": "text",
+  "tag": "a",
+  "value": "Biznes tərəfdaşlığı"
+ },
+ "katalog.001": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "katalog.002": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "BEAUTYMAX · PEŞƏKAR MƏHSUL MƏLUMATI"
+ },
+ "katalog.003": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h1",
+  "value": "BeautyMax"
+ },
+ "katalog.004": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "Texniki"
+ },
+ "katalog.005": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "Kataloq"
+ },
+ "katalog.006": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Kataloqda sadalanan hialuron turşusu əsaslı dermal doldurucu seriyasının texniki xüsusiyyətlərini və tətbiq sahələrini müqayisə edin. Fine, Deep və Sub-Q məhsullarını bir yerdə tapın."
+ },
+ "katalog.007": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsulları müqayisə edin"
+ },
+ "katalog.008": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün məhsullar"
+ },
+ "katalog.009": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "03"
+ },
+ "katalog.010": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "Doldurucu seriyası"
+ },
+ "katalog.011": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "20"
+ },
+ "katalog.012": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "mq/ml"
+ },
+ "katalog.013": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "Hialuron turşusu"
+ },
+ "katalog.014": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "3"
+ },
+ "katalog.015": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "mq/ml"
+ },
+ "katalog.016": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "Lidokain HCl"
+ },
+ "katalog.017": {
+  "g": "katalog",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/fine-transparent-20261116.webp"
+ },
+ "katalog.018": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Fine qablaşdırması"
+ },
+ "katalog.019": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "figcaption",
+  "value": "FINE"
+ },
+ "katalog.020": {
+  "g": "katalog",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/deep-transparent-20261116.webp"
+ },
+ "katalog.021": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Deep qablaşdırması"
+ },
+ "katalog.022": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "figcaption",
+  "value": "DEEP"
+ },
+ "katalog.023": {
+  "g": "katalog",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/sub-q-transparent-20261116.webp"
+ },
+ "katalog.024": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Sub-Q qablaşdırması"
+ },
+ "katalog.025": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "figcaption",
+  "value": "SUB-Q"
+ },
+ "katalog.026": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "BeautyMax Azərbaycan brendidir."
+ },
+ "katalog.027": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsul seriyası"
+ },
+ "katalog.028": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Texniki müqayisə"
+ },
+ "katalog.029": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Formul"
+ },
+ "katalog.030": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Məlumat vermək"
+ },
+ "katalog.031": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "NƏZƏR / DƏRİN / ALT-Q"
+ },
+ "katalog.032": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h2",
+  "value": "Üç fərqli məhsul."
+ },
+ "katalog.033": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "Tək bir kolleksiya."
+ },
+ "katalog.034": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu bölmədə, BeautyMax With Lidocaine seriyasındakı Fine, Deep və Sub-Q məhsullarının profillərini, nəzərdə tutulan istifadəsini və əsas texniki xüsusiyyətlərini müqayisə edə bilərsiniz."
+ },
+ "katalog.035": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "01 / YAXŞI"
+ },
+ "katalog.036": {
+  "g": "katalog",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/fine-transparent-20261116.webp"
+ },
+ "katalog.037": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Fine qutusunun ön tərəfi"
+ },
+ "katalog.038": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "İNCİ VƏ SƏTH XƏTTLƏRİ"
+ },
+ "katalog.039": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "BeautyMax"
+ },
+ "katalog.040": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "Fine"
+ },
+ "katalog.041": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Fine, incə xətlərə və səthi qırışlara yönəlmiş bir sıra məhsullardır. Alındakı və göz ətrafındakı incə xətlər məhsul profilindəki vurğulanan sahələrdir."
+ },
+ "katalog.042": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Fine məhsuluna nəzər yetirin."
+ },
+ "katalog.043": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "02 / DƏRİNLİK"
+ },
+ "katalog.044": {
+  "g": "katalog",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/deep-transparent-20261116.webp"
+ },
+ "katalog.045": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Deep qutusunun ön tərəfi."
+ },
+ "katalog.046": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "ORTA VƏ GÖRÜNƏN ÜZ XÜSUSİYYƏTLƏRİ"
+ },
+ "katalog.047": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "BeautyMax"
+ },
+ "katalog.048": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "Deep"
+ },
+ "katalog.049": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Deep, orta və nəzərə çarpan üz xətləri və konturları üçün hazırlanmış məhsullar seriyasıdır. Məhsulun profilinə burun-dodaq qırışları, marionet xətləri və ağız küncləri daxildir."
+ },
+ "katalog.050": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Deep məhsuluna nəzər yetirin."
+ },
+ "katalog.051": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "03 / SUB-Q"
+ },
+ "katalog.052": {
+  "g": "katalog",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/sub-q-transparent-20261116.webp"
+ },
+ "katalog.053": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Sub-Q korpusunun ön görünüşü"
+ },
+ "katalog.054": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "HƏCM VƏ ÜZ KONTURU"
+ },
+ "katalog.055": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "BeautyMax"
+ },
+ "katalog.056": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "Sub-Q"
+ },
+ "katalog.057": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Sub-Q, həcm və üz konturuna diqqət yetirən seriya seçimidir. Məhsul profilində çənə, çənə xətti və yanaq sümüyü sahəsi vurğulanmışdır."
+ },
+ "katalog.058": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Sub-Q məhsuluna nəzər yetirin."
+ },
+ "katalog.059": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "TEXNİKİ KATALOQ / MÜQAYİSƏ"
+ },
+ "katalog.060": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h2",
+  "value": "Əsas texnikalar"
+ },
+ "katalog.061": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "xüsusiyyətlər"
+ },
+ "katalog.062": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "BeautyMax Fine, Deep və Sub-Q məhsullarının əsas texniki xüsusiyyətlərini yan-yana müqayisə edin. Məhsulun xüsusiyyətləri və istifadə təlimatları üçün mövcud məhsul etiketinə və rəsmi istifadə qaydalarına baxın."
+ },
+ "katalog.063": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "th",
+  "value": "Texniki xüsusiyyətlər"
+ },
+ "katalog.064": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Fine"
+ },
+ "katalog.065": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Deep"
+ },
+ "katalog.066": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Sub-Q"
+ },
+ "katalog.067": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "th",
+  "value": "Hialuron turşusu"
+ },
+ "katalog.068": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "20 mq/ml"
+ },
+ "katalog.069": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "20 mq/ml"
+ },
+ "katalog.070": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "20 mq/ml"
+ },
+ "katalog.071": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "th",
+  "value": "Lidokain hidroxlorid"
+ },
+ "katalog.072": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "3 mq/ml"
+ },
+ "katalog.073": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "3 mq/ml"
+ },
+ "katalog.074": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "3 mq/ml"
+ },
+ "katalog.075": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "th",
+  "value": "Şprisin həcmi"
+ },
+ "katalog.076": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "1 ml"
+ },
+ "katalog.077": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "1 ml"
+ },
+ "katalog.078": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "1 ml"
+ },
+ "katalog.079": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "th",
+  "value": "İynə seçimləri"
+ },
+ "katalog.080": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "27G TW / 30G TW"
+ },
+ "katalog.081": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "27G TW"
+ },
+ "katalog.082": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "25G TW / 27G TW"
+ },
+ "katalog.083": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "th",
+  "value": "Məhsul profili"
+ },
+ "katalog.084": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "İncə və dayaz xətlər"
+ },
+ "katalog.085": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "Orta/görünən qıvrımlar"
+ },
+ "katalog.086": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "td",
+  "value": "Həcm və kontur"
+ },
+ "katalog.087": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "* İynə seçimləri məhsul variantından asılı olaraq dəyişə bilər. Cari qutunun tərkibi və istifadə məlumatları üçün məhsul etiketinə və rəsmi istifadə təlimatlarına baxın."
+ },
+ "katalog.088": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "FORMULAYLA TANIŞ OLUN"
+ },
+ "katalog.089": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h2",
+  "value": "gel quruluşu"
+ },
+ "katalog.090": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "anlamaq"
+ },
+ "katalog.091": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Çarpaz əlaqəli hialuron turşusu, elastiklik, koheziya və özlülük kimi xüsusiyyətlərlə yanaşı, dermal doldurucu formulalarının peşəkar texniki qiymətləndirilməsində nəzərə alınan əsas anlayışlardır."
+ },
+ "katalog.092": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Ekspert qeydlərini oxuyun."
+ },
+ "katalog.093": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "01"
+ },
+ "katalog.094": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "Çarpaz əlaqəli hialuron turşusu"
+ },
+ "katalog.095": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Gel quruluşunun və formulasiya xüsusiyyətlərinin qiymətləndirilməsində fərqlənən əsas komponent."
+ },
+ "katalog.096": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "02"
+ },
+ "katalog.097": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "Elastiklik (G′)"
+ },
+ "katalog.098": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Bir gelin elastik davranışını təsvir edən reoloji xüsusiyyətlərdən biridir."
+ },
+ "katalog.099": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "03"
+ },
+ "katalog.100": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "Uyğunluq və özlülük"
+ },
+ "katalog.101": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Gel bütövlüyü və axın davranışı ilə əlaqəli iki ayrı texniki spesifikasiya."
+ },
+ "katalog.102": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "04"
+ },
+ "katalog.103": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h3",
+  "value": "Lidokain tərkibli formula"
+ },
+ "katalog.104": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "İncə, Dərin və Sub-Q formulaları lidokain hidroxlorid ehtiva edir."
+ },
+ "katalog.105": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "MƏHSUL MƏLUMATI"
+ },
+ "katalog.106": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h2",
+  "value": "Qablaşdırma və"
+ },
+ "katalog.107": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "saxlama"
+ },
+ "katalog.108": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Hər bir məhsul üçün qablaşdırma, etiketləmə, seriya nömrəsi, son istifadə tarixi və rəsmi istifadə təlimatları prioritetləşdirilir."
+ },
+ "katalog.109": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "01"
+ },
+ "katalog.110": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "1 ml"
+ },
+ "katalog.111": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Əvvəlcədən doldurulmuş Fine, Deep və Sub-Q məhsullarının həcmi"
+ },
+ "katalog.112": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "02"
+ },
+ "katalog.113": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "2–25 °C"
+ },
+ "katalog.114": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Məhsulların saxlanma şərtləri: Birbaşa günəş işığından və şaxtadan qoruyun."
+ },
+ "katalog.115": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "span",
+  "value": "03"
+ },
+ "katalog.116": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "24 ay"
+ },
+ "katalog.117": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Göstərilən raf ömrü qablaşdırmada göstərilən son istifadə tarixinə əsaslanır."
+ },
+ "katalog.118": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "strong",
+  "value": "Peşəkar məlumat"
+ },
+ "katalog.119": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu səhifədəki texniki məlumatlar yalnız məhsulun təqdimatı və müqayisəsi məqsədləri üçün nəzərdə tutulub; bu, istifadə üçün təlimat və ya fərdiləşdirilmiş müalicə üçün tövsiyə deyil. Məhsulun uyğunluğu, əks göstərişləri və istifadə şərtləri üçün mövcud rəsmi istifadə təlimatları və ixtisaslı səhiyyə mütəxəssislərinin qiymətləndirməsi nəzərə alınmalıdır."
+ },
+ "katalog.120": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "KƏŞF EDİN"
+ },
+ "katalog.121": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "h2",
+  "value": "BeautyMax kolleksiyası ilə"
+ },
+ "katalog.122": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "em",
+  "value": "davam et"
+ },
+ "katalog.123": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "p",
+  "value": "NAD+ da daxil olmaqla bütün BeautyMax məhsulları üçün ayrı səhifələr və şəkillər hazırdır."
+ },
+ "katalog.124": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Bütün məhsullara baxın."
+ },
+ "katalog.125": {
+  "g": "katalog",
+  "type": "text",
+  "tag": "a",
+  "value": "Məhsul və təklif tələbi"
+ },
+ "kvkk.001": {
+  "g": "kvkk",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "siparis-talebi.001": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "siparis-talebi.002": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "MƏHSUL VƏ TƏCHİZAT SORĞUSU"
+ },
+ "siparis-talebi.003": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "h1",
+  "value": "Zəhmət olmasa, ehtiyaclarınızı dəqiqləşdirin."
+ },
+ "siparis-talebi.004": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "em",
+  "value": "Sizinlə əlaqə saxlayaq."
+ },
+ "siparis-talebi.005": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "Miqdar, məhsul və şirkət məlumatları daxil olmaqla, BeautyMax məhsul ailəsi üçün sorğunuzu hazırlayın. Bu sorğu satış təsdiqi və ya sifarişin qəbul edilməsi demək deyil."
+ },
+ "siparis-talebi.006": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "TƏCHİZAT MƏLUMATI"
+ },
+ "siparis-talebi.007": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "h2",
+  "value": "Kiçik miqdarda və ya toplu sifariş"
+ },
+ "siparis-talebi.008": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu, klinikalardan və səlahiyyətli müəssisələrdən məhsul məlumatları və təchizat tələbləri üçün hazırlanmış bir ünsiyyət platformasıdır. Məhsulun hüquqi təsnifatı və alıcının uyğunluğu təsdiqlənmədən satışlar yekunlaşdırılmır."
+ },
+ "siparis-talebi.009": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "div",
+  "value": "İnyeksiya üçün tibbi cihazlar səlahiyyətli səhiyyə mütəxəssislərinə və tətbiq olunan satış qaydalarına tabedir. Bu forma onlayn ödənişləri və ya birbaşa satış əməliyyatlarını emal etmir."
+ },
+ "siparis-talebi.010": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "h2",
+  "value": "Təchizat sorğusu yaradın."
+ },
+ "siparis-talebi.011": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Maraqlandığınız məhsul"
+ },
+ "siparis-talebi.012": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "option",
+  "value": "Məhsul seçin"
+ },
+ "siparis-talebi.013": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Tələb olunan miqdar"
+ },
+ "siparis-talebi.014": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Sorğu növü"
+ },
+ "siparis-talebi.015": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "option",
+  "value": "Kiçik miqdarda təchizat"
+ },
+ "siparis-talebi.016": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "option",
+  "value": "Topdan alış"
+ },
+ "siparis-talebi.017": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "option",
+  "value": "Françayzinq / biznes tərəfdaşlığı"
+ },
+ "siparis-talebi.018": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Şirkət / Klinika / Səlahiyyətli Biznes"
+ },
+ "siparis-talebi.019": {
+  "g": "siparis-talebi",
+  "type": "attr",
+  "tag": "input[placeholder]",
+  "value": "Şirkət və ya qurumun adı"
+ },
+ "siparis-talebi.020": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Ad və soyad"
+ },
+ "siparis-talebi.021": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Şəhər"
+ },
+ "siparis-talebi.022": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Telefon"
+ },
+ "siparis-talebi.023": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "E-poçt"
+ },
+ "siparis-talebi.024": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "label",
+  "value": "Əlavə qeyd"
+ },
+ "siparis-talebi.025": {
+  "g": "siparis-talebi",
+  "type": "attr",
+  "tag": "textarea[placeholder]",
+  "value": "Zəhmət olmasa, ehtiyaclarınızı və ya suallarınızı dəqiqləşdirin."
+ },
+ "siparis-talebi.026": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "span",
+  "value": "Başa düşürəm ki, bu sahə yalnız təchizat/məlumat sorğusu yaradır və məhsulların satışı zəruri hüquqi şərtlərə tabedir."
+ },
+ "siparis-talebi.027": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "Şəxsi məlumatlarınızın emalı ilə bağlı məlumat"
+ },
+ "siparis-talebi.028": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "a",
+  "value": "Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni"
+ },
+ "siparis-talebi.029": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "ve"
+ },
+ "siparis-talebi.030": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "a",
+  "value": "Məxfilik Siyasəti"
+ },
+ "siparis-talebi.031": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil."
+ },
+ "siparis-talebi.032": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "button",
+  "value": "Sorğu mesajını hazırlayın →"
+ },
+ "siparis-talebi.033": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "Sorğunuzun mətni hazırdır. Göndərmək üçün WhatsApp-ı açın və ya aşağıdakı e-poçtu göndərin; mesajı kopyalaya bilərsiniz."
+ },
+ "siparis-talebi.034": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "a",
+  "value": "WhatsApp vasitəsilə göndərin"
+ },
+ "siparis-talebi.035": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "a",
+  "value": "E-poçt vasitəsilə göndərin"
+ },
+ "siparis-talebi.036": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "button",
+  "value": "Mətni kopyalayın"
+ },
+ "siparis-talebi.037": {
+  "g": "siparis-talebi",
+  "type": "text",
+  "tag": "p",
+  "value": "Bu forma avtomatik olaraq məlumat göndərmir və ya saxlamır. WhatsApp və ya e-poçt tətbiqiniz açılacaq; mesajın göndərilməsini təsdiqləməlisiniz."
+ },
+ "urunler.001": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "urunler.002": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "a",
+  "value": "Ana səhifə"
+ },
+ "urunler.003": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "li",
+  "value": "Məhsullar"
+ },
+ "urunler.004": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "h1",
+  "value": "Məhsullar"
+ },
+ "urunler.005": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "p",
+  "value": "məhsul"
+ },
+ "urunler.006": {
+  "g": "urunler",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/fine-transparent-20261116.webp"
+ },
+ "urunler.007": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Fine qutusu"
+ },
+ "urunler.008": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "h3",
+  "value": "Fine"
+ },
+ "urunler.009": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "p",
+  "value": "Lidokain ilə · 1 ml"
+ },
+ "urunler.010": {
+  "g": "urunler",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/deep-transparent-20261116.webp"
+ },
+ "urunler.011": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Deep qutu"
+ },
+ "urunler.012": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "h3",
+  "value": "Deep"
+ },
+ "urunler.013": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "p",
+  "value": "Lidokain ilə · 1 ml"
+ },
+ "urunler.014": {
+  "g": "urunler",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/sub-q-transparent-20261116.webp"
+ },
+ "urunler.015": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax Sub-Q qutusu"
+ },
+ "urunler.016": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "h3",
+  "value": "Sub-Q"
+ },
+ "urunler.017": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "p",
+  "value": "Lidokain ilə · 1 ml"
+ },
+ "urunler.018": {
+  "g": "urunler",
+  "type": "img",
+  "tag": "img",
+  "value": "/assets/nad-plus-transparent-20261116.webp"
+ },
+ "urunler.019": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "BeautyMax NAD+ qutusu"
+ },
+ "urunler.020": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "h3",
+  "value": "NAD+"
+ },
+ "urunler.021": {
+  "g": "urunler",
+  "type": "text",
+  "tag": "p",
+  "value": "Gənclik Eliksiri · 2 flakon"
+ },
+ "uzman-notlari.001": {
+  "g": "uzman-notlari",
+  "type": "text",
+  "tag": "a",
+  "value": "Məzmuna keçin"
+ },
+ "products.cat-dolgular": {
+  "g": "products",
+  "type": "text",
+  "tag": "категория",
+  "value": "Doldurucular"
+ },
+ "products.cat-nad-pn": {
+  "g": "products",
+  "type": "text",
+  "tag": "категория",
+  "value": "NAD+"
+ },
+ "products.cat-baxim": {
+  "g": "products",
+  "type": "text",
+  "tag": "категория",
+  "value": "Dəri baxımı"
+ },
+ "products.cat-dudak": {
+  "g": "products",
+  "type": "text",
+  "tag": "категория",
+  "value": "Dodaq baxımı"
+ },
+ "products.cat-diger": {
+  "g": "products",
+  "type": "text",
+  "tag": "категория",
+  "value": "Digər"
+ }
+}

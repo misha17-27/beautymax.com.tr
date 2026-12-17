@@ -7,6 +7,7 @@
   <title>Вход — BeautyMax admin</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="/admin/admin.css">
+  <?php if (turnstile_enabled()): ?><script src="<?= e(TURNSTILE_SCRIPT) ?>" async defer></script><?php endif; ?>
 </head>
 <body>
 <main class="auth">
@@ -24,6 +25,9 @@
       <label for="password">Пароль</label>
       <input id="password" type="password" name="password" required autocomplete="current-password">
     </div>
+    <?php if (turnstile_enabled()): ?>
+    <div class="field"><div class="cf-turnstile" data-sitekey="<?= e(setting('turnstile_site_key')) ?>" data-language="ru"></div></div>
+    <?php endif; ?>
     <button class="btn btn-gold" type="submit">Войти</button>
   </form>
 </main>

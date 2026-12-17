@@ -114,3 +114,8 @@ a:hover .bm-premium-arrow {transform:translate(2px,-2px)}
  .bm-lip-promo h2{font-size:clamp(34px,8vw,50px)}
 }
 @media(prefers-reduced-motion:reduce){.bm-hero-art .bm-hero-cutout,.bm-lip-promo-art img{transition:none!important}}
+/* Working hours and social links (Admin → Контакты и соцсети) */
+.bm-hours{color:#b9c3d3}
+.bm-social{display:flex;gap:10px;flex-wrap:wrap}
+.bm-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:#e5eaf1;transition:border-color .2s,color .2s}
+.bm-social a:hover{border-color:#c9a45c;color:#c9a45c}

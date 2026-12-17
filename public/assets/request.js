@@ -15,14 +15,16 @@ if(form){
   e.preventDefault(); if(!form.reportValidity())return;
   const data=new FormData(form);
   const get=k=>String(data.get(k)||'').trim();
+  if(form.querySelector('.cf-turnstile')&&!get('cf-turnstile-response')){alert('Zəhmət olmasa, robot olmadığınızı təsdiqləyin.');return}
   const text=['Salam, BeautyMax məhsulları üçün təchizat / məlumat sorğum var.','','Məhsul: '+get('product'),'Miqdar: '+get('quantity'),'Sorğu növü: '+get('type'),'Şirkət/Klinika: '+get('company'),'Əlaqədar şəxs: '+get('name'),'Telefon: '+get('phone'),'E-poçt: '+get('email'),'Şəhər: '+get('city'),'Qeyd: '+(get('note')||'-'),'','Məhsulun mövcudluğu, təchizat şərtləri və qiymət barədə geri dönüş xahiş edirəm.'].join('\n');
   draft.value=text;
   mail.href='mailto:'+(BM.email||'')+'?subject='+encodeURIComponent('BeautyMax məhsul təchizatı sorğusu')+'&body='+encodeURIComponent(text);
   if(whatsapp)whatsapp.href='https://wa.me/'+(BM.wa||'')+'?text='+encodeURIComponent(text);
   fetch('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({
    type:'supply',product:get('product'),quantity:get('quantity'),type_label:get('type'),company:get('company'),
-   name:get('name'),phone:get('phone'),email:get('email'),city:get('city'),note:get('note'),website:get('website')
-  })}).catch(()=>{});
+   name:get('name'),phone:get('phone'),email:get('email'),city:get('city'),note:get('note'),website:get('website'),
+   'cf-turnstile-response':get('cf-turnstile-response')
+  })}).catch(()=>{}).finally(()=>{if(window.turnstile)window.turnstile.reset()});
   out.hidden=false;out.scrollIntoView({behavior:'smooth',block:'center'});
  });
  form.addEventListener('input',()=>{out.hidden=true});

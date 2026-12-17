@@ -18,46 +18,47 @@
   <script src="/assets/motion.js" defer></script>
 <link rel="stylesheet" href="/assets/legal.css"><link rel="stylesheet" href="/assets/bm-tracking.css"><script defer src="/assets/bm-tracking.js"></script><link rel="stylesheet" href="/assets/professional.css"><script defer src="/assets/professional.js"></script></head>
 <body>
-  <a class="skip-link" href="#main">Məzmuna keçin</a>
+  <a class="skip-link" href="#main"><?= t('bayilik.001') ?></a>
   <?php partial('header'); ?>
   <main id="main"><section class="form-page section">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="index.html">Ana səhifə</a></li><li aria-current="page">Distribütorluq müraciəti</li></ol></nav>
+    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="index.html"><?= t('bayilik.002') ?></a></li><li aria-current="page"><?= t('bayilik.003') ?></li></ol></nav>
     <div class="form-grid">
       <div class="form-intro">
-        <p class="kicker"><span></span> BeautyMax Azərbaycan</p>
-        <h1>Distribütorluq müraciəti</h1>
-        <p>Şirkətiniz və ya klinikanız üçün BeautyMax franşizası müraciətinizi təqdim edin.</p>
+        <p class="kicker"><span></span> <?= t('bayilik.004') ?></p>
+        <h1><?= t('bayilik.005') ?></h1>
+        <p><?= t('bayilik.006') ?></p>
         <div class="form-contact">
-          <p>Tətbiqlə bağlı suallarınız üçün,</p>
+          <p><?= t('bayilik.007') ?></p>
           <a class="text-link" href="mailto:{{email}}">{{email}} <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
         </div>
       </div>
       <div class="form-panel">
         <form data-application data-recipient="{{email}}" hidden><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <h2>Tətbiq Məlumatı</h2>
+          <h2><?= t('bayilik.008') ?></h2>
           <div class="form-fields">
-            <label class="span-two">Şirkət və ya klinikanın adı <span aria-hidden="true">*</span><input required name="company" pattern=".*\S.*" autocomplete="organization" maxlength="120"></label>
-            <label>Səlahiyyətli şəxsin tam adı <span aria-hidden="true">*</span><input required name="person" pattern=".*\S.*" autocomplete="name" maxlength="100"></label>
-            <label>İl <span aria-hidden="true">*</span><input required name="city" pattern=".*\S.*" autocomplete="address-level1" maxlength="60"></label>
-            <label>E-poçt <span aria-hidden="true">*</span><input required type="email" name="email" autocomplete="email" maxlength="140"></label>
-            <label>Telefon<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
-            <label class="span-two">Ərizə qeydi<textarea name="message" rows="4" maxlength="700"></textarea></label>
+            <label class="span-two"><?= t('bayilik.009') ?> <span aria-hidden="true">*</span><input required name="company" pattern=".*\S.*" autocomplete="organization" maxlength="120"></label>
+            <label><?= t('bayilik.010') ?> <span aria-hidden="true">*</span><input required name="person" pattern=".*\S.*" autocomplete="name" maxlength="100"></label>
+            <label><?= t('bayilik.011') ?> <span aria-hidden="true">*</span><input required name="city" pattern=".*\S.*" autocomplete="address-level1" maxlength="60"></label>
+            <label><?= t('bayilik.012') ?> <span aria-hidden="true">*</span><input required type="email" name="email" autocomplete="email" maxlength="140"></label>
+            <label><?= t('bayilik.013') ?><input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
+            <label class="span-two"><?= t('bayilik.014') ?><textarea name="message" rows="4" maxlength="700"></textarea></label>
           </div>
-          <p class="form-note">Məlumat elektron poçt qaralamasına köçürülür. Ərizəni elektron poçt ərizənizdən təqdim edirsiniz.</p><p class="bm-legal-inline">Şəxsi məlumatlarınızın emalı ilə bağlı məlumat <a href="kvkk.html">Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni</a> ve <a href="gizlilik-politikasi.html">Məxfilik Siyasəti</a> Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil.</p>
-          <button type="submit" class="button button-dark">E-poçt qaralamanızı hazırlayın. <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></button>
+          <p class="form-note"><?= t('bayilik.015') ?></p><p class="bm-legal-inline"><?= t('bayilik.016') ?> <a href="kvkk.html"><?= t('bayilik.017') ?></a> <?= t('bayilik.018') ?> <a href="gizlilik-politikasi.html"><?= t('bayilik.019') ?></a> <?= t('bayilik.020') ?></p>
+          <?= turnstile_widget() ?>
+          <button type="submit" class="button button-dark"><?= t('bayilik.021') ?> <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></button>
           <div class="application-result" data-application-result hidden>
-            <p role="status" tabindex="-1" data-application-status>Qaralamanız hazırdır.</p>
+            <p role="status" tabindex="-1" data-application-status><?= t('bayilik.022') ?></p>
             <div class="application-actions">
-              <a class="text-link" data-application-mail>E-poçt tətbiqini açın. <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-              <button type="button" class="text-link" data-application-copy>Mətni kopyalayın</button>
+              <a class="text-link" data-application-mail><?= t('bayilik.023') ?> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+              <button type="button" class="text-link" data-application-copy><?= t('bayilik.024') ?></button>
             </div>
-            <label class="sr-only" for="application-draft">Ərizə mətni</label>
+            <label class="sr-only" for="application-draft"><?= t('bayilik.025') ?></label>
             <textarea id="application-draft" data-application-draft readonly rows="8"></textarea>
             <p class="sr-only" role="status" data-copy-status></p>
           </div>
         </form>
-        <div class="form-fallback" data-application-fallback><p class="bm-legal-inline">Şəxsi məlumatlarınızın emalı ilə bağlı məlumat <a href="kvkk.html">Şəxsi Məlumatların Qorunması Qanunu (KVKK) Məlumat Mətni</a> ve <a href="gizlilik-politikasi.html">Məxfilik Siyasəti</a> Bu məlumatı onların səhifələrində tapa bilərsiniz. Bu məlumat marketinq açıqlaması və ya açıq razılıq tələbi deyil.</p><h2>E-poçt vasitəsilə müraciət edin.</h2><p>Şirkətinizin və ya klinikanızın adını və əlaqə məlumatlarınızı daxil edərək dilerlik ərizənizi BeautyMax Azərbaycana təqdim edin.</p><a class="button button-dark" href="mailto:{{email}}?subject=BeautyMax%20Bayilik%20Ba%C5%9Fvurusu">E-poçt yazın <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+        <div class="form-fallback" data-application-fallback><p class="bm-legal-inline"><?= t('bayilik.026') ?> <a href="kvkk.html"><?= t('bayilik.027') ?></a> <?= t('bayilik.028') ?> <a href="gizlilik-politikasi.html"><?= t('bayilik.029') ?></a> <?= t('bayilik.030') ?></p><h2><?= t('bayilik.031') ?></h2><p><?= t('bayilik.032') ?></p><a class="button button-dark" href="mailto:{{email}}?subject=BeautyMax%20Bayilik%20Ba%C5%9Fvurusu"><?= t('bayilik.033') ?> <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
       </div>
     </div>
   </div>

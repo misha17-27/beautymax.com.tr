@@ -18,27 +18,27 @@
   <script src="/assets/motion.js" defer></script>
 <link rel="stylesheet" href="/assets/legal.css"><link rel="stylesheet" href="/assets/bm-tracking.css"><script defer src="/assets/bm-tracking.js"></script><link rel="stylesheet" href="/assets/professional.css"><script defer src="/assets/professional.js"></script></head>
 <body>
-  <a class="skip-link" href="#main">Məzmuna keçin</a>
+  <a class="skip-link" href="#main"><?= t('urunler.001') ?></a>
   <?php partial('header'); ?>
   <main id="main"><section class="catalog section" id="urunler" aria-labelledby="catalog-title" data-catalog>
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="index.html">Ana səhifə</a></li><li aria-current="page">Məhsullar</li></ol></nav>
+    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="index.html"><?= t('urunler.002') ?></a></li><li aria-current="page"><?= t('urunler.003') ?></li></ol></nav>
     <div class="catalog-head">
       <div>
-        <h1 id="catalog-title">Məhsullar</h1>
-        <p class="catalog-count" data-product-count role="status"><?= count(products()) ?> məhsul</p>
+        <h1 id="catalog-title"><?= t('urunler.004') ?></h1>
+        <p class="catalog-count" data-product-count role="status"><?= count(products()) ?> <?= t('urunler.005') ?></p>
       </div>
       <div class="filters" aria-label="Məhsul kateqoriyaları" role="group" data-filters hidden><?php partial('product-filters'); ?></div>
     </div>
     <div class="product-grid"><article class="product-card" data-product-category="dolgular">
   <a href="beautymax-fine.html" aria-label="BeautyMax Fine məhsuluna baxın">
     <div class="card-visual card-visual--fine">
-      <img src="/assets/fine-transparent-20261116.webp" alt="BeautyMax Fine qutusu" loading="lazy" decoding="async">
+      <img src="<?= img_src('urunler.006', '/assets/fine-transparent-20261116.webp') ?>" alt="<?= t('urunler.007') ?>" loading="lazy" decoding="async">
     </div>
     <div class="card-content">
       <div>
-        <h3>Fine</h3>
-        <p>Lidokain ilə · 1 ml</p>
+        <h3><?= t('urunler.008') ?></h3>
+        <p><?= t('urunler.009') ?></p>
       </div>
       <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
     </div>
@@ -47,12 +47,12 @@
 <article class="product-card" data-product-category="dolgular">
   <a href="beautymax-deep.html" aria-label="BeautyMax Deep məhsuluna baxın">
     <div class="card-visual card-visual--deep">
-      <img src="/assets/deep-transparent-20261116.webp" alt="BeautyMax Deep qutu" loading="lazy" decoding="async">
+      <img src="<?= img_src('urunler.010', '/assets/deep-transparent-20261116.webp') ?>" alt="<?= t('urunler.011') ?>" loading="lazy" decoding="async">
     </div>
     <div class="card-content">
       <div>
-        <h3>Deep</h3>
-        <p>Lidokain ilə · 1 ml</p>
+        <h3><?= t('urunler.012') ?></h3>
+        <p><?= t('urunler.013') ?></p>
       </div>
       <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
     </div>
@@ -61,12 +61,12 @@
 <article class="product-card" data-product-category="dolgular">
   <a href="beautymax-sub-q.html" aria-label="BeautyMax Sub-Q məhsuluna baxın">
     <div class="card-visual card-visual--sub-q">
-      <img src="/assets/sub-q-transparent-20261116.webp" alt="BeautyMax Sub-Q qutusu" loading="lazy" decoding="async">
+      <img src="<?= img_src('urunler.014', '/assets/sub-q-transparent-20261116.webp') ?>" alt="<?= t('urunler.015') ?>" loading="lazy" decoding="async">
     </div>
     <div class="card-content">
       <div>
-        <h3>Sub-Q</h3>
-        <p>Lidokain ilə · 1 ml</p>
+        <h3><?= t('urunler.016') ?></h3>
+        <p><?= t('urunler.017') ?></p>
       </div>
       <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
     </div>
@@ -75,12 +75,12 @@
 <article class="product-card" data-product-category="nad-pn">
   <a href="beautymax-nad-plus.html" aria-label="BeautyMax NAD+ məhsuluna baxın">
     <div class="card-visual card-visual--nad-plus">
-      <img src="/assets/nad-plus-transparent-20261116.webp" alt="BeautyMax NAD+ qutusu" loading="lazy" decoding="async">
+      <img src="<?= img_src('urunler.018', '/assets/nad-plus-transparent-20261116.webp') ?>" alt="<?= t('urunler.019') ?>" loading="lazy" decoding="async">
     </div>
     <div class="card-content">
       <div>
-        <h3>NAD+</h3>
-        <p>Gənclik Eliksiri · 2 flakon</p>
+        <h3><?= t('urunler.020') ?></h3>
+        <p><?= t('urunler.021') ?></p>
       </div>
       <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
     </div>

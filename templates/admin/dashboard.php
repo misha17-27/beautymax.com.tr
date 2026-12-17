@@ -1,4 +1,3 @@
-<div class="topbar"><h1>Панель управления</h1></div>
 <?php foreach ($warnings as $w): ?><div class="alert alert-warn"><?= e($w) ?></div><?php endforeach; ?>
 <div class="stats">
   <a class="stat accent" href="<?= e(admin_url('requests', ['status' => 'new'])) ?>"><b><?= $stats['new'] ?></b><span>Новых заявок</span></a>
@@ -21,7 +20,7 @@
         <td data-label="Тип"><?= $r['type'] === 'dealer' ? 'Дилерство' : 'Поставка' ?></td>
         <td data-label="Имя"><?= e($r['name'] ?: '—') ?></td>
         <td data-label="Телефон"><?= e($r['phone'] ?: '—') ?></td>
-        <td data-label="Статус"><span class="pill <?= $r['status'] === 'new' ? 'pill-new' : 'pill-ok' ?>"><?= $r['status'] === 'new' ? 'Новая' : 'Обработана' ?></span></td>
+        <td data-label="Статус"><span class="pill <?= $r['status'] === 'new' ? 'pill-new' : 'pill-ok' ?>"><?= $r['status'] === 'new' ? 'Новая' : 'Прочитана' ?></span></td>
         <td class="row-actions-cell"><a class="btn btn-light btn-sm" href="<?= e(admin_url('request_view', ['id' => $r['id']])) ?>">Открыть</a></td>
       </tr>
     <?php endforeach; ?>
@@ -33,8 +32,9 @@
   <h2>Быстрые действия</h2>
   <div class="form-actions">
     <a class="btn btn-gold" href="<?= e(admin_url('product_edit')) ?>">+ Добавить товар</a>
-    <a class="btn btn-light" href="<?= e(admin_url('pages')) ?>">Редактировать страницы</a>
-    <a class="btn btn-light" href="<?= e(admin_url('settings')) ?>">Контакты и настройки</a>
+    <a class="btn btn-light" href="<?= e(admin_url('texts')) ?>">Тексты сайта</a>
+    <a class="btn btn-light" href="<?= e(admin_url('media')) ?>">Изображения</a>
+    <a class="btn btn-light" href="<?= e(admin_url('contacts')) ?>">Контакты и соцсети</a>
     <a class="btn btn-light" href="/sitemap.xml" target="_blank" rel="noopener">sitemap.xml</a>
   </div>
 </div>

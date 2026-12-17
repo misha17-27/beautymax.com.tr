@@ -12,8 +12,8 @@ $img = function (string $field, string $label, string $hint, bool $removable) us
     <?php return ob_get_clean();
 };
 ?>
-<div class="topbar">
-  <h1><?= $id ? 'Редактирование: ' . e($f['name']) : 'Новый товар' ?></h1>
+<div class="toolbar">
+  <span></span>
   <div class="actions">
     <a class="btn btn-light" href="<?= e(admin_url('products')) ?>">← Все товары</a>
     <?php if ($id && $f['is_active']): ?><a class="btn btn-light" href="/<?= e($f['slug']) ?>.html" target="_blank" rel="noopener">Открыть на сайте</a><?php endif; ?>

@@ -18,23 +18,23 @@
   <script src="/assets/motion.js" defer></script>
 <link rel="stylesheet" href="/assets/legal.css"><link rel="stylesheet" href="/assets/bm-tracking.css"><script defer src="/assets/bm-tracking.js"></script><link rel="stylesheet" href="/assets/professional.css"><script defer src="/assets/professional.js"></script></head>
 <body>
-  <a class="skip-link" href="#main">Məzmuna keçin</a>
+  <a class="skip-link" href="#main"><?= t('iletisim.001') ?></a>
   <?php partial('header'); ?>
   <main id="main"><section class="contact-page section">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="index.html">Ana səhifə</a></li><li aria-current="page">Əlaqə</li></ol></nav>
+    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="index.html"><?= t('iletisim.002') ?></a></li><li aria-current="page"><?= t('iletisim.003') ?></li></ol></nav>
     <div class="form-grid">
       <div class="form-intro">
-        <p class="kicker"><span></span> BeautyMax Azərbaycan</p>
-        <h1>BeautyMax Əlaqə</h1>
-        <p>BeautyMax məhsulları haqqında daha çox məlumat əldə etmək, qiymətlər və mövcudluq barədə məlumat almaq və ya potensial əməkdaşlıqları müzakirə etmək üçün zəhmət olmasa, birbaşa komandamızla əlaqə saxlayın.</p>
-        <div class="bm-contact-fast"><a class="button button-gold" href="https://wa.me/{{wa_number}}?text={{wa_text}}" target="_blank" rel="noopener noreferrer">WhatsApp vasitəsilə yazın <span class="bm-premium-arrow" aria-hidden="true"></span></a><a class="button bm-contact-call" href="tel:{{phone_tel}}">İndi zəng edin: {{phone}}</a></div><p class="bm-contact-secondary">Dilerlik və korporativ tərəfdaşlıqlar üçün <a href="bayilik.html">müraciət səhifəmiz</a> Bunu da yoxlaya bilərsiniz.</p>
+        <p class="kicker"><span></span> <?= t('iletisim.004') ?></p>
+        <h1><?= t('iletisim.005') ?></h1>
+        <p><?= t('iletisim.006') ?></p>
+        <div class="bm-contact-fast"><a class="button button-gold" href="https://wa.me/{{wa_number}}?text={{wa_text}}" target="_blank" rel="noopener noreferrer"><?= t('iletisim.007') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a><a class="button bm-contact-call" href="tel:{{phone_tel}}"><?= t('iletisim.008') ?></a></div><p class="bm-contact-secondary"><?= t('iletisim.009') ?> <a href="bayilik.html"><?= t('iletisim.010') ?></a> <?= t('iletisim.011') ?></p>
       </div>
       <div class="contact-panel">
-        <h2>Rabitə Kanalları</h2>
-        <ul><li class="bm-contact-priority"><a href="https://wa.me/{{wa_number}}?text={{wa_text}}" target="_blank" rel="noopener noreferrer"><span class="bm-contact-symbol" aria-hidden="true">↗</span><span><small>Sürətli WhatsApp rabitəsi</small>{{phone}}</span><span aria-hidden="true">↗</span></a></li><li class="bm-contact-priority"><a href="tel:{{phone_tel}}"><span class="bm-contact-symbol" aria-hidden="true">☎</span><span><small>Birbaşa zəng edin / Mobil telefon</small>{{phone}}</span><span aria-hidden="true">↗</span></a></li>
-          <li><a href="mailto:{{email}}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <span><small>E-poçt</small>{{email}}</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
-          <li><a href="{{maps_url}}" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg> <span><small>Ünvan</small>{{address}}</span></a></li>
+        <h2><?= t('iletisim.012') ?></h2>
+        <ul><li class="bm-contact-priority"><a href="https://wa.me/{{wa_number}}?text={{wa_text}}" target="_blank" rel="noopener noreferrer"><span class="bm-contact-symbol" aria-hidden="true">↗</span><span><small><?= t('iletisim.013') ?></small>{{phone}}</span><span aria-hidden="true">↗</span></a></li><li class="bm-contact-priority"><a href="tel:{{phone_tel}}"><span class="bm-contact-symbol" aria-hidden="true">☎</span><span><small><?= t('iletisim.014') ?></small>{{phone}}</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:{{email}}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <span><small><?= t('iletisim.015') ?></small>{{email}}</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+          <li><a href="{{maps_url}}" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg> <span><small><?= t('iletisim.016') ?></small>{{address}}</span></a></li>
           
         </ul>
       </div>

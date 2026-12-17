@@ -111,6 +111,9 @@ function api_request(): void
         json_out(['ok' => true]);
     }
     $type = in_array($in['type'] ?? '', ['supply', 'dealer'], true) ? $in['type'] : 'supply';
+    if (!turnstile_verify(is_string($in['cf-turnstile-response'] ?? null) ? $in['cf-turnstile-response'] : '')) {
+        json_out(['ok' => false, 'error' => 'captcha'], 403);
+    }
 
     $cfg = $GLOBALS['config'];
     $st = db()->prepare("SELECT COUNT(*) FROM requests WHERE ip = ? AND created_at >= datetime('now', ?)");
@@ -140,8 +143,15 @@ function api_request(): void
         ->execute([$type, $name, $fields['company'] ?? '', $phone, $email, $fields['product'] ?? '',
             json_encode($fields, JSON_UNESCAPED_UNICODE), client_ip()]);
 
+    // Answer the visitor first, then send the e-mail (SMTP can take a few seconds).
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => true]);
+    if (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    }
     notify_new_request($type, $fields);
-    json_out(['ok' => true]);
+    exit;
 }
 
 function notify_new_request(string $type, array $fields): void
@@ -150,11 +160,17 @@ function notify_new_request(string $type, array $fields): void
     if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return;
     }
-    $subject = '=?UTF-8?B?' . base64_encode('BeautyMax: yeni ' . ($type === 'dealer' ? 'dilerlik müraciəti' : 'təchizat sorğusu')) . '?=';
-    $body = '';
+    $labels = ['product' => 'Məhsul', 'quantity' => 'Miqdar', 'type_label' => 'Sorğu növü', 'company' => 'Şirkət / klinika',
+        'name' => 'Əlaqədar şəxs', 'person' => 'Əlaqədar şəxs', 'phone' => 'Telefon', 'email' => 'E-poçt', 'city' => 'Şəhər',
+        'note' => 'Qeyd', 'message' => 'Mesaj'];
+    $title = $type === 'dealer' ? 'Yeni dilerlik müraciəti' : 'Yeni təchizat sorğusu';
+    $body = $title . "\n\n";
     foreach ($fields as $k => $v) {
-        $body .= $k . ': ' . $v . "\n";
+        $body .= ($labels[$k] ?? $k) . ': ' . $v . "\n";
     }
-    $from = 'no-reply@' . preg_replace('/[^a-z0-9.-]/i', '', (string) parse_url(setting('site_url'), PHP_URL_HOST));
-    @mail($to, $subject, $body, "From: $from\r\nContent-Type: text/plain; charset=UTF-8");
+    $body .= "\nBütün müraciətlər: " . site_url('/admin/index.php?section=requests') . "\n";
+    $err = send_mail($to, setting('site_name') . ': ' . $title, $body, $fields['email'] ?? '');
+    if ($err !== null) {
+        error_log('Request notification failed: ' . $err);
+    }
 }

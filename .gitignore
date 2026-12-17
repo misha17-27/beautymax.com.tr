@@ -10,6 +10,11 @@ storage/logs/*
 # Uploaded files
 public/uploads/products/*
 !public/uploads/products/.gitkeep
+public/uploads/media/*
+!public/uploads/media/.gitkeep
+
+# Local tooling
+.claude/
 
 # OS / editors
 .DS_Store

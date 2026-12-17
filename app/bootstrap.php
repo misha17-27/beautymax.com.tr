@@ -28,5 +28,8 @@ ini_set('error_log', STORAGE_PATH . '/logs/php-error.log');
 
 require APP_PATH . '/helpers.php';
 require APP_PATH . '/db.php';
+require APP_PATH . '/texts.php';
+require APP_PATH . '/turnstile.php';
+require APP_PATH . '/mailer.php';
 
 $GLOBALS['config'] = $config;

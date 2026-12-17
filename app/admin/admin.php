@@ -61,30 +61,58 @@ function admin_dispatch(string $section): void
     if (is_post()) {
         csrf_check();
     }
+    // section => [handler, minimal role]. Editors manage content; administrators everything.
     $routes = [
-        'dashboard'      => 'admin_dashboard',
-        'products'       => 'admin_products',
-        'product_edit'   => 'admin_product_edit',
-        'product_delete' => 'admin_product_delete',
-        'product_toggle' => 'admin_product_toggle',
-        'pages'          => 'admin_pages',
-        'page_edit'      => 'admin_page_edit',
-        'requests'       => 'admin_requests',
-        'request_view'   => 'admin_request_view',
-        'request_status' => 'admin_request_status',
-        'request_delete' => 'admin_request_delete',
-        'requests_csv'   => 'admin_requests_csv',
-        'settings'       => 'admin_settings',
-        'account'        => 'admin_account',
-        'logout'         => 'admin_do_logout',
+        'dashboard'         => ['admin_dashboard', 'editor'],
+        'texts'             => ['admin_texts', 'editor'],
+        'products'          => ['admin_products', 'editor'],
+        'product_edit'      => ['admin_product_edit', 'editor'],
+        'product_delete'    => ['admin_product_delete', 'editor'],
+        'product_toggle'    => ['admin_product_toggle', 'editor'],
+        'pages'             => ['admin_pages', 'editor'],
+        'page_edit'         => ['admin_page_edit', 'editor'],
+        'media'             => ['admin_media', 'editor'],
+        'media_upload'      => ['admin_media_upload', 'editor'],
+        'media_delete'      => ['admin_media_delete', 'editor'],
+        'contacts'          => ['admin_contacts', 'editor'],
+        'requests'          => ['admin_requests', 'editor'],
+        'request_view'      => ['admin_request_view', 'editor'],
+        'request_status'    => ['admin_request_status', 'editor'],
+        'request_delete'    => ['admin_request_delete', 'editor'],
+        'requests_read_all' => ['admin_requests_read_all', 'editor'],
+        'requests_csv'      => ['admin_requests_csv', 'editor'],
+        'settings'          => ['admin_settings', 'admin'],
+        'mail'              => ['admin_mail', 'admin'],
+        'mail_test'         => ['admin_mail_test', 'admin'],
+        'security'          => ['admin_security', 'admin'],
+        'security_test'     => ['admin_security_test', 'admin'],
+        'users'             => ['admin_users', 'admin'],
+        'user_create'       => ['admin_user_create', 'admin'],
+        'users_save'        => ['admin_users_save', 'admin'],
+        'user_delete'       => ['admin_user_delete', 'admin'],
+        'account'           => ['admin_account', 'editor'],
+        'logout'            => ['admin_do_logout', 'editor'],
     ];
-    $handler = $routes[$section] ?? null;
+    [$handler, $role] = $routes[$section] ?? [null, null];
     if ($handler === null) {
         http_response_code(404);
-        admin_view('notfound', ['title' => 'Не найдено']);
+        admin_view('notfound', ['title' => 'Раздел не найден', 'message' => 'Такого раздела нет.']);
+        return;
+    }
+    if ($role === 'admin' && !admin_is_admin()) {
+        http_response_code(403);
+        admin_view('notfound', ['title' => 'Нет доступа', 'message' => 'Этот раздел доступен только администраторам.']);
         return;
     }
     $handler();
+}
+
+function settings_save(array $values): void
+{
+    $st = db()->prepare('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
+    foreach ($values as $k => $v) {
+        $st->execute([$k, (string) $v]);
+    }
 }
 
 /* ------------------------------------------------------------ auth pages */
@@ -106,9 +134,9 @@ function admin_setup(): void
             $error = password_problem($pass);
         }
         if ($error === null && !admin_has_users()) {
-            db()->prepare('INSERT INTO users(email, name, password_hash) VALUES(?,?,?)')
+            db()->prepare("INSERT INTO users(email, name, password_hash, role) VALUES(?,?,?,'admin')")
                 ->execute([$email, $name, password_hash($pass, PASSWORD_DEFAULT)]);
-            admin_attempt_login($email, $pass);
+            admin_attempt_login($email, $pass, true);
             flash('ok', 'Администратор создан. Добро пожаловать!');
             admin_redirect('dashboard');
         }
@@ -161,7 +189,7 @@ function admin_dashboard(): void
     if (!is_writable($GLOBALS['config']['upload_dir'])) {
         $warnings[] = 'Папка public/uploads/products недоступна для записи — загрузка изображений не будет работать.';
     }
-    admin_view('dashboard', ['title' => 'Панель', 'stats' => $stats, 'latest' => $latest, 'warnings' => $warnings]);
+    admin_view('dashboard', ['title' => 'Обзор', 'stats' => $stats, 'latest' => $latest, 'warnings' => $warnings]);
 }
 
 /* -------------------------------------------------------------- products */
@@ -344,9 +372,11 @@ function admin_product_toggle(): void
  * Validates an uploaded image and re-encodes it with GD (which also strips any
  * embedded payload). Returns ['path' => '/uploads/...'] or ['error' => '...'].
  */
-function admin_upload_image(array $file): array
+function admin_upload_image(array $file, ?string $dir = null, ?string $url = null, string $prefix = ''): array
 {
     $cfg = $GLOBALS['config'];
+    $dir ??= $cfg['upload_dir'];
+    $url ??= $cfg['upload_url'];
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
         return ['error' => 'Не удалось загрузить файл ' . e($file['name'] ?? '') . '.'];
     }
@@ -359,11 +389,10 @@ function admin_upload_image(array $file): array
     if (!isset($allowed[$mime]) || !$info || $info[0] < 50 || $info[1] < 50 || $info[0] > 8000 || $info[1] > 8000) {
         return ['error' => 'Допустимы только изображения JPG, PNG или WEBP.'];
     }
-    $dir = $cfg['upload_dir'];
     if (!is_dir($dir)) {
         mkdir($dir, 0755, true);
     }
-    $name = date('Ymd') . '-' . bin2hex(random_bytes(8));
+    $name = ($prefix !== '' ? $prefix . '-' : date('Ymd') . '-') . bin2hex(random_bytes($prefix !== '' ? 3 : 8));
 
     if (function_exists('imagecreatefromstring') && function_exists('imagewebp')) {
         $img = @imagecreatefromstring((string) file_get_contents($file['tmp_name']));
@@ -398,7 +427,7 @@ function admin_upload_image(array $file): array
         }
     }
     @chmod($target, 0644);
-    return ['path' => rtrim($cfg['upload_url'], '/') . "/$name.$ext"];
+    return ['path' => rtrim($url, '/') . "/$name.$ext"];
 }
 
 /** Deletes a file only if it lives in the uploads folder (never theme assets). */
@@ -418,8 +447,8 @@ function delete_uploaded(string $path): void
 
 function admin_pages(): void
 {
-    $pages = db()->query('SELECT slug, title, editable, updated_at FROM pages ORDER BY editable DESC, slug')->fetchAll();
-    admin_view('pages', ['title' => 'Страницы', 'pages' => $pages]);
+    $pages = db()->query('SELECT slug, title, meta_description, editable, updated_at FROM pages ORDER BY editable DESC, slug')->fetchAll();
+    admin_view('pages', ['title' => 'Страницы', 'pages' => $pages, 'groups' => text_groups()]);
 }
 
 /** Removes scripts, event handlers and javascript: URLs from admin HTML. */
@@ -458,7 +487,7 @@ function admin_page_edit(): void
             admin_redirect('page_edit', ['slug' => $slug]);
         }
     }
-    admin_view('page_form', ['title' => 'Страница: ' . $slug, 'page' => $page, 'errors' => $errors]);
+    admin_view('page_form', ['title' => 'Страница: ' . (text_groups()[$slug][0] ?? $slug), 'page' => $page, 'errors' => $errors]);
 }
 
 /* -------------------------------------------------------------- requests */
@@ -479,8 +508,36 @@ function admin_requests(): void
     $total = (int) $st->fetchColumn();
     $st = db()->prepare('SELECT * FROM requests' . $sqlWhere . ' ORDER BY id DESC LIMIT ' . $per . ' OFFSET ' . (($page - 1) * $per));
     $st->execute($args);
-    admin_view('requests', ['title' => 'Заявки', 'rows' => $st->fetchAll(), 'status' => $status, 'type' => $type,
-        'page' => $page, 'pages' => max(1, (int) ceil($total / $per)), 'total' => $total]);
+    admin_view('requests', ['title' => 'Заявки с сайта', 'rows' => $st->fetchAll(), 'status' => $status, 'type' => $type,
+        'page' => $page, 'pages' => max(1, (int) ceil($total / $per)), 'total' => $total,
+        'all' => (int) db()->query('SELECT COUNT(*) FROM requests')->fetchColumn(),
+        'unread' => (int) db()->query("SELECT COUNT(*) FROM requests WHERE status = 'new'")->fetchColumn()]);
+}
+
+/** Where to go back after a quick action: the list (with its filters) or the request page. */
+function requests_back(int $id): void
+{
+    $back = (string) ($_POST['back'] ?? '');
+    if ($back === 'list') {
+        $q = [];
+        foreach (['status', 'type', 'p'] as $k) {
+            $v = (string) ($_POST['f_' . $k] ?? '');
+            if ($v !== '' && preg_match('/^[a-z0-9]{1,10}$/', $v)) {
+                $q[$k] = $v;
+            }
+        }
+        admin_redirect('requests', $q);
+    }
+    $id ? admin_redirect('request_view', ['id' => $id]) : admin_redirect('requests');
+}
+
+function admin_requests_read_all(): void
+{
+    if (is_post()) {
+        $n = db()->exec("UPDATE requests SET status = 'done' WHERE status = 'new'");
+        flash('ok', $n ? "Отмечено прочитанными: $n." : 'Новых заявок нет.');
+    }
+    admin_redirect('requests');
 }
 
 function request_find(int $id): ?array
@@ -503,10 +560,11 @@ function admin_request_view(): void
 function admin_request_status(): void
 {
     if (is_post()) {
+        $id = (int) ($_POST['id'] ?? 0);
         $status = ($_POST['status'] ?? '') === 'done' ? 'done' : 'new';
-        db()->prepare('UPDATE requests SET status = ? WHERE id = ?')->execute([$status, (int) ($_POST['id'] ?? 0)]);
-        flash('ok', $status === 'done' ? 'Заявка отмечена как обработанная.' : 'Заявка снова отмечена как новая.');
-        admin_redirect('request_view', ['id' => (int) ($_POST['id'] ?? 0)]);
+        db()->prepare('UPDATE requests SET status = ? WHERE id = ?')->execute([$status, $id]);
+        flash('ok', $status === 'done' ? 'Заявка отмечена прочитанной.' : 'Заявка снова отмечена как новая.');
+        requests_back($id);
     }
     admin_redirect('requests');
 }
@@ -516,6 +574,8 @@ function admin_request_delete(): void
     if (is_post()) {
         db()->prepare('DELETE FROM requests WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
         flash('ok', 'Заявка удалена.');
+        $_POST['back'] = 'list';
+        requests_back(0);
     }
     admin_redirect('requests');
 }
@@ -537,7 +597,7 @@ function admin_requests_csv(): void
             $details[] = "$k: $v";
         }
         fputcsv($out, array_map($safe, [$r['id'], $r['created_at'], $r['type'] === 'dealer' ? 'Дилерство' : 'Поставка',
-            $r['status'] === 'done' ? 'Обработана' : 'Новая', $r['name'], $r['company'], $r['phone'], $r['email'], $r['product'],
+            $r['status'] === 'done' ? 'Прочитана' : 'Новая', $r['name'], $r['company'], $r['phone'], $r['email'], $r['product'],
             implode('; ', $details)]), ';');
     }
     fclose($out);
@@ -551,32 +611,22 @@ function admin_settings(): void
     $values = settings();
     $errors = [];
     if (is_post()) {
-        $in = [];
-        foreach (array_keys(default_settings()) as $k) {
-            $in[$k] = clean_str($_POST[$k] ?? '', $k === 'wa_text' ? 500 : 255);
-        }
-        $in['wa_number'] = preg_replace('/\D+/', '', $in['wa_number']);
-        $in['gtm_id'] = strtoupper($in['gtm_id']);
+        $in = [
+            'site_name' => clean_str($_POST['site_name'] ?? '', 120),
+            'site_url'  => rtrim(clean_str($_POST['site_url'] ?? '', 255), '/'),
+            'gtm_id'    => strtoupper(clean_str($_POST['gtm_id'] ?? '', 20)),
+        ];
         if ($in['site_name'] === '') $errors[] = 'Укажите название сайта.';
         if (!filter_var($in['site_url'], FILTER_VALIDATE_URL) || !preg_match('#^https?://#', $in['site_url'])) $errors[] = 'Адрес сайта должен начинаться с https://';
-        if (!preg_match('/^\+?[\d\s()-]{7,20}$/', $in['phone'])) $errors[] = 'Телефон указан неверно.';
-        if (strlen($in['wa_number']) < 8) $errors[] = 'Номер WhatsApp — только цифры с кодом страны (например 994555448080).';
-        if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'E-mail указан неверно.';
-        if ($in['notify_email'] !== '' && !filter_var($in['notify_email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'E-mail для уведомлений указан неверно.';
-        if ($in['maps_url'] !== '' && !preg_match('#^https://#', $in['maps_url'])) $errors[] = 'Ссылка на карту должна начинаться с https://';
         if ($in['gtm_id'] !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $in['gtm_id'])) $errors[] = 'ID Google Tag Manager должен иметь вид GTM-XXXXXXX.';
-        $in['site_url'] = rtrim($in['site_url'], '/');
         $values = array_replace($values, $in);
         if (!$errors) {
-            $st = db()->prepare('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
-            foreach ($in as $k => $v) {
-                $st->execute([$k, $v]);
-            }
+            settings_save($in);
             flash('ok', 'Настройки сохранены.');
             admin_redirect('settings');
         }
     }
-    admin_view('settings', ['title' => 'Настройки', 'values' => $values, 'errors' => $errors]);
+    admin_view('settings', ['title' => 'Сайт и SEO', 'values' => $values, 'errors' => $errors]);
 }
 
 /* --------------------------------------------------------------- account */
@@ -596,6 +646,8 @@ function admin_account(): void
         $name = clean_str($_POST['name'] ?? '', 100);
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Введите корректный e-mail.';
+        } elseif (user_email_taken($email, (int) $user['id'])) {
+            $errors[] = 'Этот e-mail уже используется другим пользователем.';
         }
         $new = (string) ($_POST['new_password'] ?? '');
         if ($new !== '') {
@@ -609,6 +661,7 @@ function admin_account(): void
             db()->prepare('UPDATE users SET email = ?, name = ? WHERE id = ?')->execute([$email, $name, $user['id']]);
             if ($new !== '') {
                 db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($new, PASSWORD_DEFAULT), $user['id']]);
+                user_bump_epoch((int) $user['id']); // other open sessions of this user end
                 session_regenerate_id(true);
             }
             flash('ok', 'Профиль обновлён.');

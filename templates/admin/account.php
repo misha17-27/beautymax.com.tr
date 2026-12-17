@@ -1,4 +1,3 @@
-<div class="topbar"><h1>Профиль</h1></div>
 <?php if ($errors): ?><div class="alert alert-error" role="alert"><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 <form method="post" action="<?= e(admin_url('account')) ?>" autocomplete="off">
   <?= csrf_field() ?>

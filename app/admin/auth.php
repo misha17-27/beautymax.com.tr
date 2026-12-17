@@ -41,11 +41,27 @@ function admin_user(): ?array
             admin_logout();
             return null;
         }
-        $st = db()->prepare('SELECT id, email, name, last_login_at FROM users WHERE id = ?');
+        $st = db()->prepare('SELECT id, email, name, role, is_active, session_epoch, last_login_at FROM users WHERE id = ?');
         $st->execute([(int) $_SESSION['uid']]);
-        $user = $st->fetch() ?: null;
+        $row = $st->fetch() ?: null;
+        // A disabled account, or a password/role reset by an administrator, ends every open session.
+        if (!$row || !(int) $row['is_active'] || (int) $row['session_epoch'] !== (int) ($_SESSION['epoch'] ?? -1)) {
+            admin_logout();
+            return null;
+        }
+        $user = $row;
     }
     return $user;
+}
+
+function admin_roles(): array
+{
+    return ['admin' => 'Администратор', 'editor' => 'Редактор'];
+}
+
+function admin_is_admin(): bool
+{
+    return (admin_user()['role'] ?? '') === 'admin';
 }
 
 function admin_has_users(): bool
@@ -72,17 +88,20 @@ function login_record(string $email, bool $success): void
 }
 
 /** Returns null on success or an error message. */
-function admin_attempt_login(string $email, string $password): ?string
+function admin_attempt_login(string $email, string $password, bool $skipCaptcha = false): ?string
 {
     if (login_blocked()) {
         return 'Слишком много неудачных попыток. Попробуйте через 15 минут.';
     }
-    $st = db()->prepare('SELECT id, password_hash FROM users WHERE email = ?');
+    if (!$skipCaptcha && turnstile_enabled() && !turnstile_verify((string) ($_POST['cf-turnstile-response'] ?? ''))) {
+        return 'Подтвердите, что вы не робот, и попробуйте снова.';
+    }
+    $st = db()->prepare('SELECT id, password_hash, is_active, session_epoch FROM users WHERE email = ?');
     $st->execute([mb_strtolower(trim($email))]);
     $row = $st->fetch();
     // Always run password_verify to keep response time similar for unknown e-mails.
     $hash = $row['password_hash'] ?? password_hash(random_bytes(12), PASSWORD_DEFAULT);
-    $ok = password_verify($password, $hash) && $row;
+    $ok = password_verify($password, $hash) && $row && (int) $row['is_active'];
     login_record($email, (bool) $ok);
     if (!$ok) {
         usleep(random_int(200000, 500000));
@@ -93,6 +112,7 @@ function admin_attempt_login(string $email, string $password): ?string
     }
     session_regenerate_id(true);
     $_SESSION['uid'] = (int) $row['id'];
+    $_SESSION['epoch'] = (int) $row['session_epoch'];
     $_SESSION['ua'] = hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
     db()->prepare('UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?')->execute([$row['id']]);
@@ -106,6 +126,15 @@ function admin_logout(): void
         $p = session_get_cookie_params();
         setcookie(session_name(), '', ['expires' => time() - 3600, 'path' => $p['path'], 'secure' => $p['secure'], 'httponly' => true, 'samesite' => 'Strict']);
         session_destroy();
+    }
+}
+
+/** Ends every open session of the user (after a password reset, deactivation, ...). */
+function user_bump_epoch(int $id): void
+{
+    db()->prepare('UPDATE users SET session_epoch = session_epoch + 1 WHERE id = ?')->execute([$id]);
+    if ($id === (int) ($_SESSION['uid'] ?? 0)) {
+        $_SESSION['epoch'] = (int) db()->query('SELECT session_epoch FROM users WHERE id = ' . $id)->fetchColumn();
     }
 }
 

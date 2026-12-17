@@ -1,11 +1,13 @@
 <?php $url = '/' . ($page['slug'] === 'index' ? '' : $page['slug'] . '.html'); ?>
-<div class="topbar">
-  <h1>Страница <?= e($url) ?></h1>
+<div class="toolbar">
+  <span class="chip"><?= e($url) ?></span>
   <div class="actions">
     <a class="btn btn-light" href="<?= e(admin_url('pages')) ?>">← Все страницы</a>
+    <?php if (isset(text_groups()[$page['slug']])): ?><a class="btn btn-light" href="<?= e(admin_url('texts', ['group' => $page['slug']])) ?>">Тексты страницы</a><?php endif; ?>
     <a class="btn btn-light" href="<?= e($url) ?>" target="_blank" rel="noopener">Открыть на сайте</a>
   </div>
 </div>
+<?php if (!$page['editable']): ?><div class="alert alert-info">Здесь меняются title и description для Google. Все тексты и картинки этой страницы редактируются в разделе <a href="<?= e(admin_url('texts', ['group' => $page['slug']])) ?>">«Тексты сайта»</a>.</div><?php endif; ?>
 <?php if ($errors): ?><div class="alert alert-error" role="alert"><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 <form method="post" action="<?= e(admin_url('page_edit', ['slug' => $page['slug']])) ?>" data-track-changes>
   <?= csrf_field() ?>

@@ -1,18 +1,39 @@
-<div class="topbar"><h1>Страницы</h1></div>
+<?php
+$bySlug = array_column($pages, null, 'slug');
+$texts = array_count_values(array_column(text_defaults(), 'g'));
+?>
 <div class="card">
-  <p class="muted">У всех страниц можно изменить SEO-заголовок и описание. У страниц с пометкой «Текст» редактируется и основное содержимое — сюда вставляются тексты «Haqqımızda» и юридических страниц.</p>
+  <p class="muted">Тексты и картинки каждой страницы меняются в разделе «Тексты сайта». Здесь — адреса страниц и SEO (title и description для Google). У страниц «О нас», «Заметки экспертов» и юридических страниц основной текст редактируется целиком.</p>
   <div class="table-wrap"><table class="responsive">
-    <thead><tr><th>Страница</th><th>Title</th><th>Редактируется</th><th>Изменена</th><th></th></tr></thead>
+    <thead><tr><th>Страница</th><th>Адрес</th><th>Текст</th><th>SEO</th><th></th></tr></thead>
     <tbody>
-    <?php foreach ($pages as $p): ?>
+    <?php foreach ($groups as $slug => [$label, $url]): if (!isset($bySlug[$slug])) continue; $p = $bySlug[$slug]; ?>
       <tr>
-        <td data-label="Страница"><strong>/<?= e($p['slug'] === 'index' ? '' : $p['slug'] . '.html') ?></strong></td>
-        <td data-label="Title"><?= e(mb_strimwidth($p['title'], 0, 70, '…')) ?></td>
-        <td data-label="Редактируется"><span class="pill <?= $p['editable'] ? 'pill-ok' : 'pill-muted' ?>"><?= $p['editable'] ? 'Текст + SEO' : 'Только SEO' ?></span></td>
-        <td data-label="Изменена"><?= e(substr($p['updated_at'], 0, 16)) ?></td>
+        <td data-label="Страница"><strong><?= e($label) ?></strong></td>
+        <td data-label="Адрес"><span class="chip"><?= e($url) ?></span></td>
+        <td data-label="Текст"><span class="dot dot-ok" title="Редактируется"></span><span class="muted small"><?= $p['editable'] ? 'HTML + ' : '' ?><?= (int) ($texts[$slug] ?? 0) ?> фрагм.</span></td>
+        <td data-label="SEO"><span class="dot <?= $p['title'] !== '' && $p['meta_description'] !== '' ? 'dot-ok' : 'dot-warn' ?>" title="<?= e($p['title']) ?>"></span></td>
         <td class="row-actions-cell"><div class="row-actions">
-          <a class="btn btn-light btn-sm" href="<?= e(admin_url('page_edit', ['slug' => $p['slug']])) ?>">Изменить</a>
-          <a class="btn btn-light btn-sm" href="/<?= e($p['slug'] === 'index' ? '' : $p['slug'] . '.html') ?>" target="_blank" rel="noopener">Открыть</a>
+          <a class="btn btn-light btn-sm" href="<?= e(admin_url('texts', ['group' => $slug])) ?>">Тексты</a>
+          <a class="btn btn-light btn-sm" href="<?= e(admin_url('page_edit', ['slug' => $slug])) ?>"><?= $p['editable'] ? 'Редактировать' : 'SEO' ?></a>
+          <a class="btn btn-light btn-sm" href="<?= e($url) ?>" target="_blank" rel="noopener">Открыть</a>
+        </div></td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table></div>
+</div>
+<div class="card">
+  <h2>Общие элементы</h2>
+  <div class="table-wrap"><table class="responsive">
+    <tbody>
+    <?php foreach (['layout', 'products', 'product', '404'] as $slug): [$label, $url] = $groups[$slug]; ?>
+      <tr>
+        <td data-label="Элемент"><strong><?= e($label) ?></strong></td>
+        <td data-label="Текст"><span class="muted small"><?= (int) ($texts[$slug] ?? 0) ?> фрагм.</span></td>
+        <td class="row-actions-cell"><div class="row-actions">
+          <a class="btn btn-light btn-sm" href="<?= e(admin_url('texts', ['group' => $slug])) ?>">Тексты</a>
+          <?php if ($slug === 'product'): ?><a class="btn btn-light btn-sm" href="<?= e(admin_url('products')) ?>">Товары</a><?php endif; ?>
         </div></td>
       </tr>
     <?php endforeach; ?>

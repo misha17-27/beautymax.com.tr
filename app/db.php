@@ -35,6 +35,9 @@ function db_migrate(PDO $pdo): void
             email TEXT NOT NULL UNIQUE,
             name TEXT NOT NULL DEFAULT '',
             password_hash TEXT NOT NULL,
+            role TEXT NOT NULL DEFAULT 'admin',
+            is_active INTEGER NOT NULL DEFAULT 1,
+            session_epoch INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             last_login_at TEXT
         );
@@ -101,7 +104,25 @@ function db_migrate(PDO $pdo): void
             created_at INTEGER NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_login_ip ON login_attempts(ip, created_at);
+        CREATE TABLE IF NOT EXISTS texts (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
     ");
+
+    // Columns added after the first release: add them to existing databases.
+    $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
+    $add = [
+        'role'          => "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'admin'",
+        'is_active'     => 'ALTER TABLE users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1',
+        'session_epoch' => 'ALTER TABLE users ADD COLUMN session_epoch INTEGER NOT NULL DEFAULT 0',
+    ];
+    foreach ($add as $col => $sql) {
+        if (!in_array($col, $cols, true)) {
+            $pdo->exec($sql);
+        }
+    }
 
     if ((int) $pdo->query('SELECT COUNT(*) FROM settings')->fetchColumn() === 0) {
         db_seed($pdo);
@@ -121,6 +142,24 @@ function default_settings(): array
         'maps_url'    => 'https://maps.google.com/?q=Bak%C4%B1%2C%20Az%C9%99rbaycan',
         'gtm_id'      => '',
         'notify_email' => '',
+        // Contacts page extras (shown on the site only when filled in)
+        'hours_weekdays' => '',
+        'hours_saturday' => '',
+        'instagram'   => '',
+        'facebook'    => '',
+        'tiktok'      => '',
+        'youtube'     => '',
+        // Mail (SMTP). Empty host = PHP mail().
+        'smtp_host'   => '',
+        'smtp_port'   => '465',
+        'smtp_secure' => 'ssl',
+        'smtp_user'   => '',
+        'smtp_pass'   => '',
+        'mail_from'   => '',
+        'mail_from_name' => 'BeautyMax',
+        // Cloudflare Turnstile. Both keys empty = captcha off.
+        'turnstile_site_key' => '',
+        'turnstile_secret'   => '',
     ];
 }
 

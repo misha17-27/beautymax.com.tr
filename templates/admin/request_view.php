@@ -4,15 +4,15 @@ $labels = ['product' => 'Товар', 'quantity' => 'Количество', 'typ
     'note' => 'Примечание', 'message' => 'Сообщение'];
 $waPhone = preg_replace('/\D+/', '', $row['phone']);
 ?>
-<div class="topbar">
-  <h1>Заявка №<?= (int) $row['id'] ?></h1>
+<div class="toolbar">
+  <span></span>
   <div class="actions"><a class="btn btn-light" href="<?= e(admin_url('requests')) ?>">← Все заявки</a></div>
 </div>
 <div class="card">
   <dl class="kv">
     <dt>Дата</dt><dd><?= e($row['created_at']) ?></dd>
     <dt>Тип</dt><dd><?= $row['type'] === 'dealer' ? 'Заявка на дилерство' : 'Запрос на поставку' ?></dd>
-    <dt>Статус</dt><dd><span class="pill <?= $row['status'] === 'new' ? 'pill-new' : 'pill-ok' ?>"><?= $row['status'] === 'new' ? 'Новая' : 'Обработана' ?></span></dd>
+    <dt>Статус</dt><dd><span class="pill <?= $row['status'] === 'new' ? 'pill-new' : 'pill-ok' ?>"><?= $row['status'] === 'new' ? 'Новая' : 'Прочитана' ?></span></dd>
     <?php foreach ($data as $k => $v): ?>
       <dt><?= e($labels[$k] ?? $k) ?></dt><dd><?= e((string) $v) ?></dd>
     <?php endforeach; ?>
@@ -26,7 +26,7 @@ $waPhone = preg_replace('/\D+/', '', $row['phone']);
   <form method="post" action="<?= e(admin_url('request_status')) ?>"><?= csrf_field() ?>
     <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
     <input type="hidden" name="status" value="<?= $row['status'] === 'new' ? 'done' : 'new' ?>">
-    <button class="btn btn-gold" type="submit"><?= $row['status'] === 'new' ? 'Отметить как обработанную' : 'Вернуть в новые' ?></button>
+    <button class="btn btn-gold" type="submit"><?= $row['status'] === 'new' ? 'Отметить прочитанной' : 'Вернуть в новые' ?></button>
   </form>
   <form method="post" action="<?= e(admin_url('request_delete')) ?>" data-confirm="Удалить заявку №<?= (int) $row['id'] ?>?"><?= csrf_field() ?>
     <input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><button class="btn btn-danger" type="submit">Удалить</button>
