@@ -1,0 +1,44 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS and the www host (uncomment after the SSL certificate is active)
+    # RewriteCond %{HTTPS} off [OR]
+    # RewriteCond %{HTTP_HOST} !^www\. [NC]
+    # RewriteRule ^ https://www.beautymax.az%{REQUEST_URI} [L,R=301]
+
+    # Admin panel has its own entry point
+    RewriteRule ^admin/?$ admin/index.php [L]
+
+    # Real files (assets, uploads) are served directly; everything else goes to the front controller
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Never serve hidden files or source/backup files
+<FilesMatch "^\.|\.(bak|old|orig|swp|sql|sqlite|sqlite3|log|ini|env|md|sh|py)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+    <FilesMatch "\.(css|js|woff2|webp|png|jpe?g|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml text/plain image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+</IfModule>

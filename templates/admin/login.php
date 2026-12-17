@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Вход — BeautyMax admin</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<main class="auth">
+  <form class="auth-card" method="post" action="<?= e(admin_url('login')) ?>" autocomplete="on">
+    <img class="logo" src="/assets/beautymax-logo.webp" alt="BeautyMax" width="214" height="44">
+    <h1>Вход в панель</h1>
+    <p class="sub">Управление контентом сайта</p>
+    <?php if ($error): ?><div class="alert alert-error" role="alert"><?= e($error) ?></div><?php endif; ?>
+    <?= csrf_field() ?>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" name="email" value="<?= e($email) ?>" required autocomplete="username" autofocus>
+    </div>
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input id="password" type="password" name="password" required autocomplete="current-password">
+    </div>
+    <button class="btn btn-gold" type="submit">Войти</button>
+  </form>
+</main>
+</body>
+</html>

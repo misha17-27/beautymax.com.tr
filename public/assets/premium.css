@@ -1,0 +1,56 @@
+/* BeautyMax premium frontend enhancement · 2026 */
+:root { --gold:#e4c78e; --gold-deep:#bd9862; --paper:#f7f5f1; --paper-bright:#fffdf9; --line:#e6e1d7; --navy:#0a162a; --navy-deep:#071122; --ink:#16233b; }
+body { font-size:16px; }
+.site-header { background:rgba(8,20,39,.97); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+.site-header::after { content:""; position:absolute; height:1px; bottom:0; left:0; right:0; background:linear-gradient(90deg,transparent,#c9ac793d,transparent); pointer-events:none; }
+.header-row { min-height:84px; }
+.brand-logo img { width:174px; }
+.main-nav>a:not(.button) { letter-spacing:.02em; }
+.button { border-radius:2px; letter-spacing:.025em; transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease; }
+.button:hover { transform:translateY(-2px); }
+.button:active { transform:translateY(0); }
+.button-gold { background:linear-gradient(120deg,#e8d3a8,#d4b377); }
+.button-gold:hover { background:linear-gradient(120deg,#f4e0b8,#dfbf84); }
+.hero { min-height:590px; background:radial-gradient(ellipse at 8% 35%,#1d3151 0%,transparent 46%),#081426; }
+.hero::before { content:"BEAUTYMAX"; position:absolute; bottom:-.1em; left:3.7%; font:400 clamp(100px,16vw,310px)/1 var(--serif); letter-spacing:-.06em; color:#ffffff08; white-space:nowrap; pointer-events:none; z-index:0; }
+.hero-inner { position:relative; z-index:1; }
+.hero-content { max-width:690px; }
+.hero h1 { font-size:clamp(74px,7.8vw,120px); letter-spacing:-.045em; }
+.hero h1 em { font-style:italic; color:#e7cc98; }
+.hero-description { max-width:435px; font-size:clamp(15px,1.25vw,19px); line-height:1.7; }
+.hero-media::after { background:linear-gradient(90deg,#081426 0%,#081426f0 13%,#0814267d 42%,transparent 76%),linear-gradient(0deg,#0814269b,transparent 32%); }
+.kicker { letter-spacing:.22em; }
+.catalog { background:linear-gradient(180deg,#faf8f4,#f5f2ec); }
+.catalog-head h1,.catalog-head h2,.about-copy h2 { letter-spacing:-.045em; }
+.product-grid { gap:18px; }
+.product-card { border:1px solid #dedbd3; border-radius:3px; overflow:hidden; box-shadow:0 5px 18px #15213b05; transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease; }
+.product-card:hover { transform:translateY(-7px); box-shadow:0 22px 45px #15213b18; border-color:#cdbb98; }
+.card-visual { background:radial-gradient(ellipse at 49% 30%,#fcfdff 0%,#edf0f4 55%,#d9dfe7 100%); }
+.card-visual::after { content:"BEAUTYMAX"; position:absolute; bottom:13px; left:18px; font-size:9px; font-weight:600; letter-spacing:.23em; color:#64718580; }
+.card-content { background:#fffdf9; }
+.card-content h3 { letter-spacing:-.025em; }
+.filter { transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease; }
+.filter:hover { transform:translateY(-2px); }
+.about { background:#ece9e2; }
+.about-visual { min-height:410px; border-radius:3px; background:radial-gradient(ellipse at 63% 36%,#3c526f,#142540 65%,#0b162a); }
+.about-visual::after { content:"BNC GLOBAL / TURKEY"; position:absolute; bottom:20px; left:25px; font-size:10px; color:#e8d2a8; letter-spacing:.2em; }
+.dealership-call { background:linear-gradient(115deg,#101d35,#26395a); border-top:1px solid #d1ad7440; }
+.form-panel,.contact-panel { border-radius:4px; box-shadow:0 20px 50px #15213b0a; }
+.form-fields input:focus,.form-fields textarea:focus { border-color:#b49763; outline:2px solid #b4976333; }
+.site-footer { border-top:1px solid #bca07140; }
+.bm-eyebrow { font-size:11px; font-weight:600; color:#b68a55; letter-spacing:.22em; text-transform:uppercase; }
+.bm-intro { padding-top:clamp(38px,5vw,72px); padding-bottom:clamp(12px,2vw,32px); background:#f7f5f1; }
+.bm-intro-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:end; gap:40px; padding-bottom:36px; border-bottom:1px solid #d7d0c3; }
+.bm-intro h2 { margin-top:14px; font-size:clamp(42px,5vw,76px); letter-spacing:-.045em; }
+.bm-intro h2 em { color:#a27c49; font-weight:400; }
+.bm-intro-copy { font-size:15px; line-height:1.8; max-width:470px; color:#516078; }
+.bm-range { display:flex; flex-wrap:wrap; gap:11px; padding-top:20px; }
+.bm-range a { display:inline-flex; align-items:center; padding:10px 16px; border:1px solid #d9d0c0; color:#34445e; font-size:13px; transition:background .2s ease,color .2s ease; }
+.bm-range a:hover { background:#14243f; color:#fff; }
+.bm-notice { padding:18px 0; background:#0c192d; color:#e7dcc7; }
+.bm-notice .container { display:flex; gap:20px; justify-content:space-between; align-items:center; }
+.bm-notice span { font-size:12px; letter-spacing:.05em; }
+.bm-notice a { font-size:12px; font-weight:600; color:#e7c788; border-bottom:1px solid currentColor; }
+@media(max-width:860px){ .header-row { min-height:67px; } .brand-logo img { width:145px; } }
+@media(max-width:700px){ .hero { min-height:0; } .hero::before { font-size:22vw; bottom:7%; } .hero-media::after { background:linear-gradient(180deg,#081426 0%,#08142644 30%,transparent 60%); } .hero h1 { font-size:clamp(60px,12vw,82px); } .bm-intro-grid { grid-template-columns:1fr; gap:15px; } .bm-notice .container { align-items:flex-start; flex-direction:column; gap:8px; } .product-card:hover { transform:none; } }
+@media(prefers-reduced-motion:reduce){ .product-card,.button,.filter { transition:none!important; } }

@@ -1,0 +1,30 @@
+/* BeautyMax policies – only legal content and footer links */
+.bm-policy-hero { padding-top: 0; }
+.bm-policy-hero .container { max-width: 1180px; }
+.bm-policy-hero h1 { max-width: 980px; }
+.bm-policy-section { background: #f6f4ef; }
+.bm-policy-layout { max-width: 1130px; }
+.bm-policy-topline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 30px; color:#a5804d; letter-spacing:.09em; font-size:11px; font-weight:700; margin:0 0 19px; text-transform:uppercase; }
+.bm-policy-card { background:#fffdf9; padding:clamp(24px,4.7vw,66px); border:1px solid #e2dbd0; border-radius:4px; box-shadow:0 15px 38px rgba(10,27,51,.06); }
+.bm-policy-card .bm-policy-lead { font-size:clamp(17px,1.5vw,21px); line-height:1.8; font-weight:500; color:#2c3d59; border-left:3px solid #c9a66b; padding-left:22px; margin:0 0 42px; }
+.bm-policy-card h2 { font:650 clamp(23px,2.35vw,30px)/1.22 var(--serif,Georgia,serif); letter-spacing:-.025em; margin:36px 0 13px; color:#11213a; }
+.bm-policy-card p,.bm-policy-card li { font:400 15.5px/1.9 var(--sans,Arial,sans-serif); color:#526078; }
+.bm-policy-card strong { color:#142442; }
+.bm-policy-card a,.bm-legal-inline a { color:#946e3e; text-decoration:underline; text-underline-offset:3px; }
+.bm-policy-card a:hover,.bm-legal-inline a:hover { color:#273f62; }
+.bm-policy-card ul { padding-left:22px; margin:12px 0 25px; }
+.bm-policy-card li { padding-left:2px; margin:5px 0; }
+.bm-policy-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 0; }
+.bm-policy-switch a { display:flex; align-items:center; justify-content:space-between; gap:8px; font:700 13px/1.5 var(--sans,Arial,sans-serif); padding:19px 21px; background:#112541; color:#e8d2a6; border:1px solid #bb996460; transition:background .2s ease,color .2s ease; }
+.bm-policy-switch a:hover { background:#1f3b5b; color:#fff; }
+.bm-policy-table-wrap { overflow-x:auto; margin:20px 0 26px; }
+.bm-policy-table { width:100%; min-width:500px; border-collapse:collapse; font:400 14px/1.7 var(--sans,Arial,sans-serif); color:#526078; }
+.bm-policy-table th,.bm-policy-table td { padding:16px; border-bottom:1px solid #e9e1d5; text-align:left; vertical-align:top; }
+.bm-policy-table thead th { background:#142640; color:#fff; font-weight:700; }
+.bm-policy-table tbody th { color:#263852; font-weight:700; width:30%; }
+.bm-legal-links { display:flex; gap:9px 17px; flex-wrap:wrap; align-items:center; }
+.bm-legal-links a { color:#d9c39e !important; font-size:11px; line-height:1.65; text-decoration:underline; text-decoration-color:#d9c39e80; text-underline-offset:3px; }
+.bm-legal-links a:hover { color:#fff !important; text-decoration-color:#fff; }
+.bm-legal-inline { color:#6c7890; font:400 12px/1.65 var(--sans,Arial,sans-serif); margin:12px 0 18px; }
+.bm-legal-inline a { font-weight:700; }
+@media(max-width:760px){.bm-policy-switch{grid-template-columns:1fr}.bm-policy-card .bm-policy-lead{padding-left:14px}.bm-policy-card p,.bm-policy-card li{font-size:14.5px}.bm-legal-links{width:100%}.bm-policy-topline{font-size:10px}}

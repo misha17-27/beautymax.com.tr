@@ -1,0 +1,18 @@
+# Local secrets / overrides
+app/config.local.php
+
+# Runtime data
+storage/*.sqlite
+storage/*.sqlite-*
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Uploaded files
+public/uploads/products/*
+!public/uploads/products/.gitkeep
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,148 @@
+<?php
+declare(strict_types=1);
+
+/** Single PDO (SQLite) connection; schema and seed data are created on first use. */
+function db(): PDO
+{
+    static $pdo = null;
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+    $path = $GLOBALS['config']['db_path'];
+    $fresh = !is_file($path);
+    if (!is_dir(dirname($path))) {
+        mkdir(dirname($path), 0750, true);
+    }
+    $pdo = new PDO('sqlite:' . $path, null, null, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ]);
+    $pdo->exec('PRAGMA foreign_keys = ON');
+    $pdo->exec('PRAGMA journal_mode = WAL');
+    db_migrate($pdo);
+    if ($fresh) {
+        @chmod($path, 0640);
+    }
+    return $pdo;
+}
+
+function db_migrate(PDO $pdo): void
+{
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL UNIQUE,
+            name TEXT NOT NULL DEFAULT '',
+            password_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            last_login_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS products (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            slug TEXT NOT NULL UNIQUE,
+            name TEXT NOT NULL,
+            full_title TEXT NOT NULL DEFAULT '',
+            product_name TEXT NOT NULL DEFAULT '',
+            category TEXT NOT NULL DEFAULT 'dolgular',
+            card_subtitle TEXT NOT NULL DEFAULT '',
+            related_tag TEXT NOT NULL DEFAULT '',
+            kicker TEXT NOT NULL DEFAULT '',
+            subtitle TEXT NOT NULL DEFAULT '',
+            description TEXT NOT NULL DEFAULT '',
+            specs TEXT NOT NULL DEFAULT '[]',
+            img_front TEXT NOT NULL DEFAULT '',
+            img_back TEXT NOT NULL DEFAULT '',
+            img_card TEXT NOT NULL DEFAULT '',
+            img_alt TEXT NOT NULL DEFAULT '',
+            use_title TEXT NOT NULL DEFAULT '',
+            use_text TEXT NOT NULL DEFAULT '',
+            why_title TEXT NOT NULL DEFAULT '',
+            why_text TEXT NOT NULL DEFAULT '',
+            brief_text TEXT NOT NULL DEFAULT '',
+            brief_facts TEXT NOT NULL DEFAULT '[]',
+            meta_title TEXT NOT NULL DEFAULT '',
+            meta_description TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_active INTEGER NOT NULL DEFAULT 1,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE TABLE IF NOT EXISTS pages (
+            slug TEXT PRIMARY KEY,
+            title TEXT NOT NULL DEFAULT '',
+            meta_description TEXT NOT NULL DEFAULT '',
+            content TEXT,
+            editable INTEGER NOT NULL DEFAULT 0,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE TABLE IF NOT EXISTS requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            type TEXT NOT NULL,
+            name TEXT NOT NULL DEFAULT '',
+            company TEXT NOT NULL DEFAULT '',
+            phone TEXT NOT NULL DEFAULT '',
+            email TEXT NOT NULL DEFAULT '',
+            product TEXT NOT NULL DEFAULT '',
+            data TEXT NOT NULL DEFAULT '{}',
+            ip TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'new',
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE INDEX IF NOT EXISTS idx_requests_ip ON requests(ip, created_at);
+        CREATE TABLE IF NOT EXISTS login_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ip TEXT NOT NULL,
+            email TEXT NOT NULL DEFAULT '',
+            success INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_login_ip ON login_attempts(ip, created_at);
+    ");
+
+    if ((int) $pdo->query('SELECT COUNT(*) FROM settings')->fetchColumn() === 0) {
+        db_seed($pdo);
+    }
+}
+
+function default_settings(): array
+{
+    return [
+        'site_name'   => 'BeautyMax Azərbaycan',
+        'site_url'    => 'https://www.beautymax.az',
+        'phone'       => '+994 55 544 80 80',
+        'wa_number'   => '994555448080',
+        'wa_text'     => 'Salam, BeautyMax məhsulları haqqında məlumat almaq istəyirəm.',
+        'email'       => 'info@beautymax.az',
+        'address'     => 'Azərbaycan, Bakı',
+        'maps_url'    => 'https://maps.google.com/?q=Bak%C4%B1%2C%20Az%C9%99rbaycan',
+        'gtm_id'      => '',
+        'notify_email' => '',
+    ];
+}
+
+function db_seed(PDO $pdo): void
+{
+    $pdo->beginTransaction();
+    $st = $pdo->prepare('INSERT OR IGNORE INTO settings(key, value) VALUES(?, ?)');
+    foreach (default_settings() as $k => $v) {
+        $st->execute([$k, $v]);
+    }
+
+    $pages = json_decode((string) file_get_contents(APP_PATH . '/seed/pages.json'), true) ?: [];
+    $st = $pdo->prepare('INSERT OR IGNORE INTO pages(slug, title, meta_description, content, editable) VALUES(?,?,?,?,?)');
+    foreach ($pages as $p) {
+        $st->execute([$p['slug'], $p['title'], $p['meta_description'], $p['content'], $p['editable'] ? 1 : 0]);
+    }
+
+    $products = json_decode((string) file_get_contents(APP_PATH . '/seed/products.json'), true) ?: [];
+    foreach ($products as $p) {
+        $p['specs'] = json_encode($p['specs'], JSON_UNESCAPED_UNICODE);
+        $p['brief_facts'] = json_encode($p['brief_facts'], JSON_UNESCAPED_UNICODE);
+        product_save($p);
+    }
+    $pdo->commit();
+}
