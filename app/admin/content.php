@@ -27,27 +27,36 @@ function admin_texts(): void
     if (!isset($groups[$group])) {
         $group = 'index';
     }
+    $lang = admin_lang();
+    $base = default_lang();
     $items = array_filter(text_defaults(), fn($i) => $i['g'] === $group);
+    // Texts are stored per language; pictures are shared by all languages.
+    $overText = text_overrides($lang);
+    $overImg = text_overrides($base);
+    $default = fn(string $key, array $item) => $item['type'] === 'img' ? (string) $item['value'] : text_default_value($key, $lang);
+    $override = fn(string $key, array $item) => $item['type'] === 'img' ? ($overImg[$key] ?? null) : ($overText[$key] ?? null);
 
     if (is_post()) {
         $vals = is_array($_POST['t'] ?? null) ? $_POST['t'] : [];
         $reset = is_array($_POST['reset'] ?? null) ? $_POST['reset'] : [];
         $files = $_FILES['img'] ?? null;
-        $save = db()->prepare('INSERT INTO texts(key, value, updated_at) VALUES(?, ?, CURRENT_TIMESTAMP)
-            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = CURRENT_TIMESTAMP');
-        $del = db()->prepare('DELETE FROM texts WHERE key = ?');
+        $save = db()->prepare('INSERT INTO texts(lang, key, value, updated_at) VALUES(?, ?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(lang, key) DO UPDATE SET value = excluded.value, updated_at = CURRENT_TIMESTAMP');
+        $del = db()->prepare('DELETE FROM texts WHERE lang = ? AND key = ?');
         $errors = [];
         $changed = 0;
-        $over = text_overrides();
         db()->beginTransaction();
         foreach ($items as $key => $item) {
+            $rowLang = $item['type'] === 'img' ? $base : $lang;
+            $over = $override($key, $item);
             if (isset($reset[$key])) {
-                if (isset($over[$key])) {
-                    $del->execute([$key]);
+                if ($over !== null) {
+                    $del->execute([$rowLang, $key]);
                     $changed++;
                 }
                 continue;
             }
+            $def = $default($key, $item);
             if ($item['type'] === 'img') {
                 $path = null;
                 if (is_array($files) && ($files['error'][$key] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
@@ -69,18 +78,17 @@ function admin_texts(): void
                 if ($path === null) {
                     continue;
                 }
-                $value = $path === '' ? $item['value'] : $path;
+                $value = $path === '' ? $def : $path;
             } else {
                 if (!isset($vals[$key]) || !is_string($vals[$key])) {
                     continue;
                 }
                 $value = str_replace(["\r\n", "\r"], "\n", clean_str($vals[$key], 5000));
             }
-            $current = $over[$key] ?? $item['value'];
-            if ($value === $current) {
+            if ($value === ($over ?? $def)) {
                 continue;
             }
-            $value === $item['value'] ? $del->execute([$key]) : $save->execute([$key, $value]);
+            $value === $def ? $del->execute([$rowLang, $key]) : $save->execute([$rowLang, $key, $value]);
             $changed++;
         }
         db()->commit();
@@ -88,23 +96,27 @@ function admin_texts(): void
             flash('error', $err);
         }
         flash('ok', $changed ? "Сохранено изменений: $changed." : 'Изменений нет.');
-        admin_redirect('texts', ['group' => $group]);
+        admin_redirect('texts', ['group' => $group, 'lang' => $lang]);
     }
 
     $counts = [];
+    $changedCounts = [];
     foreach (text_defaults() as $key => $item) {
         $counts[$item['g']] = ($counts[$item['g']] ?? 0) + 1;
-    }
-    $changedCounts = [];
-    foreach (array_keys(text_overrides()) as $key) {
-        $g = text_defaults()[$key]['g'] ?? null;
-        if ($g) {
-            $changedCounts[$g] = ($changedCounts[$g] ?? 0) + 1;
+        if ($override($key, $item) !== null) {
+            $changedCounts[$item['g']] = ($changedCounts[$item['g']] ?? 0) + 1;
         }
     }
+    $rows = [];
+    foreach ($items as $key => $item) {
+        $over = $override($key, $item);
+        $def = $default($key, $item);
+        $rows[$key] = $item + ['current' => $over ?? $def, 'default' => $def, 'changed' => $over !== null,
+            'az' => $lang !== $base && $item['type'] !== 'img' ? text_value($key, $base) : null];
+    }
     admin_view('texts', [
-        'title' => 'Тексты сайта', 'groups' => $groups, 'group' => $group, 'items' => $items,
-        'over' => text_overrides(), 'counts' => $counts, 'changedCounts' => $changedCounts,
+        'title' => 'Тексты сайта', 'groups' => $groups, 'group' => $group, 'rows' => $rows, 'lang' => $lang,
+        'counts' => $counts, 'changedCounts' => $changedCounts,
     ]);
 }
 
@@ -259,12 +271,23 @@ function admin_contacts(): void
 {
     $keys = ['phone', 'wa_number', 'email', 'address', 'maps_url', 'wa_text', 'hours_weekdays', 'hours_saturday',
         'instagram', 'facebook', 'tiktok', 'youtube'];
-    $values = array_intersect_key(settings(), array_flip($keys));
+    // Address, WhatsApp text and working hours also have RU / EN versions (address_ru, wa_text_en …).
+    foreach (array_keys(languages()) as $l) {
+        if ($l !== default_lang()) {
+            foreach (localized_settings() as $k) {
+                $keys[] = $k . '_' . $l;
+            }
+        }
+    }
+    $values = [];
+    foreach ($keys as $k) {
+        $values[$k] = setting($k);
+    }
     $errors = [];
     if (is_post()) {
         $in = [];
         foreach ($keys as $k) {
-            $in[$k] = clean_str($_POST[$k] ?? '', $k === 'wa_text' ? 500 : 255);
+            $in[$k] = clean_str($_POST[$k] ?? '', str_starts_with($k, 'wa_text') ? 500 : 255);
         }
         $in['wa_number'] = preg_replace('/\D+/', '', $in['wa_number']);
         if (!preg_match('/^\+?[\d\s()-]{7,20}$/', $in['phone'])) $errors[] = 'Телефон указан неверно.';

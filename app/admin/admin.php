@@ -40,6 +40,27 @@ function admin_view(string $view, array $vars = [], bool $layout = true): void
     require TEMPLATE_PATH . '/admin/layout.php';
 }
 
+/** Language being edited (?lang=az|ru|en). */
+function admin_lang(): string
+{
+    $l = $_GET['lang'] ?? default_lang();
+    return is_lang($l) ? $l : default_lang();
+}
+
+/** AZ / RU / EN tabs that keep the other query parameters of the page. */
+function admin_lang_tabs(string $section, array $params, string $current, string $note = ''): string
+{
+    $out = '<div class="lang-tabs" role="group" aria-label="Язык"><span class="muted small">Язык:</span>';
+    foreach (languages() as $code => $l) {
+        $out .= '<a href="' . e(admin_url($section, ['lang' => $code] + $params)) . '"' . ($code === $current ? ' class="on" aria-current="true"' : '')
+            . ' title="' . e($l['admin']) . '">' . e($l['code']) . '</a>';
+    }
+    if ($note !== '') {
+        $out .= '<span class="muted small">' . e($note) . '</span>';
+    }
+    return $out . '</div>';
+}
+
 function is_post(): bool
 {
     return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
@@ -242,6 +263,10 @@ function pairs_to_text(array $pairs): string
 function admin_product_edit(): void
 {
     $id = isset($_GET['id']) ? (int) $_GET['id'] : null;
+    if ($id && admin_lang() !== default_lang()) {
+        admin_product_translate($id, admin_lang());
+        return;
+    }
     $product = null;
     if ($id) {
         $st = db()->prepare('SELECT * FROM products WHERE id = ?');
@@ -251,7 +276,7 @@ function admin_product_edit(): void
             flash('error', 'Товар не найден.');
             admin_redirect('products');
         }
-        $product = product_decode($row);
+        $product = product_decode($row, default_lang());
     }
     $errors = [];
     $form = $product ?? [
@@ -339,6 +364,39 @@ function admin_product_edit(): void
         'title' => $product ? 'Товар: ' . $product['name'] : 'Новый товар',
         'form' => $form, 'id' => $id, 'errors' => $errors,
     ]);
+}
+
+/** RU / EN texts of a product. Photos, address, category and order are shared by all languages. */
+function admin_product_translate(int $id, string $lang): void
+{
+    $st = db()->prepare('SELECT * FROM products WHERE id = ?');
+    $st->execute([$id]);
+    $row = $st->fetch();
+    if (!$row) {
+        flash('error', 'Товар не найден.');
+        admin_redirect('products');
+    }
+    $base = product_decode($row, default_lang());
+    $form = array_fill_keys(product_i18n_fields(), '');
+    $form['specs'] = $form['brief_facts'] = [];
+    $form = array_replace($form, product_translation($id, $lang));
+    if (is_post()) {
+        $limits = ['product_name' => 160, 'card_subtitle' => 120, 'related_tag' => 80, 'kicker' => 160, 'subtitle' => 160,
+            'description' => 2000, 'img_alt' => 200, 'use_title' => 200, 'use_text' => 3000, 'why_title' => 200, 'why_text' => 3000,
+            'brief_text' => 3000, 'meta_title' => 160, 'meta_description' => 320];
+        foreach ($limits as $k => $max) {
+            $form[$k] = clean_str($_POST[$k] ?? '', $max);
+        }
+        $form['specs'] = pairs_from_text((string) ($_POST['specs'] ?? ''));
+        $form['brief_facts'] = pairs_from_text((string) ($_POST['brief_facts'] ?? ''));
+        db()->prepare('INSERT INTO product_translations(product_id, lang, data, updated_at) VALUES(?,?,?,CURRENT_TIMESTAMP)
+            ON CONFLICT(product_id, lang) DO UPDATE SET data = excluded.data, updated_at = CURRENT_TIMESTAMP')
+            ->execute([$id, $lang, json_encode($form, JSON_UNESCAPED_UNICODE)]);
+        flash('ok', 'Перевод сохранён (' . languages()[$lang]['code'] . ').');
+        admin_redirect('product_edit', ['id' => $id, 'lang' => $lang]);
+    }
+    admin_view('product_i18n_form', ['title' => 'Товар: ' . $base['name'] . ' — ' . languages()[$lang]['code'],
+        'form' => $form, 'base' => $base, 'id' => $id, 'lang' => $lang]);
 }
 
 function admin_product_delete(): void
@@ -464,16 +522,20 @@ function sanitize_page_html(string $html): string
 function admin_page_edit(): void
 {
     $slug = (string) ($_GET['slug'] ?? '');
-    $page = page_get($slug);
-    if (!$page) {
+    $lang = admin_lang();
+    $base = page_get($slug, default_lang());
+    if (!$base) {
         flash('error', 'Страница не найдена.');
         admin_redirect('pages');
     }
+    $isBase = $lang === default_lang();
+    // For RU / EN the form shows the translation; empty fields fall back to Azerbaijani on the site.
+    $page = $isBase ? $base : ['slug' => $slug, 'editable' => $base['editable']] + (page_translation($slug, $lang) ?? ['title' => '', 'meta_description' => '', 'content' => null]);
     $errors = [];
     if (is_post()) {
         $page['title'] = clean_str($_POST['title'] ?? '', 160);
         $page['meta_description'] = clean_str($_POST['meta_description'] ?? '', 320);
-        if ($page['title'] === '') {
+        if ($isBase && $page['title'] === '') {
             $errors[] = 'Заголовок (title) не может быть пустым.';
         }
         if ($page['editable']) {
@@ -481,13 +543,21 @@ function admin_page_edit(): void
             $page['content'] = sanitize_page_html(mb_substr($raw, 0, 200000));
         }
         if (!$errors) {
-            db()->prepare('UPDATE pages SET title = ?, meta_description = ?, content = ?, updated_at = CURRENT_TIMESTAMP WHERE slug = ?')
-                ->execute([$page['title'], $page['meta_description'], $page['content'], $slug]);
-            flash('ok', 'Страница сохранена.');
-            admin_redirect('page_edit', ['slug' => $slug]);
+            if ($isBase) {
+                db()->prepare('UPDATE pages SET title = ?, meta_description = ?, content = ?, updated_at = CURRENT_TIMESTAMP WHERE slug = ?')
+                    ->execute([$page['title'], $page['meta_description'], $page['content'], $slug]);
+            } else {
+                db()->prepare('INSERT INTO page_translations(slug, lang, title, meta_description, content, updated_at) VALUES(?,?,?,?,?,CURRENT_TIMESTAMP)
+                    ON CONFLICT(slug, lang) DO UPDATE SET title = excluded.title, meta_description = excluded.meta_description,
+                    content = excluded.content, updated_at = CURRENT_TIMESTAMP')
+                    ->execute([$slug, $lang, $page['title'], $page['meta_description'], $page['editable'] ? $page['content'] : null]);
+            }
+            flash('ok', 'Страница сохранена (' . languages()[$lang]['code'] . ').');
+            admin_redirect('page_edit', ['slug' => $slug, 'lang' => $lang]);
         }
     }
-    admin_view('page_form', ['title' => 'Страница: ' . (text_groups()[$slug][0] ?? $slug), 'page' => $page, 'errors' => $errors]);
+    admin_view('page_form', ['title' => 'Страница: ' . (text_groups()[$slug][0] ?? $slug), 'page' => $page, 'base' => $base,
+        'lang' => $lang, 'errors' => $errors]);
 }
 
 /* -------------------------------------------------------------- requests */
@@ -616,6 +686,11 @@ function admin_settings(): void
             'site_url'  => rtrim(clean_str($_POST['site_url'] ?? '', 255), '/'),
             'gtm_id'    => strtoupper(clean_str($_POST['gtm_id'] ?? '', 20)),
         ];
+        foreach (array_keys(languages()) as $l) {
+            if ($l !== default_lang()) {
+                $in['site_name_' . $l] = clean_str($_POST['site_name_' . $l] ?? '', 120);
+            }
+        }
         if ($in['site_name'] === '') $errors[] = 'Укажите название сайта.';
         if (!filter_var($in['site_url'], FILTER_VALIDATE_URL) || !preg_match('#^https?://#', $in['site_url'])) $errors[] = 'Адрес сайта должен начинаться с https://';
         if ($in['gtm_id'] !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $in['gtm_id'])) $errors[] = 'ID Google Tag Manager должен иметь вид GTM-XXXXXXX.';

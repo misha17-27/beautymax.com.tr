@@ -1,6 +1,6 @@
 <?php partial('head', ['meta' => [
     'title' => $page['title'],
-    'description' => 'Axtardığınız səhifə tapılmadı.',
+    'description' => text_value('404.004'),
     'robots' => 'noindex, follow',
 ]]); ?>
 <body>

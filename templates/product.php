@@ -14,20 +14,20 @@ $ld = [
     'brand' => ['@type' => 'Brand', 'name' => 'BeautyMax'],
     'description' => $p['meta_description'] ?: $p['description'],
     'image' => array_map(fn($i) => site_url($i), $images),
-    'url' => site_url($path),
+    'url' => site_url(lang_url($path)),
     'category' => product_categories()[$p['category']] ?? '',
 ];
 $crumbs = [
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
     'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Ana səhifə', 'item' => site_url('/')],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Məhsullar', 'item' => site_url('/urunler.html')],
-        ['@type' => 'ListItem', 'position' => 3, 'name' => $p['full_title'], 'item' => site_url($path)],
+        ['@type' => 'ListItem', 'position' => 1, 'name' => text_value('layout.003'), 'item' => site_url(lang_url('/'))],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => text_value('layout.004'), 'item' => site_url(lang_url('/urunler.html'))],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $p['full_title'], 'item' => site_url(lang_url($path))],
     ],
 ];
 partial('head', ['meta' => [
-    'title' => $p['meta_title'] ?: $p['full_title'] . ' | ' . setting('site_name'),
+    'title' => $p['meta_title'] ?: $p['full_title'] . ' | ' . setting_l('site_name'),
     'description' => $p['meta_description'] ?: $p['description'],
     'path' => $path,
     'image' => $p['img_front'],
@@ -40,22 +40,22 @@ partial('head', ['meta' => [
   <?php partial('header'); ?>
   <main id="main"><section class="product-detail section">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Səhifə yolu"><ol><li><a href="/"><?= t('product.002') ?></a></li><li><a href="/urunler.html"><?= t('product.003') ?></a></li><li aria-current="page"><?= e($p['name']) ?></li></ol></nav>
+    <nav class="breadcrumbs" aria-label="<?= t('product.a01') ?>"><ol><li><a href="/"><?= t('product.002') ?></a></li><li><a href="/urunler.html"><?= t('product.003') ?></a></li><li aria-current="page"><?= e($p['name']) ?></li></ol></nav>
     <div class="detail-grid">
       <div class="gallery" data-gallery data-product-name="<?= e($fullName) ?>">
-        <a class="gallery-stage gallery-stage--<?= e($key) ?>" href="<?= e($p['img_front']) ?>" data-gallery-main aria-label="Ön görünüş şəklini böyüdün">
+        <a class="gallery-stage gallery-stage--<?= e($key) ?>" href="<?= e($p['img_front']) ?>" data-gallery-main aria-label="<?= t('product.a02') ?>">
           <img src="<?= e($p['img_front']) ?>" alt="<?= e($p['img_alt'] ?: $p['full_title'] . ' qutusu') ?>" decoding="async">
           <span class="gallery-zoom"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5M8 10.5h5m-2.5-2.5v5"/></svg></span>
         </a>
 <?php if (count($images) > 1): ?>
-        <div class="gallery-controls" role="group" aria-label="Qutu şəkilləri" hidden>
-          <button type="button" class="filter" data-gallery-image="<?= e($p['img_front']) ?>" data-view="Ön üz" aria-pressed="true"><?= t('product.004') ?></button>
-          <button type="button" class="filter" data-gallery-image="<?= e($p['img_back']) ?>" data-view="Arxa tərəf" aria-pressed="false"><?= t('product.005') ?></button>
+        <div class="gallery-controls" role="group" aria-label="<?= t('product.a03') ?>" hidden>
+          <button type="button" class="filter" data-gallery-image="<?= e($p['img_front']) ?>" data-view="<?= t('product.004') ?>" aria-pressed="true"><?= t('product.004') ?></button>
+          <button type="button" class="filter" data-gallery-image="<?= e($p['img_back']) ?>" data-view="<?= t('product.005') ?>" data-back aria-pressed="false"><?= t('product.005') ?></button>
         </div>
-        <noscript><p><a class="text-link" href="<?= e($p['img_back']) ?>">Arxa tərəfin şəkli</a></p></noscript>
+        <noscript><p><a class="text-link" href="<?= e($p['img_back']) ?>"><?= t('product.a06') ?></a></p></noscript>
 <?php endif; ?>
-        <dialog class="lightbox" aria-label="Böyük məhsul şəkli">
-          <form method="dialog"><button class="lightbox-close" type="submit" aria-label="Şəkli bağlayın."><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+        <dialog class="lightbox" aria-label="<?= t('product.a04') ?>">
+          <form method="dialog"><button class="lightbox-close" type="submit" aria-label="<?= t('product.a05') ?>"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
           <img alt="">
         </dialog>
       </div>
@@ -85,7 +85,7 @@ partial('head', ['meta' => [
 <?php endif; ?>
 <?php if ($related): ?>
 <section class="bm-related-products" id="ilgili-urunler" aria-labelledby="related-products-title"><div class="container"><div class="bm-related-title-row"><div><p class="bc-eyebrow"><?= t('product.024') ?></p><h2 id="related-products-title"><?= t('product.025') ?> <em><?= t('product.026') ?></em></h2></div><p><?= t('product.027') ?></p></div><div class="bm-related-grid">
-<?php foreach ($related as $r): ?><a class="bm-related-card" href="/<?= e($r['slug']) ?>.html" aria-label="<?= e($r['full_title']) ?> məhsuluna baxın"><div class="bm-related-visual"><img loading="lazy" decoding="async" src="<?= e($r['img_card'] ?: $r['img_front']) ?>" alt="<?= e($r['full_title']) ?> qablaşdırması"></div><div class="bm-related-copy"><small><?= t('product.028') ?></small><h3><?= e($r['name']) ?></h3><span><?= e($r['related_tag']) ?></span><span class="bm-related-arrow"><?= t('product.029') ?></span></div></a><?php endforeach; ?>
+<?php foreach ($related as $r): ?><a class="bm-related-card" href="/<?= e($r['slug']) ?>.html" aria-label="<?= tf('products.a-view', ['{name}' => $r['full_title']]) ?>"><div class="bm-related-visual"><img loading="lazy" decoding="async" src="<?= e($r['img_card'] ?: $r['img_front']) ?>" alt="<?= tf('products.a-pack', ['{name}' => $r['full_title']]) ?>"></div><div class="bm-related-copy"><small><?= t('product.028') ?></small><h3><?= e($r['name']) ?></h3><span><?= e($r['related_tag']) ?></span><span class="bm-related-arrow"><?= t('product.029') ?></span></div></a><?php endforeach; ?>
 </div><div class="bm-related-bottom"><a href="/katalog.html#<?= e($key) ?>"><?= e($p['full_title']) ?> <?= t('product.030') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a><a href="/urunler.html"><?= t('product.031') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a></div></div></section>
 <?php endif; ?>
 </main>

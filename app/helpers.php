@@ -52,12 +52,43 @@ function product_categories(): array
     return $out;
 }
 
-function product_decode(array $p): array
+/** Product fields that are translated per language (Admin → Товары → RU / EN). */
+function product_i18n_fields(): array
+{
+    return ['product_name', 'card_subtitle', 'related_tag', 'kicker', 'subtitle', 'description', 'specs', 'img_alt',
+        'use_title', 'use_text', 'why_title', 'why_text', 'brief_text', 'brief_facts', 'meta_title', 'meta_description'];
+}
+
+/** Saved translation of a product: field => value (specs / brief_facts as arrays). */
+function product_translation(int $id, string $lang): array
+{
+    static $cache = [];
+    if (!isset($cache[$lang])) {
+        $cache[$lang] = [];
+        $st = db()->prepare('SELECT product_id, data FROM product_translations WHERE lang = ?');
+        $st->execute([$lang]);
+        foreach ($st as $row) {
+            $cache[$lang][(int) $row['product_id']] = json_decode($row['data'], true) ?: [];
+        }
+    }
+    return $cache[$lang][$id] ?? [];
+}
+
+function product_decode(array $p, ?string $lang = null): array
 {
     $p['specs'] = json_decode($p['specs'] ?: '[]', true) ?: [];
     $p['brief_facts'] = json_decode($p['brief_facts'] ?: '[]', true) ?: [];
     if ($p['full_title'] === '') {
         $p['full_title'] = 'BeautyMax ' . $p['name'];
+    }
+    $lang ??= lang();
+    if ($lang !== default_lang()) {
+        // Empty translated fields keep the Azerbaijani value.
+        foreach (product_translation((int) $p['id'], $lang) as $field => $value) {
+            if (in_array($field, product_i18n_fields(), true) && $value !== '' && $value !== []) {
+                $p[$field] = $value;
+            }
+        }
     }
     return $p;
 }
@@ -66,10 +97,10 @@ function product_decode(array $p): array
 function products(bool $includeHidden = false): array
 {
     static $cache = [];
-    $key = $includeHidden ? 'all' : 'active';
+    $key = ($includeHidden ? 'all' : 'active') . '-' . lang();
     if (!isset($cache[$key])) {
         $sql = 'SELECT * FROM products' . ($includeHidden ? '' : ' WHERE is_active = 1') . ' ORDER BY sort_order, id';
-        $cache[$key] = array_map('product_decode', db()->query($sql)->fetchAll());
+        $cache[$key] = array_map(fn($row) => product_decode($row), db()->query($sql)->fetchAll());
     }
     return $cache[$key];
 }
@@ -110,10 +141,27 @@ function product_save(array $data, ?int $id = null): int
 
 /* ----------------------------------------------------------------- pages */
 
-function page_get(string $slug): ?array
+function page_get(string $slug, ?string $lang = null): ?array
 {
     $st = db()->prepare('SELECT * FROM pages WHERE slug = ?');
     $st->execute([$slug]);
+    $page = $st->fetch() ?: null;
+    $lang ??= lang();
+    if ($page && $lang !== default_lang() && ($tr = page_translation($slug, $lang))) {
+        // Empty translated fields keep the Azerbaijani value.
+        foreach (['title', 'meta_description', 'content'] as $f) {
+            if (trim((string) ($tr[$f] ?? '')) !== '') {
+                $page[$f] = $tr[$f];
+            }
+        }
+    }
+    return $page;
+}
+
+function page_translation(string $slug, string $lang): ?array
+{
+    $st = db()->prepare('SELECT * FROM page_translations WHERE slug = ? AND lang = ?');
+    $st->execute([$slug, $lang]);
     return $st->fetch() ?: null;
 }
 
@@ -145,13 +193,13 @@ function token_map(): array
         '{{phone}}'         => e($s['phone']),
         '{{phone_tel}}'     => '+' . $digits,
         '{{wa_number}}'     => preg_replace('/\D+/', '', $s['wa_number']),
-        '{{wa_text}}'       => rawurlencode($s['wa_text']),
+        '{{wa_text}}'       => rawurlencode(setting_l('wa_text')),
         '{{email}}'         => e($s['email']),
-        '{{address}}'       => e($s['address']),
-        '{{address_upper}}' => e(mb_strtoupper($s['address'])),
+        '{{address}}'       => e(setting_l('address')),
+        '{{address_upper}}' => e(mb_strtoupper(setting_l('address'))),
         '{{maps_url}}'      => e($s['maps_url']),
         '{{site_url}}'      => e(rtrim($s['site_url'], '/')),
-        '{{site_name}}'     => e($s['site_name']),
+        '{{site_name}}'     => e(setting_l('site_name')),
     ];
 }
 
@@ -164,7 +212,7 @@ function render(string $template, array $vars = [], int $status = 200): void
     $html = (string) ob_get_clean();
     http_response_code($status);
     header('Content-Type: text/html; charset=utf-8');
-    echo strtr($html, token_map());
+    echo strtr(localize_html($html), token_map());
 }
 
 /* -------------------------------------------------------------- security */

@@ -6,33 +6,44 @@ function site_dispatch(string $path): void
 {
     $path = '/' . ltrim(rawurldecode($path), '/');
 
-    // Old URLs of the original site lived under /az/ — keep their SEO value.
-    if (preg_match('#^/az(?:/(.*))?$#', $path, $m)) {
+    // Other languages: /ru/…, /en/… (Azerbaijani has no prefix).
+    if (preg_match('#^/([a-z]{2})(/.*)?$#', $path, $m) && $m[1] !== default_lang() && is_lang($m[1])) {
+        if (($m[2] ?? '') === '') {
+            redirect_permanent('/' . $m[1] . '/');
+        }
+        set_lang($m[1]);
+        $path = $m[2];
+    } elseif (preg_match('#^/az(?:/(.*))?$#', $path, $m)) {
+        // Old URLs of the original site lived under /az/ — keep their SEO value.
         $target = '/' . (($m[1] ?? '') === 'index.html' ? '' : ($m[1] ?? ''));
         redirect_permanent($target);
     }
     if ($path === '/index.html' || $path === '/index.php') {
-        redirect_permanent('/');
+        redirect_permanent(lang_url('/'));
     }
 
-    switch ($path) {
-        case '/':
-            show_page('index');
-            return;
-        case '/sitemap.xml':
-            sitemap();
-            return;
-        case '/robots.txt':
-            robots();
-            return;
-        case '/api/request':
-            api_request();
-            return;
+    if ($path === '/') {
+        show_page('index');
+        return;
+    }
+    if (lang() === default_lang()) {
+        switch ($path) {
+            case '/sitemap.xml':
+                sitemap();
+                return;
+            case '/robots.txt':
+                robots();
+                return;
+            case '/api/request':
+                api_request();
+                return;
+        }
     }
 
     if (preg_match('#^/([a-z0-9-]+)\.html$#', $path, $m)) {
         $slug = $m[1];
         if ($product = product_by_slug($slug)) {
+            $GLOBALS['page_path'] = $path;
             render('product.php', ['product' => $product, 'current_slug' => 'urunler']);
             return;
         }
@@ -54,12 +65,14 @@ function redirect_permanent(string $to): void
 function show_page(string $slug): void
 {
     $page = page_get($slug) ?? ['slug' => $slug, 'title' => setting('site_name'), 'meta_description' => '', 'content' => ''];
+    $GLOBALS['page_path'] = $slug === 'index' ? '/' : '/' . $slug . '.html';
     render("pages/$slug.php", ['page' => $page, 'current_slug' => $slug]);
 }
 
 function not_found(): void
 {
-    render('404.php', ['page' => ['title' => 'Səhifə tapılmadı | ' . setting('site_name'), 'meta_description' => '']], 404);
+    $GLOBALS['page_path'] = null;
+    render('404.php', ['page' => ['title' => text_value('404.003') . ' | ' . setting_l('site_name'), 'meta_description' => text_value('404.004')]], 404);
 }
 
 function sitemap(): void
@@ -73,9 +86,17 @@ function sitemap(): void
         $urls[] = ['/' . $p['slug'] . '.html', $p['updated_at'], '0.8'];
     }
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach ($urls as [$loc, $mod, $prio]) {
-        echo '  <url><loc>' . e(site_url($loc)) . '</loc><lastmod>' . e(substr((string) $mod, 0, 10)) . '</lastmod><priority>' . $prio . "</priority></url>\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+    foreach ($urls as [$path, $mod, $prio]) {
+        $alternates = '';
+        foreach (array_keys(languages()) as $code) {
+            $alternates .= '<xhtml:link rel="alternate" hreflang="' . $code . '" href="' . e(site_url(lang_url($path, $code))) . '"/>';
+        }
+        $alternates .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . e(site_url($path)) . '"/>';
+        foreach (array_keys(languages()) as $code) {
+            echo '  <url><loc>' . e(site_url(lang_url($path, $code))) . '</loc><lastmod>' . e(substr((string) $mod, 0, 10))
+                . '</lastmod><priority>' . $prio . '</priority>' . $alternates . "</url>\n";
+        }
     }
     echo "</urlset>\n";
 }
@@ -123,6 +144,9 @@ function api_request(): void
     }
 
     $fields = [];
+    if (is_lang($in['lang'] ?? null)) {
+        $fields['lang'] = $in['lang'];
+    }
     foreach (['product', 'quantity', 'type_label', 'company', 'name', 'person', 'phone', 'email', 'city', 'note', 'message'] as $k) {
         $v = clean_str($in[$k] ?? '', in_array($k, ['note', 'message'], true) ? 2000 : 200);
         if ($v !== '') {
@@ -162,11 +186,11 @@ function notify_new_request(string $type, array $fields): void
     }
     $labels = ['product' => 'Məhsul', 'quantity' => 'Miqdar', 'type_label' => 'Sorğu növü', 'company' => 'Şirkət / klinika',
         'name' => 'Əlaqədar şəxs', 'person' => 'Əlaqədar şəxs', 'phone' => 'Telefon', 'email' => 'E-poçt', 'city' => 'Şəhər',
-        'note' => 'Qeyd', 'message' => 'Mesaj'];
+        'note' => 'Qeyd', 'message' => 'Mesaj', 'lang' => 'Saytın dili'];
     $title = $type === 'dealer' ? 'Yeni dilerlik müraciəti' : 'Yeni təchizat sorğusu';
     $body = $title . "\n\n";
     foreach ($fields as $k => $v) {
-        $body .= ($labels[$k] ?? $k) . ': ' . $v . "\n";
+        $body .= ($labels[$k] ?? $k) . ': ' . ($k === 'lang' ? languages()[$v]['code'] : $v) . "\n";
     }
     $body .= "\nBütün müraciətlər: " . site_url('/admin/index.php?section=requests') . "\n";
     $err = send_mail($to, setting('site_name') . ': ' . $title, $body, $fields['email'] ?? '');

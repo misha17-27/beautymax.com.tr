@@ -1,36 +1,38 @@
-<?php [$groupLabel, $groupUrl] = $groups[$group]; ?>
+<?php [$groupLabel, $groupUrl] = $groups[$group]; $isBase = $lang === default_lang(); ?>
 <div class="texts-layout">
   <nav class="card texts-groups" aria-label="Страницы сайта">
     <?php foreach ($groups as $slug => [$label]): if (empty($counts[$slug])) continue; ?>
-      <a href="<?= e(admin_url('texts', ['group' => $slug])) ?>"<?= $slug === $group ? ' class="on" aria-current="page"' : '' ?>>
+      <a href="<?= e(admin_url('texts', ['group' => $slug, 'lang' => $lang])) ?>"<?= $slug === $group ? ' class="on" aria-current="page"' : '' ?>>
         <span><?= e($label) ?></span>
         <small><?= (int) $counts[$slug] ?><?php if (!empty($changedCounts[$slug])): ?> · <b><?= (int) $changedCounts[$slug] ?> изм.</b><?php endif; ?></small>
       </a>
     <?php endforeach; ?>
   </nav>
 
-  <form class="texts-form" method="post" action="<?= e(admin_url('texts', ['group' => $group])) ?>" enctype="multipart/form-data" data-track-changes>
+  <form class="texts-form" method="post" action="<?= e(admin_url('texts', ['group' => $group, 'lang' => $lang])) ?>" enctype="multipart/form-data" data-track-changes>
     <?= csrf_field() ?>
     <div class="card texts-head">
       <div>
-        <h2><?= e($groupLabel) ?></h2>
-        <p class="muted small">Тексты идут в том же порядке, что и на странице. <code>{{phone}}</code>, <code>{{email}}</code>, <code>{{address}}</code> подставляются из раздела «Контакты и соцсети».</p>
+        <h2><?= e($groupLabel) ?> <span class="chip"><?= e(languages()[$lang]['code']) ?></span></h2>
+        <?= admin_lang_tabs('texts', ['group' => $group], $lang) ?>
+        <p class="muted small">Тексты идут в том же порядке, что и на странице. <code>{{phone}}</code>, <code>{{email}}</code>, <code>{{address}}</code> подставляются из раздела «Контакты и соцсети».<?php if (!$isBase): ?> Под каждым полем — азербайджанский оригинал. Картинки общие для всех языков.<?php endif; ?></p>
       </div>
       <div class="actions">
         <input type="search" class="texts-search" placeholder="Найти текст…" data-texts-search aria-label="Поиск по текстам">
-        <a class="btn btn-light" href="<?= e($groupUrl) ?>" target="_blank" rel="noopener">Открыть страницу</a>
+        <a class="btn btn-light" href="<?= e(lang_url($groupUrl, $lang)) ?>" target="_blank" rel="noopener">Открыть страницу</a>
       </div>
     </div>
 
     <div class="card">
-      <?php foreach ($items as $key => $item):
-          $value = $over[$key] ?? $item['value'];
-          $changed = isset($over[$key]);
+      <?php foreach ($rows as $key => $item):
+          $value = $item['current'];
+          $changed = $item['changed'];
           $id = 'f-' . str_replace('.', '-', $key);
       ?>
         <div class="text-row<?= $changed ? ' changed' : '' ?>" data-text-row>
           <div class="text-meta">
             <label for="<?= e($id) ?>"><?= e(text_tag_label($item['tag'])) ?></label>
+            <?php if ($item['type'] === 'img' && !$isBase): ?><span class="pill">общая для всех языков</span><?php endif; ?>
             <?php if ($changed): ?>
               <span class="pill pill-new">изменено</span>
               <label class="check small"><input type="checkbox" name="reset[<?= e($key) ?>]" value="1"> вернуть исходное</label>
@@ -38,7 +40,7 @@
           </div>
           <?php if ($item['type'] === 'img'): ?>
             <div class="text-img">
-              <img src="<?= e(is_safe_image_path($value) ? $value : $item['value']) ?>" alt="" loading="lazy">
+              <img src="<?= e(is_safe_image_path($value) ? $value : $item['default']) ?>" alt="" loading="lazy">
               <div class="text-img-fields">
                 <input id="<?= e($id) ?>" type="text" name="t[<?= e($key) ?>]" value="<?= e($value) ?>" spellcheck="false">
                 <span class="hint">Путь к картинке из раздела «Изображения» или загрузите новую:</span>
@@ -46,11 +48,12 @@
               </div>
             </div>
           <?php elseif (mb_strlen($value) > 70 || str_contains($value, "\n")): ?>
-            <textarea id="<?= e($id) ?>" name="t[<?= e($key) ?>]" rows="<?= min(8, max(2, (int) ceil(mb_strlen($value) / 95))) ?>"><?= e($value) ?></textarea>
+            <textarea id="<?= e($id) ?>" name="t[<?= e($key) ?>]" rows="<?= min(8, max(2, (int) ceil(mb_strlen($value) / 95))) ?>" lang="<?= e($lang) ?>"><?= e($value) ?></textarea>
           <?php else: ?>
-            <input id="<?= e($id) ?>" type="text" name="t[<?= e($key) ?>]" value="<?= e($value) ?>">
+            <input id="<?= e($id) ?>" type="text" name="t[<?= e($key) ?>]" value="<?= e($value) ?>" lang="<?= e($lang) ?>">
           <?php endif; ?>
-          <?php if ($changed && $item['type'] !== 'img'): ?><span class="hint">Исходный текст: <?= e(mb_strimwidth($item['value'], 0, 200, '…')) ?></span><?php endif; ?>
+          <?php if ($item['az'] !== null): ?><span class="hint" lang="az">AZ: <?= e(mb_strimwidth($item['az'], 0, 220, '…')) ?></span><?php endif; ?>
+          <?php if ($changed && $item['type'] !== 'img'): ?><span class="hint">Исходный текст: <?= e(mb_strimwidth($item['default'], 0, 200, '…')) ?></span><?php endif; ?>
         </div>
       <?php endforeach; ?>
     </div>

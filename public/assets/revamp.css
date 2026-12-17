@@ -119,3 +119,11 @@ a:hover .bm-premium-arrow {transform:translate(2px,-2px)}
 .bm-social{display:flex;gap:10px;flex-wrap:wrap}
 .bm-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:#e5eaf1;transition:border-color .2s,color .2s}
 .bm-social a:hover{border-color:#c9a45c;color:#c9a45c}
+
+/* Language switcher (AZ / RU / EN) */
+.bm-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.bm-lang{display:flex;align-items:center;gap:2px;font-size:11px;font-weight:600;letter-spacing:.08em}
+.bm-lang a{display:inline-grid;place-items:center;min-width:30px;min-height:30px;padding:0 5px;border-radius:4px;color:#d3d8e2;transition:color .18s ease,background .18s ease}
+.bm-lang a:hover{color:var(--gold);background:#e8cd9114}
+.bm-lang a[aria-current="true"]{color:var(--gold);box-shadow:inset 0 -1px 0 var(--gold-deep)}
+@media(max-width:860px){.bm-header-actions{order:1;margin-left:auto;gap:0}.menu-toggle{order:2}.bm-lang a{min-width:34px;min-height:38px}}

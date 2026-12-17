@@ -1,7 +1,7 @@
 <?php
 $labels = ['product' => 'Товар', 'quantity' => 'Количество', 'type_label' => 'Тип запроса', 'company' => 'Компания / клиника',
     'name' => 'Контактное лицо', 'person' => 'Контактное лицо', 'phone' => 'Телефон', 'email' => 'E-mail', 'city' => 'Город',
-    'note' => 'Примечание', 'message' => 'Сообщение'];
+    'note' => 'Примечание', 'message' => 'Сообщение', 'lang' => 'Язык сайта'];
 $waPhone = preg_replace('/\D+/', '', $row['phone']);
 ?>
 <div class="toolbar">
@@ -14,7 +14,7 @@ $waPhone = preg_replace('/\D+/', '', $row['phone']);
     <dt>Тип</dt><dd><?= $row['type'] === 'dealer' ? 'Заявка на дилерство' : 'Запрос на поставку' ?></dd>
     <dt>Статус</dt><dd><span class="pill <?= $row['status'] === 'new' ? 'pill-new' : 'pill-ok' ?>"><?= $row['status'] === 'new' ? 'Новая' : 'Прочитана' ?></span></dd>
     <?php foreach ($data as $k => $v): ?>
-      <dt><?= e($labels[$k] ?? $k) ?></dt><dd><?= e((string) $v) ?></dd>
+      <dt><?= e($labels[$k] ?? $k) ?></dt><dd><?= e($k === 'lang' && is_lang($v) ? languages()[$v]['admin'] : (string) $v) ?></dd>
     <?php endforeach; ?>
     <dt>IP</dt><dd class="muted"><?= e($row['ip']) ?></dd>
   </dl>

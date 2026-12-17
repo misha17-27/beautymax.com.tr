@@ -40,21 +40,60 @@ function text_defaults(): array
     return $items;
 }
 
-function text_overrides(): array
+/**
+ * Default value of a text in a language: the translation from
+ * app/seed/texts.<lang>.json, otherwise the Azerbaijani original.
+ */
+function text_lang_defaults(string $lang): array
 {
-    static $cache = null;
-    if ($cache === null) {
-        $cache = [];
-        foreach (db()->query('SELECT key, value FROM texts') as $row) {
-            $cache[$row['key']] = $row['value'];
+    static $cache = [];
+    if (!isset($cache[$lang])) {
+        if ($lang === default_lang()) {
+            $cache[$lang] = array_map(fn($i) => (string) ($i['value'] ?? ''), text_defaults());
+        } else {
+            $file = APP_PATH . '/seed/texts.' . $lang . '.json';
+            $cache[$lang] = is_lang($lang) && is_file($file)
+                ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
         }
     }
-    return $cache;
+    return $cache[$lang];
 }
 
-function text_value(string $key): string
+function text_default_value(string $key, string $lang): string
 {
-    return text_overrides()[$key] ?? (string) (text_defaults()[$key]['value'] ?? '');
+    $v = (string) (text_lang_defaults($lang)[$key] ?? '');
+    return $v !== '' ? $v : (string) (text_defaults()[$key]['value'] ?? '');
+}
+
+/** Texts changed in the admin panel, per language. */
+function text_overrides(?string $lang = null): array
+{
+    static $cache = [];
+    $lang ??= lang();
+    if (!isset($cache[$lang])) {
+        $cache[$lang] = [];
+        $st = db()->prepare('SELECT key, value FROM texts WHERE lang = ?');
+        $st->execute([$lang]);
+        foreach ($st as $row) {
+            $cache[$lang][$row['key']] = $row['value'];
+        }
+    }
+    return $cache[$lang];
+}
+
+function text_value(string $key, ?string $lang = null): string
+{
+    $lang ??= lang();
+    $override = text_overrides($lang)[$key] ?? null;
+    if ($override !== null) {
+        return $override;
+    }
+    if ($lang !== default_lang()) {
+        $v = (string) (text_lang_defaults($lang)[$key] ?? '');
+        // No translation yet: show the Azerbaijani text (with its admin changes).
+        return $v !== '' ? $v : text_value($key, default_lang());
+    }
+    return (string) (text_defaults()[$key]['value'] ?? '');
 }
 
 /** Escaped text for a template. */
@@ -63,10 +102,17 @@ function t(string $key): string
     return e(text_value($key));
 }
 
+/** Escaped text with placeholders, e.g. tf('products.a-view', ['{name}' => 'BeautyMax Fine']). */
+function tf(string $key, array $vars): string
+{
+    return e(strtr(text_value($key), $vars));
+}
+
 /** Image path for a template: the replacement from the admin panel or the original. */
 function img_src(string $key, string $default): string
 {
-    $v = text_overrides()[$key] ?? '';
+    // Pictures are shared by all languages.
+    $v = text_overrides(default_lang())[$key] ?? '';
     return e(is_safe_image_path($v) ? $v : $default);
 }
 

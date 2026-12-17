@@ -221,6 +221,48 @@
   "tag": "span",
   "value": "WhatsApp"
  },
+ "layout.a01": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax ana səhifəsi"
+ },
+ "layout.a02": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Menyunu açın"
+ },
+ "layout.a03": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Əsas Menyu"
+ },
+ "layout.a04": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "WhatsApp vasitəsilə BeautyMax ilə əlaqə saxlayın."
+ },
+ "layout.a05": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Hüquqi məlumat"
+ },
+ "layout.a06": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax WhatsApp əlaqə xətti: {{phone}}"
+ },
+ "layout.a07": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Saytın dili"
+ },
  "products.001": {
   "g": "products",
   "type": "text",
@@ -412,6 +454,42 @@
   "type": "text",
   "tag": "a",
   "value": "Bütün BeautyMax məhsullarına baxın"
+ },
+ "product.a01": {
+  "g": "product",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Səhifə yolu"
+ },
+ "product.a02": {
+  "g": "product",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Ön görünüş şəklini böyüdün"
+ },
+ "product.a03": {
+  "g": "product",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Qutu şəkilləri"
+ },
+ "product.a04": {
+  "g": "product",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Böyük məhsul şəkli"
+ },
+ "product.a05": {
+  "g": "product",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Şəkli bağlayın."
+ },
+ "product.a06": {
+  "g": "product",
+  "type": "text",
+  "tag": "a",
+  "value": "Arxa tərəfin şəkli"
  },
  "404.001": {
   "g": "404",
@@ -689,6 +767,36 @@
   "tag": "a",
   "value": "Sizə uyğun seçimlər"
  },
+ "bayilerimiz.a01": {
+  "g": "bayilerimiz",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Bölgənizi seçin"
+ },
+ "bayilerimiz.a02": {
+  "g": "bayilerimiz",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Dünya xəritəsi"
+ },
+ "bayilerimiz.a03": {
+  "g": "bayilerimiz",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Rusiya"
+ },
+ "bayilerimiz.a04": {
+  "g": "bayilerimiz",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Türkiyə"
+ },
+ "bayilerimiz.a05": {
+  "g": "bayilerimiz",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Azərbaycan"
+ },
  "bayilik.001": {
   "g": "bayilik",
   "type": "text",
@@ -729,13 +837,13 @@
   "g": "bayilik",
   "type": "text",
   "tag": "p",
-  "value": "Tətbiqlə bağlı suallarınız üçün,"
+  "value": "Müraciətlə bağlı suallarınız üçün,"
  },
  "bayilik.008": {
   "g": "bayilik",
   "type": "text",
   "tag": "h2",
-  "value": "Tətbiq Məlumatı"
+  "value": "Müraciət məlumatları"
  },
  "bayilik.009": {
   "g": "bayilik",
@@ -753,7 +861,7 @@
   "g": "bayilik",
   "type": "text",
   "tag": "label",
-  "value": "İl"
+  "value": "Şəhər"
  },
  "bayilik.012": {
   "g": "bayilik",
@@ -887,6 +995,12 @@
   "tag": "a",
   "value": "E-poçt yazın"
  },
+ "bayilik.a01": {
+  "g": "bayilik",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Səhifə yolu"
+ },
  "cerez-politikasi.001": {
   "g": "cerez-politikasi",
   "type": "text",
@@ -1000,6 +1114,12 @@
   "type": "text",
   "tag": "small",
   "value": "Ünvan"
+ },
+ "iletisim.a01": {
+  "g": "iletisim",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Səhifə yolu"
  },
  "index.001": {
   "g": "index",
@@ -1311,7 +1431,7 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "Kataloqdakı Fine, Deep və Sub-Q məhsullarının tətbiq sahələrini və texniki xüsusiyyətlərini müqayisə edin. Məhsullara daha yaxından baxmaq üçün Türkiyə təlimatına baxın."
+  "value": "Kataloqdakı Fine, Deep və Sub-Q məhsullarının tətbiq sahələrini və texniki xüsusiyyətlərini müqayisə edin. Məhsullarla daha yaxından tanış olmaq üçün kataloqa baxın."
  },
  "index.053": {
   "g": "index",
@@ -1353,7 +1473,7 @@
   "g": "index",
   "type": "text",
   "tag": "span",
-  "value": "BEAUTYMAX DƏRİNLİK"
+  "value": "BEAUTYMAX DEEP"
  },
  "index.060": {
   "g": "index",
@@ -1365,7 +1485,7 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "BNC Global tərəfindən Beauty Max Deep üçün təyin edilmiş istifadə və formulasiya xüsusiyyətlərini kəşf edin."
+  "value": "BNC Global tərəfindən BeautyMax Deep üçün təyin edilmiş istifadə və formulasiya xüsusiyyətlərini kəşf edin."
  },
  "index.062": {
   "g": "index",
@@ -1377,7 +1497,7 @@
   "g": "index",
   "type": "text",
   "tag": "span",
-  "value": "BEAUTYMAX İNANILMIŞ"
+  "value": "BEAUTYMAX FINE"
  },
  "index.064": {
   "g": "index",
@@ -1389,13 +1509,13 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "BNC Global tərəfindən izah edildiyi kimi Beauty Max Fine-nin istifadəsini və digər doldurucu variantlarından necə fərqləndiyini araşdırın."
+  "value": "BNC Global tərəfindən izah edildiyi kimi BeautyMax Fine-nin istifadəsini və digər doldurucu variantlarından necə fərqləndiyini araşdırın."
  },
  "index.066": {
   "g": "index",
   "type": "text",
   "tag": "span",
-  "value": "Gözəl məhsulla tanış olun →"
+  "value": "Fine məhsulu ilə tanış olun →"
  },
  "index.067": {
   "g": "index",
@@ -1425,7 +1545,7 @@
   "g": "index",
   "type": "text",
   "tag": "span",
-  "value": "01 / MÜNDƏRİCAT"
+  "value": "01 / TƏRKİB"
  },
  "index.072": {
   "g": "index",
@@ -1619,6 +1739,60 @@
   "tag": "a",
   "value": "Biznes tərəfdaşlığı"
  },
+ "index.a01": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax məhsul xətləri"
+ },
+ "index.a02": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Fine, Deep və Sub-Q qablaşdırma şəkilləri."
+ },
+ "index.a03": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Fine məhsuluna baxın"
+ },
+ "index.a04": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Deep məhsuluna baxın"
+ },
+ "index.a05": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Sub-Q məhsuluna baxın"
+ },
+ "index.a06": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax məhsul ailələri"
+ },
+ "index.a07": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Məhsul ailəsinə sürətli giriş"
+ },
+ "index.a08": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Məhsul kateqoriyaları"
+ },
+ "index.a09": {
+  "g": "index",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax dörd məhsuldan ibarət tam kolleksiya."
+ },
  "katalog.001": {
   "g": "katalog",
   "type": "text",
@@ -1803,7 +1977,7 @@
   "g": "katalog",
   "type": "text",
   "tag": "p",
-  "value": "NƏZƏR / DƏRİN / ALT-Q"
+  "value": "FINE / DEEP / SUB-Q"
  },
  "katalog.032": {
   "g": "katalog",
@@ -1827,7 +2001,7 @@
   "g": "katalog",
   "type": "text",
   "tag": "span",
-  "value": "01 / YAXŞI"
+  "value": "01 / FINE"
  },
  "katalog.036": {
   "g": "katalog",
@@ -1845,7 +2019,7 @@
   "g": "katalog",
   "type": "text",
   "tag": "p",
-  "value": "İNCİ VƏ SƏTH XƏTTLƏRİ"
+  "value": "İNCƏ VƏ SƏTHİ XƏTLƏR"
  },
  "katalog.039": {
   "g": "katalog",
@@ -1875,7 +2049,7 @@
   "g": "katalog",
   "type": "text",
   "tag": "span",
-  "value": "02 / DƏRİNLİK"
+  "value": "02 / DEEP"
  },
  "katalog.044": {
   "g": "katalog",
@@ -2217,7 +2391,7 @@
   "g": "katalog",
   "type": "text",
   "tag": "h3",
-  "value": "Uyğunluq və özlülük"
+  "value": "Kohezivlik və özlülük"
  },
  "katalog.101": {
   "g": "katalog",
@@ -2241,7 +2415,7 @@
   "g": "katalog",
   "type": "text",
   "tag": "p",
-  "value": "İncə, Dərin və Sub-Q formulaları lidokain hidroxlorid ehtiva edir."
+  "value": "Fine, Deep və Sub-Q formulaları lidokain hidroxlorid ehtiva edir."
  },
  "katalog.105": {
   "g": "katalog",
@@ -2368,6 +2542,30 @@
   "type": "text",
   "tag": "a",
   "value": "Məhsul və təklif tələbi"
+ },
+ "katalog.a01": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Kataloq xülasəsi"
+ },
+ "katalog.a02": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Fine, Deep və Sub-Q məhsul qutularının şəkilləri."
+ },
+ "katalog.a03": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Kataloq məzmunu"
+ },
+ "katalog.a04": {
+  "g": "katalog",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Məhsulun texniki müqayisəsi"
  },
  "kvkk.001": {
   "g": "kvkk",
@@ -2597,6 +2795,12 @@
   "tag": "p",
   "value": "Bu forma avtomatik olaraq məlumat göndərmir və ya saxlamır. WhatsApp və ya e-poçt tətbiqiniz açılacaq; mesajın göndərilməsini təsdiqləməlisiniz."
  },
+ "siparis-talebi.a01": {
+  "g": "siparis-talebi",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Təchizat tələbi mətni"
+ },
  "urunler.001": {
   "g": "urunler",
   "type": "text",
@@ -2723,6 +2927,42 @@
   "tag": "p",
   "value": "Gənclik Eliksiri · 2 flakon"
  },
+ "urunler.a01": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Səhifə yolu"
+ },
+ "urunler.a02": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Məhsul kateqoriyaları"
+ },
+ "urunler.a03": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Fine məhsuluna baxın"
+ },
+ "urunler.a04": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Deep məhsuluna baxın"
+ },
+ "urunler.a05": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax Sub-Q məhsuluna baxın"
+ },
+ "urunler.a06": {
+  "g": "urunler",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "BeautyMax NAD+ məhsuluna baxın"
+ },
  "uzman-notlari.001": {
   "g": "uzman-notlari",
   "type": "text",
@@ -2758,5 +2998,17 @@
   "type": "text",
   "tag": "категория",
   "value": "Digər"
+ },
+ "products.a-view": {
+  "g": "products",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "{name} məhsuluna baxın"
+ },
+ "products.a-pack": {
+  "g": "products",
+  "type": "attr",
+  "tag": "img[alt]",
+  "value": "{name} qablaşdırması"
  }
 }

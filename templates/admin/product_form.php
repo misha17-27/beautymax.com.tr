@@ -19,6 +19,7 @@ $img = function (string $field, string $label, string $hint, bool $removable) us
     <?php if ($id && $f['is_active']): ?><a class="btn btn-light" href="/<?= e($f['slug']) ?>.html" target="_blank" rel="noopener">Открыть на сайте</a><?php endif; ?>
   </div>
 </div>
+<?php if ($id): ?><?= admin_lang_tabs('product_edit', ['id' => $id], default_lang(), 'Фото, адрес, категория и порядок — общие для всех языков.') ?><?php endif; ?>
 <?php if ($errors): ?><div class="alert alert-error" role="alert"><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 
 <form method="post" enctype="multipart/form-data" action="<?= e(admin_url('product_edit', $id ? ['id' => $id] : [])) ?>" data-track-changes>
@@ -73,7 +74,7 @@ $img = function (string $field, string $label, string $hint, bool $removable) us
 
       <div class="card">
         <h2>SEO</h2>
-        <div class="field"><label for="meta_title">Title страницы<span class="hint">До 60–70 символов. Пусто — «Полное название | BeautyMax Azərbaycan»</span></label>
+        <div class="field"><label for="meta_title">Title страницы<span class="hint">До 60–70 символов. Пусто — «Полное название | название сайта»</span></label>
           <input id="meta_title" type="text" name="meta_title" value="<?= e($f['meta_title']) ?>" maxlength="160"></div>
         <div class="field"><label for="meta_description">Meta description<span class="hint">140–160 символов, для Google</span></label>
           <textarea id="meta_description" name="meta_description" maxlength="320"><?= e($f['meta_description']) ?></textarea></div>

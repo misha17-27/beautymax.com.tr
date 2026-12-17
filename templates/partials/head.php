@@ -1,11 +1,11 @@
 <?php
 /** Shared <head> for generated pages (product pages, 404). Expects $meta: title, description, path, image, jsonld[], robots. */
-$metaTitle = $meta['title'] ?? setting('site_name');
+$metaTitle = $meta['title'] ?? setting_l('site_name');
 $metaDesc = $meta['description'] ?? '';
-$metaUrl = site_url($meta['path'] ?? '/');
+$metaUrl = site_url(lang_url($meta['path'] ?? '/'));
 ?>
 <!doctype html>
-<html lang="az">
+<html lang="<?= e(lang()) ?>">
 <head><script id="bm-consent-default">window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",personalization_storage:"denied",functionality_storage:"granted",security_storage:"granted",wait_for_update:500});</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,8 +23,8 @@ $metaUrl = site_url($meta['path'] ?? '/');
 <?php if (($meta['robots'] ?? '') !== 'noindex, follow'): ?>
   <link rel="canonical" href="<?= e($metaUrl) ?>">
 <?php endif; ?>
-  <meta property="og:locale" content="az_AZ">
-  <meta property="og:site_name" content="<?= e(setting('site_name')) ?>">
+  <meta property="og:locale" content="<?= e(languages()[lang()]['locale']) ?>">
+  <meta property="og:site_name" content="<?= e(setting_l('site_name')) ?>">
   <meta property="og:type" content="<?= e($meta['og_type'] ?? 'website') ?>">
   <meta property="og:title" content="<?= e($metaTitle) ?>">
   <meta property="og:description" content="<?= e($metaDesc) ?>">

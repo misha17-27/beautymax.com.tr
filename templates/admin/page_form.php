@@ -1,26 +1,32 @@
-<?php $url = '/' . ($page['slug'] === 'index' ? '' : $page['slug'] . '.html'); ?>
+<?php
+$isBase = $lang === default_lang();
+$url = lang_url('/' . ($page['slug'] === 'index' ? '' : $page['slug'] . '.html'), $lang);
+?>
 <div class="toolbar">
   <span class="chip"><?= e($url) ?></span>
   <div class="actions">
     <a class="btn btn-light" href="<?= e(admin_url('pages')) ?>">← Все страницы</a>
-    <?php if (isset(text_groups()[$page['slug']])): ?><a class="btn btn-light" href="<?= e(admin_url('texts', ['group' => $page['slug']])) ?>">Тексты страницы</a><?php endif; ?>
+    <?php if (isset(text_groups()[$page['slug']])): ?><a class="btn btn-light" href="<?= e(admin_url('texts', ['group' => $page['slug'], 'lang' => $lang])) ?>">Тексты страницы</a><?php endif; ?>
     <a class="btn btn-light" href="<?= e($url) ?>" target="_blank" rel="noopener">Открыть на сайте</a>
   </div>
 </div>
-<?php if (!$page['editable']): ?><div class="alert alert-info">Здесь меняются title и description для Google. Все тексты и картинки этой страницы редактируются в разделе <a href="<?= e(admin_url('texts', ['group' => $page['slug']])) ?>">«Тексты сайта»</a>.</div><?php endif; ?>
+<?= admin_lang_tabs('page_edit', ['slug' => $page['slug']], $lang, $isBase ? '' : 'Пустое поле — на сайте будет азербайджанский вариант.') ?>
+<?php if (!$page['editable']): ?><div class="alert alert-info">Здесь меняются title и description для Google. Все тексты и картинки этой страницы редактируются в разделе <a href="<?= e(admin_url('texts', ['group' => $page['slug'], 'lang' => $lang])) ?>">«Тексты сайта»</a>.</div><?php endif; ?>
 <?php if ($errors): ?><div class="alert alert-error" role="alert"><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
-<form method="post" action="<?= e(admin_url('page_edit', ['slug' => $page['slug']])) ?>" data-track-changes>
+<form method="post" action="<?= e(admin_url('page_edit', ['slug' => $page['slug'], 'lang' => $lang])) ?>" data-track-changes>
   <?= csrf_field() ?>
   <div class="card">
-    <h2>SEO</h2>
+    <h2>SEO <span class="chip"><?= e(languages()[$lang]['code']) ?></span></h2>
     <div class="field"><label for="title">Title<span class="hint">Заголовок во вкладке браузера и в Google, до 60–70 символов</span></label>
-      <input id="title" type="text" name="title" value="<?= e($page['title']) ?>" maxlength="160" required></div>
+      <input id="title" type="text" name="title" value="<?= e($page['title']) ?>" maxlength="160"<?= $isBase ? ' required' : ' placeholder="' . e($base['title']) . '"' ?>>
+      <?php if (!$isBase): ?><span class="hint" lang="az">AZ: <?= e($base['title']) ?></span><?php endif; ?></div>
     <div class="field"><label for="meta_description">Meta description<span class="hint">140–160 символов</span></label>
-      <textarea id="meta_description" name="meta_description" maxlength="320"><?= e($page['meta_description']) ?></textarea></div>
+      <textarea id="meta_description" name="meta_description" maxlength="320"<?= $isBase ? '' : ' placeholder="' . e($base['meta_description']) . '"' ?>><?= e($page['meta_description']) ?></textarea>
+      <?php if (!$isBase): ?><span class="hint" lang="az">AZ: <?= e($base['meta_description']) ?></span><?php endif; ?></div>
   </div>
   <?php if ($page['editable']): ?>
   <div class="card">
-    <h2>Содержимое страницы (HTML)</h2>
+    <h2>Содержимое страницы (HTML) <span class="chip"><?= e(languages()[$lang]['code']) ?></span></h2>
     <p class="muted tokens">Можно менять тексты внутри тегов, сохраняя разметку. Подставляемые значения из настроек:
       <code>{{phone}}</code> <code>{{email}}</code> <code>{{address}}</code> <code>{{site_name}}</code>.
       Скрипты и обработчики событий удаляются автоматически.</p>

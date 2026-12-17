@@ -17,6 +17,19 @@
     <div class="field"><label for="wa_text">Текст сообщения WhatsApp по умолчанию</label><textarea id="wa_text" name="wa_text" maxlength="500"><?= e($v['wa_text']) ?></textarea></div>
   </div>
   <div class="card">
+    <h2>Русская и английская версии</h2>
+    <p class="muted small">Адрес, график и текст WhatsApp для страниц /ru/ и /en/. Пустое поле — будет показан азербайджанский вариант.</p>
+    <?php foreach (languages() as $code => $l): if ($code === default_lang()) continue; ?>
+      <h3 class="small-head"><span class="chip"><?= e($l['code']) ?></span> <?= e($l['admin']) ?></h3>
+      <div class="grid-2">
+        <div class="field"><label for="address_<?= $code ?>">Адрес</label><input id="address_<?= $code ?>" type="text" name="address_<?= $code ?>" value="<?= e($v['address_' . $code]) ?>" placeholder="<?= e($v['address']) ?>" lang="<?= $code ?>"></div>
+        <div class="field"><label for="wa_text_<?= $code ?>">Текст сообщения WhatsApp</label><input id="wa_text_<?= $code ?>" type="text" name="wa_text_<?= $code ?>" value="<?= e($v['wa_text_' . $code]) ?>" maxlength="500" lang="<?= $code ?>"></div>
+        <div class="field"><label for="hours_weekdays_<?= $code ?>">График: будни</label><input id="hours_weekdays_<?= $code ?>" type="text" name="hours_weekdays_<?= $code ?>" value="<?= e($v['hours_weekdays_' . $code]) ?>" placeholder="<?= e($v['hours_weekdays']) ?>" lang="<?= $code ?>"></div>
+        <div class="field"><label for="hours_saturday_<?= $code ?>">График: суббота</label><input id="hours_saturday_<?= $code ?>" type="text" name="hours_saturday_<?= $code ?>" value="<?= e($v['hours_saturday_' . $code]) ?>" placeholder="<?= e($v['hours_saturday']) ?>" lang="<?= $code ?>"></div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+  <div class="card">
     <h2>Социальные сети</h2>
     <p class="muted small">Заполненные ссылки появятся в подвале сайта. Пустые не показываются.</p>
     <div class="grid-2">

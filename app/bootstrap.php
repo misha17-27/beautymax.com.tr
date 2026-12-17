@@ -27,6 +27,7 @@ ini_set('log_errors', '1');
 ini_set('error_log', STORAGE_PATH . '/logs/php-error.log');
 
 require APP_PATH . '/helpers.php';
+require APP_PATH . '/i18n.php';
 require APP_PATH . '/db.php';
 require APP_PATH . '/texts.php';
 require APP_PATH . '/turnstile.php';

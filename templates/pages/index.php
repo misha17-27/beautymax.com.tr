@@ -14,7 +14,7 @@
   <script src="/assets/i18n/az/site.js" defer></script>
   <link rel="stylesheet" href="/assets/premium.css">
 <link rel="stylesheet" href="/assets/revamp.css">
-<link rel="canonical" href="{{site_url}}/"><meta property="og:locale" content="az_AZ"><meta property="og:site_name" content="BeautyMax Azərbaycan"><meta property="og:type" content="website"><meta property="og:title" content="<?= e($page['title']) ?>"><meta property="og:description" content="<?= e($page['meta_description']) ?>"><meta property="og:url" content="{{site_url}}/"><meta property="og:image" content="{{site_url}}/assets/beautymax-serisi.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{site_url}}/#website","name":"BeautyMax Azərbaycan","url":"{{site_url}}/"},{"@type":"Organization","@id":"{{site_url}}/#organization","name":"BeautyMax Azərbaycan","url":"{{site_url}}/","telephone":"{{phone}}","email":"{{email}}","brand":{"@type":"Brand","name":"BeautyMax","url":"{{site_url}}/"}}]}</script><link rel="stylesheet" href="/assets/catalog.css">  <link rel="stylesheet" href="/assets/brand-finish.css">
+<link rel="canonical" href="{{site_url}}/"><meta property="og:locale" content="az_AZ"><meta property="og:site_name" content="{{site_name}}"><meta property="og:type" content="website"><meta property="og:title" content="<?= e($page['title']) ?>"><meta property="og:description" content="<?= e($page['meta_description']) ?>"><meta property="og:url" content="{{site_url}}/"><meta property="og:image" content="{{site_url}}/assets/beautymax-serisi.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{site_url}}/#website","name":"{{site_name}}","url":"{{site_url}}/"},{"@type":"Organization","@id":"{{site_url}}/#organization","name":"{{site_name}}","url":"{{site_url}}/","telephone":"{{phone}}","email":"{{email}}","brand":{"@type":"Brand","name":"BeautyMax","url":"{{site_url}}/"}}]}</script><link rel="stylesheet" href="/assets/catalog.css">  <link rel="stylesheet" href="/assets/brand-finish.css">
   <script src="/assets/motion.js" defer></script>
   <link rel="stylesheet" href="/assets/collection-cover.css">
 <link rel="stylesheet" href="/assets/legal.css"><link rel="stylesheet" href="/assets/bm-tracking.css"><script defer src="/assets/bm-tracking.js"></script><link rel="stylesheet" href="/assets/professional.css"><script defer src="/assets/professional.js"></script></head>
@@ -31,20 +31,20 @@
         <a class="button button-gold" href="#urunler"><?= t('index.006') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a>
         <a class="button bm-hero-v3-secondary" href="katalog.html"><?= t('index.007') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a>
       </div>
-      <div class="bm-hero-v3-proof" aria-label="BeautyMax məhsul xətləri"><span><?= t('index.008') ?></span><i aria-hidden="true"></i><span><?= t('index.009') ?></span><i aria-hidden="true"></i><span><?= t('index.010') ?></span><i aria-hidden="true"></i><span><?= t('index.011') ?></span></div>
+      <div class="bm-hero-v3-proof" aria-label="<?= t('index.a01') ?>"><span><?= t('index.008') ?></span><i aria-hidden="true"></i><span><?= t('index.009') ?></span><i aria-hidden="true"></i><span><?= t('index.010') ?></span><i aria-hidden="true"></i><span><?= t('index.011') ?></span></div>
     </div>
-    <div class="bm-hero-v3-stage" aria-label="BeautyMax Fine, Deep və Sub-Q qablaşdırma şəkilləri.">
+    <div class="bm-hero-v3-stage" aria-label="<?= t('index.a02') ?>">
       <div class="bm-hero-v3-orbit" aria-hidden="true"></div>
       <div class="bm-hero-v3-shine" aria-hidden="true"></div>
-      <a class="bm-hero-v3-pack bm-hero-v3-pack--fine" href="beautymax-fine.html" aria-label="BeautyMax Fine məhsuluna baxın"><img src="<?= img_src('index.012', '/assets/fine-transparent-20261116.webp') ?>" alt="<?= t('index.013') ?>" width="750" height="350" decoding="async"></a>
-      <a class="bm-hero-v3-pack bm-hero-v3-pack--deep" href="beautymax-deep.html" aria-label="BeautyMax Deep məhsuluna baxın"><img src="<?= img_src('index.014', '/assets/deep-transparent-20261116.webp') ?>" alt="<?= t('index.015') ?>" width="750" height="350" decoding="async" fetchpriority="high"></a>
-      <a class="bm-hero-v3-pack bm-hero-v3-pack--sub" href="beautymax-sub-q.html" aria-label="BeautyMax Sub-Q məhsuluna baxın"><img src="<?= img_src('index.016', '/assets/sub-q-transparent-20261116.webp') ?>" alt="<?= t('index.017') ?>" width="750" height="350" decoding="async"></a>
+      <a class="bm-hero-v3-pack bm-hero-v3-pack--fine" href="beautymax-fine.html" aria-label="<?= t('index.a03') ?>"><img src="<?= img_src('index.012', '/assets/fine-transparent-20261116.webp') ?>" alt="<?= t('index.013') ?>" width="750" height="350" decoding="async"></a>
+      <a class="bm-hero-v3-pack bm-hero-v3-pack--deep" href="beautymax-deep.html" aria-label="<?= t('index.a04') ?>"><img src="<?= img_src('index.014', '/assets/deep-transparent-20261116.webp') ?>" alt="<?= t('index.015') ?>" width="750" height="350" decoding="async" fetchpriority="high"></a>
+      <a class="bm-hero-v3-pack bm-hero-v3-pack--sub" href="beautymax-sub-q.html" aria-label="<?= t('index.a05') ?>"><img src="<?= img_src('index.016', '/assets/sub-q-transparent-20261116.webp') ?>" alt="<?= t('index.017') ?>" width="750" height="350" decoding="async"></a>
       <div class="bm-hero-v3-stage-bottom"><span><?= t('index.018') ?></span><span><?= t('index.019') ?></span></div>
     </div>
   </div>
   <div class="bm-hero-v3-trim" aria-hidden="true"></div>
 </section>
-<section class="bm-intro" aria-label="BeautyMax məhsul ailələri">
+<section class="bm-intro" aria-label="<?= t('index.a06') ?>">
   <div class="container">
     <div class="bm-intro-grid">
       <div>
@@ -53,7 +53,7 @@
       </div>
       <p class="bm-intro-copy"><?= t('index.023') ?></p>
     </div>
-    <nav class="bm-range" aria-label="Məhsul ailəsinə sürətli giriş">
+    <nav class="bm-range" aria-label="<?= t('index.a07') ?>">
 <?php foreach (products() as $p): ?>      <a href="<?= e($p['slug']) ?>.html"><?= e($p['name']) ?></a>
 <?php endforeach; ?>    </nav>
   </div>
@@ -67,9 +67,9 @@
         <h2 id="catalog-title"><?= t('index.038') ?></h2>
         <p class="catalog-count" data-product-count role="status"><?= count(products()) ?> <?= t('index.039') ?></p>
       </div>
-      <div class="filters" aria-label="Məhsul kateqoriyaları" role="group" data-filters hidden><?php partial('product-filters'); ?></div>
+      <div class="filters" aria-label="<?= t('index.a08') ?>" role="group" data-filters hidden><?php partial('product-filters'); ?></div>
     </div>
-    <div class="bm-collection-cover" aria-label="BeautyMax dörd məhsuldan ibarət tam kolleksiya.">
+    <div class="bm-collection-cover" aria-label="<?= t('index.a09') ?>">
       <div class="bm-collection-cover-copy">
         <span class="bm-collection-cover-kicker"><?= t('index.040') ?></span>
         <h3><?= t('index.041') ?> <em><?= t('index.042') ?></em></h3>

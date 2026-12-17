@@ -105,11 +105,46 @@ function db_migrate(PDO $pdo): void
         );
         CREATE INDEX IF NOT EXISTS idx_login_ip ON login_attempts(ip, created_at);
         CREATE TABLE IF NOT EXISTS texts (
-            key TEXT PRIMARY KEY,
+            lang TEXT NOT NULL DEFAULT 'az',
+            key TEXT NOT NULL,
             value TEXT NOT NULL DEFAULT '',
-            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (lang, key)
+        );
+        CREATE TABLE IF NOT EXISTS page_translations (
+            slug TEXT NOT NULL,
+            lang TEXT NOT NULL,
+            title TEXT NOT NULL DEFAULT '',
+            meta_description TEXT NOT NULL DEFAULT '',
+            content TEXT,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (slug, lang)
+        );
+        CREATE TABLE IF NOT EXISTS product_translations (
+            product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+            lang TEXT NOT NULL,
+            data TEXT NOT NULL DEFAULT '{}',
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (product_id, lang)
         );
     ");
+
+    // The first version of `texts` had no language column: move its rows to Azerbaijani.
+    $textCols = array_column($pdo->query('PRAGMA table_info(texts)')->fetchAll(), 'name');
+    if (!in_array('lang', $textCols, true)) {
+        $pdo->exec("
+            ALTER TABLE texts RENAME TO texts_v1;
+            CREATE TABLE texts (
+                lang TEXT NOT NULL DEFAULT 'az',
+                key TEXT NOT NULL,
+                value TEXT NOT NULL DEFAULT '',
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (lang, key)
+            );
+            INSERT INTO texts(lang, key, value, updated_at) SELECT 'az', key, value, updated_at FROM texts_v1;
+            DROP TABLE texts_v1;
+        ");
+    }
 
     // Columns added after the first release: add them to existing databases.
     $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
@@ -127,6 +162,35 @@ function db_migrate(PDO $pdo): void
     if ((int) $pdo->query('SELECT COUNT(*) FROM settings')->fetchColumn() === 0) {
         db_seed($pdo);
     }
+    // Russian / English pages and products (once; later edits are made in the admin panel).
+    if ($pdo->query("SELECT value FROM settings WHERE key = 'i18n_seeded'")->fetchColumn() === false) {
+        db_seed_translations($pdo);
+    }
+}
+
+function db_seed_translations(PDO $pdo): void
+{
+    $pdo->beginTransaction();
+    $ids = $pdo->query('SELECT slug, id FROM products')->fetchAll(PDO::FETCH_KEY_PAIR);
+    $pageSt = $pdo->prepare('INSERT OR IGNORE INTO page_translations(slug, lang, title, meta_description, content) VALUES(?,?,?,?,?)');
+    $prodSt = $pdo->prepare('INSERT OR IGNORE INTO product_translations(product_id, lang, data) VALUES(?,?,?)');
+    foreach (array_keys(languages()) as $lang) {
+        if ($lang === default_lang()) {
+            continue;
+        }
+        $pages = json_decode((string) @file_get_contents(APP_PATH . "/seed/pages.$lang.json"), true) ?: [];
+        foreach ($pages as $p) {
+            $pageSt->execute([$p['slug'], $lang, $p['title'] ?? '', $p['meta_description'] ?? '', $p['content'] ?? null]);
+        }
+        $products = json_decode((string) @file_get_contents(APP_PATH . "/seed/products.$lang.json"), true) ?: [];
+        foreach ($products as $slug => $fields) {
+            if (isset($ids[$slug])) {
+                $prodSt->execute([$ids[$slug], $lang, json_encode($fields, JSON_UNESCAPED_UNICODE)]);
+            }
+        }
+    }
+    $pdo->prepare("INSERT OR REPLACE INTO settings(key, value) VALUES('i18n_seeded', '1')")->execute();
+    $pdo->commit();
 }
 
 function default_settings(): array
@@ -139,6 +203,12 @@ function default_settings(): array
         'wa_text'     => 'Salam, BeautyMax məhsulları haqqında məlumat almaq istəyirəm.',
         'email'       => 'info@beautymax.az',
         'address'     => 'Azərbaycan, Bakı',
+        'site_name_ru' => 'BeautyMax Азербайджан',
+        'site_name_en' => 'BeautyMax Azerbaijan',
+        'address_ru'  => 'Азербайджан, Баку',
+        'address_en'  => 'Azerbaijan, Baku',
+        'wa_text_ru'  => 'Здравствуйте, хочу получить информацию о продукции BeautyMax.',
+        'wa_text_en'  => 'Hello, I would like to get information about BeautyMax products.',
         'maps_url'    => 'https://maps.google.com/?q=Bak%C4%B1%2C%20Az%C9%99rbaycan',
         'gtm_id'      => '',
         'notify_email' => '',

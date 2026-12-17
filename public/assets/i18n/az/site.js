@@ -1,5 +1,36 @@
 "use strict";
 
+/* Texts used by the scripts, per page language (<html lang>). */
+const BM_LANG = (document.documentElement.lang || "az").slice(0, 2);
+const BM_I18N = {
+  az: {
+    menuClose: "Menyunu bağla", menuOpen: "Menyunu açın", box: "qutusu", zoom: "şəklini böyüdün",
+    captcha: "Zəhmət olmasa, robot olmadığınızı təsdiqləyin.",
+    fields: { company: "Şirkət və ya klinikanın adı", person: "Yetkili", city: "Şəhər", email: "E-poçt", phone: "Telefon", message: "Ərizə qeydi" },
+    hello: "Salam,", dealerIntro: "BeautyMax dilerliyi üçün müraciət etmək istəyirəm.", regards: "Hörmətlə.",
+    dealerSubject: "BeautyMax Françayzinq Ərizəsi", copy: "Mətni kopyalayın", copied: "Mətn kopyalandı",
+    copiedStatus: "Ərizə mətni kopyalandı.", selected: "Mətn seçildi. Kopyalamaq üçün Ctrl+C və ya Command+C düymələrini basın."
+  },
+  ru: {
+    menuClose: "Закрыть меню", menuOpen: "Открыть меню", box: "упаковка", zoom: "— увеличить фото",
+    captcha: "Пожалуйста, подтвердите, что вы не робот.",
+    fields: { company: "Компания или клиника", person: "Контактное лицо", city: "Город", email: "E-mail", phone: "Телефон", message: "Комментарий к заявке" },
+    hello: "Здравствуйте,", dealerIntro: "Хочу подать заявку на дилерство BeautyMax.", regards: "С уважением.",
+    dealerSubject: "Заявка на дилерство BeautyMax", copy: "Скопировать текст", copied: "Текст скопирован",
+    copiedStatus: "Текст заявки скопирован.", selected: "Текст выделен. Нажмите Ctrl+C или Command+C, чтобы скопировать."
+  },
+  en: {
+    menuClose: "Close menu", menuOpen: "Open menu", box: "box", zoom: "— enlarge photo",
+    captcha: "Please confirm that you are not a robot.",
+    fields: { company: "Company or clinic", person: "Contact person", city: "City", email: "E-mail", phone: "Phone", message: "Application note" },
+    hello: "Hello,", dealerIntro: "I would like to apply to become a BeautyMax dealer.", regards: "Kind regards.",
+    dealerSubject: "BeautyMax Dealership Application", copy: "Copy the text", copied: "Text copied",
+    copiedStatus: "The application text has been copied.", selected: "Text selected. Press Ctrl+C or Command+C to copy it."
+  }
+};
+const L = BM_I18N[BM_LANG] || BM_I18N.az;
+window.BM_I18N_LANG = BM_LANG;
+
 const menu = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-nav");
 
@@ -7,7 +38,7 @@ if (menu && navigation) {
   menu.hidden = false;
   function setMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-label", open ? "Menyunu bağla" : "Menyunu açın");
+    menu.setAttribute("aria-label", open ? L.menuClose : L.menuOpen);
     navigation.classList.toggle("is-open", open);
   }
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
@@ -29,6 +60,8 @@ if (catalog) {
   const cards = [...catalog.querySelectorAll("[data-product-category]")];
   const count = catalog.querySelector("[data-product-count]");
   const buttons = [...filters.querySelectorAll("[data-filter]")];
+  // The word after the number comes from the page ("məhsul", "в коллекции", "products").
+  const countUnit = count.textContent.replace(/^\s*\d+\s*/, "").trim();
 
   function selectFilter(filter) {
     let visible = 0;
@@ -39,7 +72,7 @@ if (catalog) {
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
     }
-    count.textContent = `${visible} məhsul`;
+    count.textContent = `${visible} ${countUnit}`;
   }
 
   filters.hidden = false;
@@ -65,9 +98,9 @@ if (gallery) {
     const view = next.dataset.view;
     main.href = next.dataset.galleryImage;
     mainImage.src = main.href;
-    mainImage.alt = `${gallery.dataset.productName} kutusu, ${view.toLocaleLowerCase("az")}`;
-    main.setAttribute("aria-label", `${view} fotoğrafını büyüt`);
-    main.classList.toggle("show-back", view === "Arxa tərəf");
+    mainImage.alt = `${gallery.dataset.productName} ${L.box}, ${view.toLocaleLowerCase(BM_LANG)}`;
+    main.setAttribute("aria-label", `${view} ${L.zoom}`);
+    main.classList.toggle("show-back", next.hasAttribute("data-back"));
     for (const button of views) button.setAttribute("aria-pressed", String(button === next));
   });
 
@@ -101,32 +134,25 @@ if (application) {
     event.preventDefault();
     const data = new FormData(application);
     if (application.querySelector(".cf-turnstile") && !String(data.get("cf-turnstile-response") || "")) {
-      alert("Zəhmət olmasa, robot olmadığınızı təsdiqləyin.");
+      alert(L.captcha);
       return;
     }
-    const fields = [
-      ["company", "Şirkət və ya klinikanın adı"],
-      ["person", "Yetkili"],
-      ["city", "İl"],
-      ["email", "E-poçt"],
-      ["phone", "Telefon"],
-      ["message", "Ərizə qeydi"]
-    ];
+    const fields = ["company", "person", "city", "email", "phone", "message"].map((f) => [f, L.fields[f]]);
     const details = fields.flatMap(([field, label]) => {
       const value = String(data.get(field) || "").trim();
       return value ? [`${label}: ${value}`] : [];
     });
-    const body = ["Salam,", "", "BeautyMax dilerliyi üçün müraciət etmək istəyirəm.", "", ...details, "", "Hörmətlə."].join("\r\n");
-    const subject = encodeURIComponent("BeautyMax Françayzinq Ərizəsi");
+    const body = [L.hello, "", L.dealerIntro, "", ...details, "", L.regards].join("\r\n");
+    const subject = encodeURIComponent(L.dealerSubject);
     mail.href = `mailto:${application.dataset.recipient}?subject=${subject}&body=${encodeURIComponent(body)}`;
     draft.value = body;
-    const payload = { type: "dealer", website: String(data.get("website") || ""), "cf-turnstile-response": String(data.get("cf-turnstile-response") || "") };
+    const payload = { type: "dealer", lang: BM_LANG, website: String(data.get("website") || ""), "cf-turnstile-response": String(data.get("cf-turnstile-response") || "") };
     fields.forEach(([field]) => { payload[field] = String(data.get(field) || "").trim(); });
     fetch("/api/request", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(payload) })
       .catch(() => {}).finally(() => { if (window.turnstile) window.turnstile.reset(); });
     result.hidden = false;
     status.focus();
-    copy.textContent = "Mətni kopyalayın";
+    copy.textContent = L.copy;
     copyStatus.textContent = "";
   });
 
@@ -139,12 +165,12 @@ if (application) {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
-      copy.textContent = "Mətn kopyalandı";
-      copyStatus.textContent = "Ərizə mətni kopyalandı.";
+      copy.textContent = L.copied;
+      copyStatus.textContent = L.copiedStatus;
     } catch {
       draft.focus();
       draft.select();
-      copyStatus.textContent = "Mətn seçildi. Kopyalamaq üçün Ctrl+C və ya Command+C düymələrini basın.";
+      copyStatus.textContent = L.selected;
     }
   });
 }
@@ -154,7 +180,8 @@ if (application) {
 
 /* Clean homepage address when an old /index.html bookmark is opened. */
 (function(){
-  if(window.location.pathname === '/index.html' && window.history && window.history.replaceState){
-    window.history.replaceState(window.history.state, '', '/' + window.location.search + window.location.hash);
+  const m = window.location.pathname.match(/^(\/(?:ru|en))?\/index\.html$/);
+  if(m && window.history && window.history.replaceState){
+    window.history.replaceState(window.history.state, '', (m[1] || '') + '/' + window.location.search + window.location.hash);
   }
 })();

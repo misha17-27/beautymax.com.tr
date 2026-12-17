@@ -1,7 +1,7 @@
 <?php
 $bmData = [
     'wa'       => preg_replace('/\D+/', '', setting('wa_number')),
-    'waText'   => setting('wa_text'),
+    'waText'   => setting_l('wa_text'),
     'email'    => setting('email'),
     'gtm'      => preg_match('/^GTM-[A-Z0-9]+$/', setting('gtm_id')) ? setting('gtm_id') : '',
     'products' => array_column(products(), 'full_title'),
