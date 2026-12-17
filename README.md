@@ -46,6 +46,9 @@ storage/              база данных и логи (недоступны и
 
 1. Загрузите проект на хостинг.
 2. **Укажите корнем сайта (document root) папку `public/`.** Если хостинг не позволяет поменять корень, корневой `.htaccess` сам перенаправит запросы в `public/` и закроет остальные папки.
+
+   **cPanel (основной домен):** Git Version Control → Create → Clone URL `https://github.com/misha17-27/beautymax.com.tr.git`, Repository Path `public_html` (папка должна быть пустой). Корневой `.htaccess` отправляет все запросы в `public/`, а `app/`, `templates/`, `storage/` и `.git` отвечают 404. Файлы проверки SSL (`/.well-known/acme-challenge/`, `/.well-known/pki-validation/`) пропускаются, поэтому AutoSSL работает.
+   Обновление: Git Version Control → Manage → Pull or Deploy → **Update from Remote**. Отслеживаемые файлы на сервере не редактируйте, иначе обновление может не пройти; база, загрузки и логи в git не входят и не затрагиваются.
 3. Дайте права на запись: `storage/`, `storage/logs/`, `public/uploads/products/`, `public/uploads/media/`.
 4. Сразу откройте `https://ваш-домен/admin/` и создайте администратора (e-mail и пароль). Пока администратор не создан, эту форму может открыть любой, поэтому не откладывайте этот шаг.
 5. В админке проверьте «Контакты и соцсети» и «Сайт и SEO» → основной адрес сайта (`site_url`): от него строятся canonical, sitemap и Open Graph.

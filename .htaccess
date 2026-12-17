@@ -1,11 +1,19 @@
-# Used only when the hosting document root points at the project root
-# instead of /public. Everything is served from /public; app/, templates/,
-# storage/ and other project files are never reachable from the web.
+# Used when the hosting document root is the project folder itself
+# (for example the repository cloned straight into cPanel's public_html).
+# Everything is served from /public; app/, templates/, storage/, .git and the
+# other project files are never reachable from the web.
 Options -Indexes
 DirectoryIndex index.php
 
+# Second lock that works even without mod_rewrite: project folders answer 404.
+RedirectMatch 404 ^/(?:app|templates|storage|\.git)(?:/|$)
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # SSL certificate checks (cPanel AutoSSL, Let's Encrypt) put their files here
+    RewriteRule ^\.well-known/(?:acme-challenge|pki-validation)/ - [L]
+
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
