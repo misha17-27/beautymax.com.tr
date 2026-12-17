@@ -14,7 +14,7 @@
   <script src="/assets/i18n/az/site.js" defer></script>
   <link rel="stylesheet" href="/assets/premium.css">
 <link rel="stylesheet" href="/assets/revamp.css">
-<link rel="canonical" href="{{site_url}}/iletisim.html"><meta property="og:locale" content="az_AZ"><meta property="og:site_name" content="{{site_name}}"><meta property="og:type" content="website"><meta property="og:title" content="<?= e($page['title']) ?>"><meta property="og:description" content="<?= e($page['meta_description']) ?>"><meta property="og:url" content="{{site_url}}/iletisim.html"><meta property="og:image" content="{{site_url}}/assets/beautymax-serisi.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{site_url}}/#website","name":"{{site_name}}","url":"{{site_url}}/"},{"@type":"Organization","@id":"{{site_url}}/#organization","name":"{{site_name}}","url":"{{site_url}}/","telephone":"{{phone}}","email":"{{email}}","brand":{"@type":"Brand","name":"BeautyMax","url":"{{site_url}}/"}}]}</script><link rel="stylesheet" href="/assets/catalog.css">  <link rel="stylesheet" href="/assets/brand-finish.css">
+<link rel="canonical" href="{{site_url}}/iletisim"><meta property="og:locale" content="az_AZ"><meta property="og:site_name" content="{{site_name}}"><meta property="og:type" content="website"><meta property="og:title" content="<?= e($page['title']) ?>"><meta property="og:description" content="<?= e($page['meta_description']) ?>"><meta property="og:url" content="{{site_url}}/iletisim"><meta property="og:image" content="{{site_url}}/assets/beautymax-serisi.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{site_url}}/#website","name":"{{site_name}}","url":"{{site_url}}/"},{"@type":"Organization","@id":"{{site_url}}/#organization","name":"{{site_name}}","url":"{{site_url}}/","telephone":"{{phone}}","email":"{{email}}","brand":{"@type":"Brand","name":"BeautyMax","url":"{{site_url}}/"}}]}</script><link rel="stylesheet" href="/assets/catalog.css">  <link rel="stylesheet" href="/assets/brand-finish.css">
   <script src="/assets/motion.js" defer></script>
 <link rel="stylesheet" href="/assets/legal.css"><link rel="stylesheet" href="/assets/bm-tracking.css"><script defer src="/assets/bm-tracking.js"></script><link rel="stylesheet" href="/assets/professional.css"><script defer src="/assets/professional.js"></script></head>
 <body>
@@ -22,13 +22,13 @@
   <?php partial('header'); ?>
   <main id="main"><section class="contact-page section">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="<?= t('iletisim.a01') ?>"><ol><li><a href="index.html"><?= t('iletisim.002') ?></a></li><li aria-current="page"><?= t('iletisim.003') ?></li></ol></nav>
+    <nav class="breadcrumbs" aria-label="<?= t('iletisim.a01') ?>"><ol><li><a href="/"><?= t('iletisim.002') ?></a></li><li aria-current="page"><?= t('iletisim.003') ?></li></ol></nav>
     <div class="form-grid">
       <div class="form-intro">
         <p class="kicker"><span></span> <?= t('iletisim.004') ?></p>
         <h1><?= t('iletisim.005') ?></h1>
         <p><?= t('iletisim.006') ?></p>
-        <div class="bm-contact-fast"><a class="button button-gold" href="https://wa.me/{{wa_number}}?text={{wa_text}}" target="_blank" rel="noopener noreferrer"><?= t('iletisim.007') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a><a class="button bm-contact-call" href="tel:{{phone_tel}}"><?= t('iletisim.008') ?></a></div><p class="bm-contact-secondary"><?= t('iletisim.009') ?> <a href="bayilik.html"><?= t('iletisim.010') ?></a> <?= t('iletisim.011') ?></p>
+        <div class="bm-contact-fast"><a class="button button-gold" href="https://wa.me/{{wa_number}}?text={{wa_text}}" target="_blank" rel="noopener noreferrer"><?= t('iletisim.007') ?> <span class="bm-premium-arrow" aria-hidden="true"></span></a><a class="button bm-contact-call" href="tel:{{phone_tel}}"><?= t('iletisim.008') ?></a></div><p class="bm-contact-secondary"><?= t('iletisim.009') ?> <a href="bayilik"><?= t('iletisim.010') ?></a> <?= t('iletisim.011') ?></p>
       </div>
       <div class="contact-panel">
         <h2><?= t('iletisim.012') ?></h2>

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /*
  * Site languages. Azerbaijani is the main language and keeps the original
- * addresses (/, /urunler.html …); the others live under /ru/ and /en/.
+ * addresses (/, /urunler …); the others live under /ru/ and /en/.
  */
 
 function languages(): array
@@ -36,7 +36,7 @@ function set_lang(string $lang): void
     $GLOBALS['lang'] = is_lang($lang) ? $lang : default_lang();
 }
 
-/** Address of a site page ('/' or '/slug.html') in the given language. */
+/** Address of a site page ('/' or '/slug') in the given language. */
 function lang_url(string $path, ?string $lang = null): string
 {
     $prefix = languages()[$lang ?? lang()]['prefix'] ?? '';
@@ -78,7 +78,7 @@ function hreflang_links(string $path): string
 /**
  * Adapts a rendered page to the current language: <html lang>, og:locale,
  * hreflang alternates and the language prefix on absolute site links.
- * Relative links (urunler.html) already resolve inside /ru/ and /en/.
+ * Relative links (urunler) already resolve inside /ru/ and /en/.
  */
 function localize_html(string $html): string
 {
@@ -96,9 +96,9 @@ function localize_html(string $html): string
     $prefix = languages()[$lang]['prefix'];
     $html = preg_replace('/<html lang="az"/', '<html lang="' . $lang . '"', $html, 1) ?? $html;
     $html = str_replace('content="az_AZ"', 'content="' . languages()[$lang]['locale'] . '"', $html);
-    // href="/", href="/urunler.html#x", href="/siparis-talebi.html?urun=…"
-    $html = preg_replace('#(?<!hreflang="[a-z]{2}" )\b(href|action)="/((?:[a-z0-9-]+\.html)?(?:[?\#][^"]*)?)"#', '$1="' . $prefix . '/$2"', $html) ?? $html;
-    // Canonical / og:url / JSON-LD addresses written as {{site_url}}/page.html
-    $html = preg_replace('#\{\{site_url\}\}/((?:[a-z0-9-]+\.html)?)(?=["<])#', '{{site_url}}' . $prefix . '/$1', $html) ?? $html;
+    // href="/", href="/urunler#x", href="/siparis-talebi?urun=…" (old *.html links too)
+    $html = preg_replace('#(?<!hreflang="[a-z]{2}" )\b(href|action)="/((?:[a-z0-9-]+(?:\.html)?)?(?:[?\#][^"]*)?)"#', '$1="' . $prefix . '/$2"', $html) ?? $html;
+    // Canonical / og:url / JSON-LD addresses written as {{site_url}}/page
+    $html = preg_replace('#\{\{site_url\}\}/((?:[a-z0-9-]+(?:\.html)?)?)(?=["<\#])#', '{{site_url}}' . $prefix . '/$1', $html) ?? $html;
     return $html;
 }

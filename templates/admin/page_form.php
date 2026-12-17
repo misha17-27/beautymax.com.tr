@@ -1,6 +1,6 @@
 <?php
 $isBase = $lang === default_lang();
-$url = lang_url('/' . ($page['slug'] === 'index' ? '' : $page['slug'] . '.html'), $lang);
+$url = lang_url('/' . ($page['slug'] === 'index' ? '' : $page['slug']), $lang);
 ?>
 <div class="toolbar">
   <span class="chip"><?= e($url) ?></span>

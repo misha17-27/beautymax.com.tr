@@ -14,7 +14,7 @@
   <script src="/assets/i18n/az/site.js" defer></script>
   <link rel="stylesheet" href="/assets/premium.css">
 <link rel="stylesheet" href="/assets/revamp.css">
-<link rel="canonical" href="{{site_url}}/urunler.html"><meta property="og:locale" content="az_AZ"><meta property="og:site_name" content="{{site_name}}"><meta property="og:type" content="website"><meta property="og:title" content="<?= e($page['title']) ?>"><meta property="og:description" content="<?= e($page['meta_description']) ?>"><meta property="og:url" content="{{site_url}}/urunler.html"><meta property="og:image" content="{{site_url}}/assets/beautymax-serisi.webp"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/catalog.css">  <link rel="stylesheet" href="/assets/brand-finish.css">
+<link rel="canonical" href="{{site_url}}/urunler"><meta property="og:locale" content="az_AZ"><meta property="og:site_name" content="{{site_name}}"><meta property="og:type" content="website"><meta property="og:title" content="<?= e($page['title']) ?>"><meta property="og:description" content="<?= e($page['meta_description']) ?>"><meta property="og:url" content="{{site_url}}/urunler"><meta property="og:image" content="{{site_url}}/assets/beautymax-serisi.webp"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/catalog.css">  <link rel="stylesheet" href="/assets/brand-finish.css">
   <script src="/assets/motion.js" defer></script>
 <link rel="stylesheet" href="/assets/legal.css"><link rel="stylesheet" href="/assets/bm-tracking.css"><script defer src="/assets/bm-tracking.js"></script><link rel="stylesheet" href="/assets/professional.css"><script defer src="/assets/professional.js"></script></head>
 <body>
@@ -22,7 +22,7 @@
   <?php partial('header'); ?>
   <main id="main"><section class="catalog section" id="urunler" aria-labelledby="catalog-title" data-catalog>
   <div class="container">
-    <nav class="breadcrumbs" aria-label="<?= t('urunler.a01') ?>"><ol><li><a href="index.html"><?= t('urunler.002') ?></a></li><li aria-current="page"><?= t('urunler.003') ?></li></ol></nav>
+    <nav class="breadcrumbs" aria-label="<?= t('urunler.a01') ?>"><ol><li><a href="/"><?= t('urunler.002') ?></a></li><li aria-current="page"><?= t('urunler.003') ?></li></ol></nav>
     <div class="catalog-head">
       <div>
         <h1 id="catalog-title"><?= t('urunler.004') ?></h1>
@@ -31,7 +31,7 @@
       <div class="filters" aria-label="<?= t('urunler.a02') ?>" role="group" data-filters hidden><?php partial('product-filters'); ?></div>
     </div>
     <div class="product-grid"><article class="product-card" data-product-category="dolgular">
-  <a href="beautymax-fine.html" aria-label="<?= t('urunler.a03') ?>">
+  <a href="beautymax-fine" aria-label="<?= t('urunler.a03') ?>">
     <div class="card-visual card-visual--fine">
       <img src="<?= img_src('urunler.006', '/assets/fine-transparent-20261116.webp') ?>" alt="<?= t('urunler.007') ?>" loading="lazy" decoding="async">
     </div>
@@ -45,7 +45,7 @@
   </a>
 </article>
 <article class="product-card" data-product-category="dolgular">
-  <a href="beautymax-deep.html" aria-label="<?= t('urunler.a04') ?>">
+  <a href="beautymax-deep" aria-label="<?= t('urunler.a04') ?>">
     <div class="card-visual card-visual--deep">
       <img src="<?= img_src('urunler.010', '/assets/deep-transparent-20261116.webp') ?>" alt="<?= t('urunler.011') ?>" loading="lazy" decoding="async">
     </div>
@@ -59,7 +59,7 @@
   </a>
 </article>
 <article class="product-card" data-product-category="dolgular">
-  <a href="beautymax-sub-q.html" aria-label="<?= t('urunler.a05') ?>">
+  <a href="beautymax-sub-q" aria-label="<?= t('urunler.a05') ?>">
     <div class="card-visual card-visual--sub-q">
       <img src="<?= img_src('urunler.014', '/assets/sub-q-transparent-20261116.webp') ?>" alt="<?= t('urunler.015') ?>" loading="lazy" decoding="async">
     </div>
@@ -73,7 +73,7 @@
   </a>
 </article>
 <article class="product-card" data-product-category="nad-pn">
-  <a href="beautymax-nad-plus.html" aria-label="<?= t('urunler.a06') ?>">
+  <a href="beautymax-nad-plus" aria-label="<?= t('urunler.a06') ?>">
     <div class="card-visual card-visual--nad-plus">
       <img src="<?= img_src('urunler.018', '/assets/nad-plus-transparent-20261116.webp') ?>" alt="<?= t('urunler.019') ?>" loading="lazy" decoding="async">
     </div>

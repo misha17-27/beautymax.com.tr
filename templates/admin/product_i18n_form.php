@@ -15,10 +15,10 @@ $field = function (string $name, string $label, bool $long = false, int $max = 2
 };
 ?>
 <div class="toolbar">
-  <span class="chip"><?= e(lang_url('/' . $b['slug'] . '.html', $lang)) ?></span>
+  <span class="chip"><?= e(lang_url('/' . $b['slug'], $lang)) ?></span>
   <div class="actions">
     <a class="btn btn-light" href="<?= e(admin_url('products')) ?>">← Все товары</a>
-    <?php if ($b['is_active']): ?><a class="btn btn-light" href="<?= e(lang_url('/' . $b['slug'] . '.html', $lang)) ?>" target="_blank" rel="noopener">Открыть на сайте</a><?php endif; ?>
+    <?php if ($b['is_active']): ?><a class="btn btn-light" href="<?= e(lang_url('/' . $b['slug'], $lang)) ?>" target="_blank" rel="noopener">Открыть на сайте</a><?php endif; ?>
   </div>
 </div>
 <?= admin_lang_tabs('product_edit', ['id' => $id], $lang, 'Пустое поле — на сайте будет азербайджанский вариант.') ?>

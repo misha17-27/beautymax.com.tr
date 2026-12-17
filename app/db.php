@@ -166,6 +166,45 @@ function db_migrate(PDO $pdo): void
     if ($pdo->query("SELECT value FROM settings WHERE key = 'i18n_seeded'")->fetchColumn() === false) {
         db_seed_translations($pdo);
     }
+    // Pages moved from /slug.html to /slug: rewrite links saved in the database (once).
+    if ($pdo->query("SELECT value FROM settings WHERE key = 'clean_urls'")->fetchColumn() === false) {
+        db_migrate_clean_urls($pdo);
+    }
+}
+
+/** Internal links without ".html": href="urunler.html#x" → href="urunler#x", "index.html" → "/". */
+function clean_html_links(string $html): string
+{
+    return preg_replace_callback('#\b(href|action|content)=(["\'])([^"\']*)\2#', static function (array $m): string {
+        $v = $m[3];
+        if (str_contains($v, '//') || preg_match('#^[a-z][a-z0-9+.-]*:#i', $v)) {
+            return $m[0]; // external address, mailto:, tel: …
+        }
+        $v = preg_replace_callback('#^((?:\{\{site_url\}\})?/?)index\.html(?=$|[?\#])#', static fn (array $x): string => $x[1] === '' ? '/' : rtrim($x[1], '/') . '/', $v) ?? $v;
+        $v = preg_replace('#^((?:\{\{site_url\}\})?/?[a-z0-9-]+)\.html(?=$|[?\#])#', '$1', $v) ?? $v;
+        return $m[1] . '=' . $m[2] . $v . $m[2];
+    }, $html) ?? $html;
+}
+
+function db_migrate_clean_urls(PDO $pdo): void
+{
+    $pdo->beginTransaction();
+    $jobs = [
+        ['pages', 'slug', 'content'],
+        ['page_translations', 'rowid', 'content'],
+        ['texts', 'rowid', 'value'],
+    ];
+    foreach ($jobs as [$table, $key, $col]) {
+        $upd = $pdo->prepare("UPDATE $table SET $col = ? WHERE $key = ?");
+        foreach ($pdo->query("SELECT $key AS k, $col AS v FROM $table WHERE $col LIKE '%.html%'")->fetchAll() as $row) {
+            $clean = clean_html_links((string) $row['v']);
+            if ($clean !== $row['v']) {
+                $upd->execute([$clean, $row['k']]);
+            }
+        }
+    }
+    $pdo->prepare("INSERT OR REPLACE INTO settings(key, value) VALUES('clean_urls', '1')")->execute();
+    $pdo->commit();
 }
 
 function db_seed_translations(PDO $pdo): void

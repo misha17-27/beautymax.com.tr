@@ -218,11 +218,3 @@ if (application) {
 
 /* Keep header solid at page top, and half-opacity after scrolling. */
 (function(){const h=document.querySelector(".site-header");if(!h)return;let scheduled=false;const update=()=>{h.classList.toggle("is-scrolled",window.scrollY>24);scheduled=false;};update();window.addEventListener("scroll",()=>{if(!scheduled){scheduled=true;window.requestAnimationFrame(update)}},{passive:true});})();
-
-/* Clean homepage address when an old /index.html bookmark is opened. */
-(function(){
-  const m = window.location.pathname.match(/^(\/(?:ru|en))?\/index\.html$/);
-  if(m && window.history && window.history.replaceState){
-    window.history.replaceState(window.history.state, '', (m[1] || '') + '/' + window.location.search + window.location.hash);
-  }
-})();

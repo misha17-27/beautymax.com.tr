@@ -11,7 +11,7 @@
       <p class="bm-eyebrow"><?= t('404.002') ?></p>
       <h1><?= t('404.003') ?></h1>
       <p><?= t('404.004') ?></p>
-      <p style="margin-top:28px"><a class="button button-gold" href="/"><?= t('404.005') ?></a> <a class="button button-outline" href="/urunler.html"><?= t('404.006') ?></a></p>
+      <p style="margin-top:28px"><a class="button button-gold" href="/"><?= t('404.005') ?></a> <a class="button button-outline" href="/urunler"><?= t('404.006') ?></a></p>
     </div>
   </section></main>
   <?php partial('footer'); ?>

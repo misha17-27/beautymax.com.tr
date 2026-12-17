@@ -1,6 +1,6 @@
 <?php foreach (products() as $p): ?>
 <article class="product-card" data-product-category="<?= e($p['category']) ?>">
-  <a href="/<?= e($p['slug']) ?>.html" aria-label="<?= tf('products.a-view', ['{name}' => $p['full_title']]) ?>">
+  <a href="/<?= e($p['slug']) ?>" aria-label="<?= tf('products.a-view', ['{name}' => $p['full_title']]) ?>">
     <div class="card-visual card-visual--<?= e(preg_replace('/^beautymax-/', '', $p['slug'])) ?>">
       <img src="<?= e($p['img_card'] ?: $p['img_front']) ?>" alt="<?= e($p['full_title']) ?> qutusu" loading="lazy" decoding="async">
     </div>

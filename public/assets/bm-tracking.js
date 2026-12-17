@@ -59,7 +59,7 @@ banner.hidden=!!settings;
 banner.appendChild(node("strong","bm-consent-title",w[0]));
 banner.appendChild(node("p","bm-consent-description",w[1]));
 var link=node("a","bm-consent-policy",w[6]);
-link.href="cerez-politikasi.html";
+link.href="cerez-politikasi";
 banner.appendChild(link);
 var controls=node("div","bm-consent-controls");
 function addButton(title,analytics,ads,cls){

@@ -16,7 +16,7 @@ $img = function (string $field, string $label, string $hint, bool $removable) us
   <span></span>
   <div class="actions">
     <a class="btn btn-light" href="<?= e(admin_url('products')) ?>">← Все товары</a>
-    <?php if ($id && $f['is_active']): ?><a class="btn btn-light" href="/<?= e($f['slug']) ?>.html" target="_blank" rel="noopener">Открыть на сайте</a><?php endif; ?>
+    <?php if ($id && $f['is_active']): ?><a class="btn btn-light" href="/<?= e($f['slug']) ?>" target="_blank" rel="noopener">Открыть на сайте</a><?php endif; ?>
   </div>
 </div>
 <?php if ($id): ?><?= admin_lang_tabs('product_edit', ['id' => $id], default_lang(), 'Фото, адрес, категория и порядок — общие для всех языков.') ?><?php endif; ?>
@@ -33,7 +33,7 @@ $img = function (string $field, string $label, string $hint, bool $removable) us
             <input id="name" type="text" name="name" value="<?= e($f['name']) ?>" maxlength="80" required data-slug-source></div>
           <div class="field"><label for="full_title">Полное название<span class="hint">По умолчанию «BeautyMax + название»</span></label>
             <input id="full_title" type="text" name="full_title" value="<?= e($f['full_title']) ?>" maxlength="120"></div>
-          <div class="field"><label for="slug">Адрес страницы (slug)<span class="hint">Латиница и дефисы. Страница: /slug.html</span></label>
+          <div class="field"><label for="slug">Адрес страницы (slug)<span class="hint">Латиница и дефисы. Страница: /slug</span></label>
             <input id="slug" type="text" name="slug" value="<?= e($f['slug']) ?>" maxlength="80" pattern="[a-z0-9-]+" data-slug-target></div>
           <div class="field"><label for="product_name">Название на упаковке<span class="hint">Напр. «BeautyMax Fine With Lidocaine»</span></label>
             <input id="product_name" type="text" name="product_name" value="<?= e($f['product_name']) ?>" maxlength="160"></div>

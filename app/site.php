@@ -15,11 +15,12 @@ function site_dispatch(string $path): void
         $path = $m[2];
     } elseif (preg_match('#^/az(?:/(.*))?$#', $path, $m)) {
         // Old URLs of the original site lived under /az/ — keep their SEO value.
-        $target = '/' . (($m[1] ?? '') === 'index.html' ? '' : ($m[1] ?? ''));
-        redirect_permanent($target);
+        redirect_permanent(clean_path('/' . ($m[1] ?? '')));
     }
-    if ($path === '/index.html' || $path === '/index.php') {
-        redirect_permanent(lang_url('/'));
+    // Pages have clean addresses (/urunler). Old ones — /urunler.html, /index.html,
+    // /urunler/ — answer with a permanent redirect so links and rankings carry over.
+    if ($path !== '/' && clean_path($path) !== $path) {
+        redirect_permanent(lang_url(clean_path($path)));
     }
 
     if ($path === '/') {
@@ -40,7 +41,7 @@ function site_dispatch(string $path): void
         }
     }
 
-    if (preg_match('#^/([a-z0-9-]+)\.html$#', $path, $m)) {
+    if (preg_match('#^/([a-z0-9-]+)$#', $path, $m)) {
         $slug = $m[1];
         if ($product = product_by_slug($slug)) {
             $GLOBALS['page_path'] = $path;
@@ -55,6 +56,21 @@ function site_dispatch(string $path): void
     not_found();
 }
 
+/**
+ * Clean form of a page address: '/urunler.html' and '/urunler/' become '/urunler',
+ * '/index.html' and '/index.php' become '/'. Other paths are returned unchanged.
+ */
+function clean_path(string $path): string
+{
+    if (preg_match('#^/(?:index\.(?:html|php))?$#', $path)) {
+        return '/';
+    }
+    if (preg_match('#^/([a-z0-9-]+)(?:\.html|/)$#', $path, $m)) {
+        return '/' . $m[1];
+    }
+    return $path;
+}
+
 function redirect_permanent(string $to): void
 {
     $qs = (string) ($_SERVER['QUERY_STRING'] ?? '');
@@ -65,7 +81,7 @@ function redirect_permanent(string $to): void
 function show_page(string $slug): void
 {
     $page = page_get($slug) ?? ['slug' => $slug, 'title' => setting('site_name'), 'meta_description' => '', 'content' => ''];
-    $GLOBALS['page_path'] = $slug === 'index' ? '/' : '/' . $slug . '.html';
+    $GLOBALS['page_path'] = $slug === 'index' ? '/' : '/' . $slug;
     render("pages/$slug.php", ['page' => $page, 'current_slug' => $slug]);
 }
 
@@ -80,10 +96,10 @@ function sitemap(): void
     header('Content-Type: application/xml; charset=utf-8');
     $urls = [];
     foreach (db()->query('SELECT slug, updated_at FROM pages ORDER BY slug') as $p) {
-        $urls[] = [$p['slug'] === 'index' ? '/' : '/' . $p['slug'] . '.html', $p['updated_at'], $p['slug'] === 'index' ? '1.0' : '0.6'];
+        $urls[] = [$p['slug'] === 'index' ? '/' : '/' . $p['slug'], $p['updated_at'], $p['slug'] === 'index' ? '1.0' : '0.6'];
     }
     foreach (products() as $p) {
-        $urls[] = ['/' . $p['slug'] . '.html', $p['updated_at'], '0.8'];
+        $urls[] = ['/' . $p['slug'], $p['updated_at'], '0.8'];
     }
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
