@@ -100,7 +100,8 @@ function admin_attempt_login(string $email, string $password, bool $skipCaptcha 
     $st->execute([mb_strtolower(trim($email))]);
     $row = $st->fetch();
     // Always run password_verify to keep response time similar for unknown e-mails.
-    $hash = $row['password_hash'] ?? password_hash(random_bytes(12), PASSWORD_DEFAULT);
+    // (hex: bcrypt refuses raw random bytes that happen to contain a NUL byte)
+    $hash = $row['password_hash'] ?? password_hash(bin2hex(random_bytes(12)), PASSWORD_DEFAULT);
     $ok = password_verify($password, $hash) && $row && (int) $row['is_active'];
     login_record($email, (bool) $ok);
     if (!$ok) {

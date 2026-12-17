@@ -30,14 +30,14 @@ function admin_view(string $view, array $vars = [], bool $layout = true): void
 {
     extract($vars, EXTR_SKIP);
     header('Content-Type: text/html; charset=utf-8');
-    if (!$layout) {
-        require TEMPLATE_PATH . "/admin/$view.php";
-        return;
-    }
     ob_start();
     require TEMPLATE_PATH . "/admin/$view.php";
-    $content = ob_get_clean();
-    require TEMPLATE_PATH . '/admin/layout.php';
+    if ($layout) {
+        $content = ob_get_clean();
+        ob_start();
+        require TEMPLATE_PATH . '/admin/layout.php';
+    }
+    echo asset_versions((string) ob_get_clean());
 }
 
 /** Language being edited (?lang=az|ru|en). */

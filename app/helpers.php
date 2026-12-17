@@ -212,7 +212,20 @@ function render(string $template, array $vars = [], int $status = 200): void
     $html = (string) ob_get_clean();
     http_response_code($status);
     header('Content-Type: text/html; charset=utf-8');
-    echo strtr(localize_html($html), token_map());
+    echo asset_versions(strtr(localize_html($html), token_map()));
+}
+
+/**
+ * Adds ?v=<time the file was last changed> to the site's own CSS and JS links.
+ * Browsers keep these files for 30 days (public/.htaccess); with the version in
+ * the address an edited file is fetched again at once, an unchanged one stays cached.
+ */
+function asset_versions(string $html): string
+{
+    return preg_replace_callback('#\b(href|src)="(/(?:assets|admin)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:css|js))"#', static function (array $m): string {
+        $file = PUBLIC_PATH . $m[2];
+        return is_file($file) ? $m[1] . '="' . $m[2] . '?v=' . filemtime($file) . '"' : $m[0];
+    }, $html) ?? $html;
 }
 
 /* -------------------------------------------------------------- security */
