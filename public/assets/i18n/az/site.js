@@ -54,6 +54,47 @@ if (menu && navigation) {
   window.matchMedia("(min-width: 861px)").addEventListener("change", () => setMenu(false));
 }
 
+/* Language picker: <details> opens it; here we close it on outside click,
+   Escape or Tab away, and let the arrow keys move between languages. */
+const langPicker = document.querySelector(".bm-lang-picker");
+if (langPicker) {
+  const langTrigger = langPicker.querySelector("summary");
+  const langOptions = [...langPicker.querySelectorAll(".bm-lang-option")];
+  const closeLang = (focusTrigger) => {
+    if (!langPicker.open) return;
+    langPicker.open = false;
+    if (focusTrigger) langTrigger.focus();
+  };
+  document.addEventListener("click", (event) => {
+    if (!langPicker.contains(event.target)) closeLang(false);
+  });
+  langPicker.addEventListener("toggle", () => {
+    if (langPicker.open && menu && menu.getAttribute("aria-expanded") === "true") menu.click();
+  });
+  langPicker.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !langPicker.contains(event.relatedTarget)) closeLang(false);
+  });
+  langPicker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && langPicker.open) {
+      event.preventDefault();
+      closeLang(true);
+      return;
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    if (!langPicker.open) langPicker.open = true;
+    const now = langOptions.indexOf(document.activeElement);
+    let next;
+    if (now === -1) {
+      const currentLang = langOptions.findIndex((a) => a.getAttribute("aria-current") === "true");
+      next = currentLang === -1 ? 0 : currentLang;
+    } else {
+      next = (now + (event.key === "ArrowDown" ? 1 : -1) + langOptions.length) % langOptions.length;
+    }
+    langOptions[next].focus();
+  });
+}
+
 const catalog = document.querySelector("[data-catalog]");
 if (catalog) {
   const filters = catalog.querySelector("[data-filters]");

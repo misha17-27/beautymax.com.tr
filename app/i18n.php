@@ -9,7 +9,7 @@ declare(strict_types=1);
 function languages(): array
 {
     return [
-        'az' => ['code' => 'AZ', 'name' => 'Azərbaycan', 'admin' => 'Азербайджанский', 'locale' => 'az_AZ', 'prefix' => ''],
+        'az' => ['code' => 'AZ', 'name' => 'Azərbaycanca', 'admin' => 'Азербайджанский', 'locale' => 'az_AZ', 'prefix' => ''],
         'ru' => ['code' => 'RU', 'name' => 'Русский', 'admin' => 'Русский', 'locale' => 'ru_RU', 'prefix' => '/ru'],
         'en' => ['code' => 'EN', 'name' => 'English', 'admin' => 'Английский', 'locale' => 'en_US', 'prefix' => '/en'],
     ];

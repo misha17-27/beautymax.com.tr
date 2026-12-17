@@ -261,7 +261,13 @@
   "g": "layout",
   "type": "attr",
   "tag": "[aria-label]",
-  "value": "Saytın dili"
+  "value": "Sayt dili"
+ },
+ "layout.a08": {
+  "g": "layout",
+  "type": "attr",
+  "tag": "[aria-label]",
+  "value": "Sayt dilini seçin"
  },
  "products.001": {
   "g": "products",
