@@ -6,10 +6,13 @@ ServerSignature Off
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Force HTTPS and the www host (uncomment after the SSL certificate is active)
-    # RewriteCond %{HTTPS} off [OR]
-    # RewriteCond %{HTTP_HOST} !^www\. [NC]
-    # RewriteRule ^ https://www.beautymax.az%{REQUEST_URI} [L,R=301]
+    # Force HTTPS. Not needed behind Cloudflare: its "Always Use HTTPS" already
+    # redirects. Uncomment only for a server without Cloudflare, after the SSL
+    # certificate is active (the X-Forwarded-Proto check prevents a redirect loop
+    # behind a proxy that talks to the server over plain HTTP).
+    # RewriteCond %{HTTPS} off
+    # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
     # Admin panel has its own entry point
     RewriteRule ^admin/?$ admin/index.php [L]

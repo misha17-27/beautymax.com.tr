@@ -236,7 +236,7 @@ function default_settings(): array
 {
     return [
         'site_name'   => 'BeautyMax Azərbaycan',
-        'site_url'    => 'https://www.beautymax.az',
+        'site_url'    => 'https://beautymax.az',
         'phone'       => '+994 55 544 80 80',
         'wa_number'   => '994555448080',
         'wa_text'     => 'Salam, BeautyMax məhsulları haqqında məlumat almaq istəyirəm.',
