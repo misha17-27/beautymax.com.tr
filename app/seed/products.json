@@ -205,5 +205,37 @@
   "meta_description": "BeautyMax NAD+ Elixir of Youth üçün qablaşdırma, tərkib hissəsi və dəst məlumatlarını nəzərdən keçirin. Məhsul və təchizat şərtləri haqqında BeautyMax Azərbaycan vasitəsilə məlumat əldə edin.",
   "sort_order": 4,
   "is_active": 1
+ },
+ {
+  "slug": "beautymax-facial-pn",
+  "name": "Facial PN",
+  "full_title": "BeautyMax Facial PN",
+  "product_name": "BeautyMax Facial PN",
+  "category": "nad-pn",
+  "card_subtitle": "3 × 2,5 ml",
+  "related_tag": "Kolleksiya",
+  "kicker": "Üç şprisli qablaşdırma",
+  "subtitle": "",
+  "description": "BeautyMax Facial PN üç ədəd 2,5 ml-lik şprisdən ibarət qablaşdırmada təqdim olunur.",
+  "specs": [
+   [
+    "Qutunun tərkibi",
+    "3 × 2,5 ml"
+   ]
+  ],
+  "img_front": "/assets/facial-pn-front-20261116.webp",
+  "img_back": "/assets/facial-pn-back-20261116.webp",
+  "img_card": "/assets/facial-pn-transparent-20261116.webp",
+  "img_alt": "BeautyMax Facial PN qutusunun ön tərəfi.",
+  "use_title": "Facial PN məhsulunun formulası",
+  "use_text": "BeautyMax Facial PN-in qablaşdırması və texniki məlumatları bu səhifədə verilib.",
+  "why_title": "Düzgün məlumatla düzgün məhsulu tanıyın.",
+  "why_text": "İstifadə sahəsi və tətbiq üsulu ilə bağlı istehsalçının təsdiqlədiyi təlimatlara əməl edilməlidir.",
+  "brief_text": "",
+  "brief_facts": [],
+  "meta_title": "BeautyMax Facial PN | Məhsul Xüsusiyyətləri və Qablaşdırma",
+  "meta_description": "BeautyMax Facial PN-in qablaşdırmasına, texniki məlumatlarına və məhsul şəkillərinə baxın. Təchizat şərtləri üçün BeautyMax Azərbaycan ilə əlaqə saxlayın.",
+  "sort_order": 5,
+  "is_active": 1
  }
 ]

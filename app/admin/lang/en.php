@@ -459,4 +459,5 @@ return [
     'Картинки оформления сайта. Их можно использовать повторно. Удалить можно картинку, которая нигде не показывается: сначала поставьте на её место другую в «Текстах сайта» или в карточке товара.' => 'Pictures of the site design. You can reuse them. A picture can be removed once it is not shown anywhere: first put another picture in its place in “Site texts” or in the product card.',
     'Удалённые картинки оформления' => 'Removed design pictures',
     'Файлы остаются на сервере, потому что входят в код сайта. Картинку можно вернуть в медиатеку.' => 'The files stay on the server because they are part of the site code. A picture can be brought back to the media library.',
+    'Сессия истекла, поэтому изменения не сохранились. Войдите снова и повторите действие.' => 'Your session has expired, so the changes were not saved. Sign in again and repeat the action.',
 ];

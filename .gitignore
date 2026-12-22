@@ -6,6 +6,7 @@ storage/*.sqlite
 storage/*.sqlite-*
 storage/logs/*
 !storage/logs/.gitkeep
+storage/sessions/
 
 # Uploaded files
 public/uploads/products/*

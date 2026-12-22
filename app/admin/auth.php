@@ -10,6 +10,20 @@ function admin_session_start(): void
     }
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
+    // Sessions live in the site's own folder for the whole idle timeout. In the shared
+    // folder, hosting cleanup (cPanel deletes sessions idle for 24 minutes) logged editors
+    // out while they were filling in a form, and the form data was lost on submit.
+    $timeout = (int) $GLOBALS['config']['admin_idle_timeout'];
+    $dir = STORAGE_PATH . '/sessions';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    if (is_dir($dir) && is_writable($dir)) {
+        session_save_path($dir);
+        ini_set('session.gc_maxlifetime', (string) max(1440, $timeout));
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
+    }
     session_name('bm_admin');
     session_set_cookie_params([
         'lifetime' => 0,
@@ -20,7 +34,6 @@ function admin_session_start(): void
     ]);
     session_start();
 
-    $timeout = (int) $GLOBALS['config']['admin_idle_timeout'];
     if (isset($_SESSION['last_seen']) && time() - (int) $_SESSION['last_seen'] > $timeout) {
         admin_logout();
         session_start();

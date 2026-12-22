@@ -77,6 +77,13 @@ function admin_dispatch(string $section): void
         return;
     }
     if (!admin_user()) {
+        if (is_post()) {
+            // The session ended while a form was open: say so on the sign-in page.
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                session_start();
+            }
+            $_SESSION['login_notice'] = 'expired';
+        }
         admin_redirect('login');
     }
     if (is_post()) {
@@ -174,6 +181,10 @@ function admin_login(): void
     }
     $error = null;
     $email = '';
+    if (!is_post() && ($_SESSION['login_notice'] ?? '') === 'expired') {
+        $error = __('Сессия истекла, поэтому изменения не сохранились. Войдите снова и повторите действие.');
+    }
+    unset($_SESSION['login_notice']);
     if (is_post()) {
         csrf_check();
         $email = clean_str($_POST['email'] ?? '', 190);
@@ -225,7 +236,11 @@ function admin_products(): void
 function reserved_slugs(): array
 {
     $pages = array_map(fn($f) => basename($f, '.php'), glob(TEMPLATE_PATH . '/pages/*.php') ?: []);
-    return array_merge($pages, ['index', 'admin', 'api', 'assets', 'uploads', 'sitemap', 'robots', '404']);
+    foreach (page_slugs() as $slugs) {
+        array_push($pages, ...array_values($slugs));
+    }
+    $langs = array_keys(languages());
+    return array_merge($pages, $langs, ['index', 'admin', 'api', 'assets', 'uploads', 'sitemap', 'robots', '404']);
 }
 
 function slugify(string $text): string

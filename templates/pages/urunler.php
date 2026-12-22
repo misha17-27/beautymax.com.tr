@@ -30,63 +30,7 @@
       </div>
       <div class="filters" aria-label="<?= t('urunler.a02') ?>" role="group" data-filters hidden><?php partial('product-filters'); ?></div>
     </div>
-    <div class="product-grid"><article class="product-card" data-product-category="dolgular">
-  <a href="beautymax-fine" aria-label="<?= t('urunler.a03') ?>">
-    <div class="card-visual card-visual--fine">
-      <img src="<?= img_src('urunler.006', '/assets/fine-transparent-20261116.webp') ?>" alt="<?= t('urunler.007') ?>" loading="lazy" decoding="async">
-    </div>
-    <div class="card-content">
-      <div>
-        <h3><?= t('urunler.008') ?></h3>
-        <p><?= t('urunler.009') ?></p>
-      </div>
-      <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
-    </div>
-  </a>
-</article>
-<article class="product-card" data-product-category="dolgular">
-  <a href="beautymax-deep" aria-label="<?= t('urunler.a04') ?>">
-    <div class="card-visual card-visual--deep">
-      <img src="<?= img_src('urunler.010', '/assets/deep-transparent-20261116.webp') ?>" alt="<?= t('urunler.011') ?>" loading="lazy" decoding="async">
-    </div>
-    <div class="card-content">
-      <div>
-        <h3><?= t('urunler.012') ?></h3>
-        <p><?= t('urunler.013') ?></p>
-      </div>
-      <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
-    </div>
-  </a>
-</article>
-<article class="product-card" data-product-category="dolgular">
-  <a href="beautymax-sub-q" aria-label="<?= t('urunler.a05') ?>">
-    <div class="card-visual card-visual--sub-q">
-      <img src="<?= img_src('urunler.014', '/assets/sub-q-transparent-20261116.webp') ?>" alt="<?= t('urunler.015') ?>" loading="lazy" decoding="async">
-    </div>
-    <div class="card-content">
-      <div>
-        <h3><?= t('urunler.016') ?></h3>
-        <p><?= t('urunler.017') ?></p>
-      </div>
-      <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
-    </div>
-  </a>
-</article>
-<article class="product-card" data-product-category="nad-pn">
-  <a href="beautymax-nad-plus" aria-label="<?= t('urunler.a06') ?>">
-    <div class="card-visual card-visual--nad-plus">
-      <img src="<?= img_src('urunler.018', '/assets/nad-plus-transparent-20261116.webp') ?>" alt="<?= t('urunler.019') ?>" loading="lazy" decoding="async">
-    </div>
-    <div class="card-content">
-      <div>
-        <h3><?= t('urunler.020') ?></h3>
-        <p><?= t('urunler.021') ?></p>
-      </div>
-      <span class="card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span>
-    </div>
-  </a>
-</article>
-</div>
+    <div class="product-grid"><?php partial('product-grid'); ?></div>
   </div>
 </section></main>
   <?php partial('footer'); ?></body>

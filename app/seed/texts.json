@@ -221,6 +221,12 @@
   "tag": "span",
   "value": "WhatsApp"
  },
+ "layout.038": {
+  "g": "layout",
+  "type": "text",
+  "tag": "span",
+  "value": "Site by"
+ },
  "layout.a01": {
   "g": "layout",
   "type": "attr",
@@ -1155,7 +1161,7 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "Dermal doldurucu xətlərindən NAD+-a və məhsul kataloquna qədər: BeautyMax kolleksiyası ilə yaxından tanış olun."
+  "value": "Dermal doldurucu xətlərindən NAD+ və Facial PN-ə, məhsul kataloquna qədər: BeautyMax kolleksiyası ilə yaxından tanış olun."
  },
  "index.006": {
   "g": "index",
@@ -1263,7 +1269,7 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "BeautyMax məhsul çeşidini bir yerdə araşdırın. Dermal Doldurucu seriyası, NAD+ məhsulları üçün qablaşdırma şəkillərinə, təqdimatlarına və məhsul səhifələrinə daxil olun."
+  "value": "BeautyMax məhsul çeşidini bir yerdə araşdırın. Dermal doldurucu seriyası, NAD+ və Facial PN üçün qablaşdırma şəkillərinə, təqdimatlarına və məhsul səhifələrinə daxil olun."
  },
  "index.024": {
   "g": "index",
@@ -1383,7 +1389,7 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "Fine, Deep, Sub-Q və NAD+. BeautyMax məhsul ailəsini bir yerdə kəşf edin; məhsulların detallarını və texniki xüsusiyyətlərini araşdırın."
+  "value": "Fine, Deep, Sub-Q, NAD+ və Facial PN. BeautyMax məhsul ailəsini bir yerdə kəşf edin; məhsulların detallarını və texniki xüsusiyyətlərini araşdırın."
  },
  "index.044": {
   "g": "index",
@@ -1635,7 +1641,7 @@
   "g": "index",
   "type": "text",
   "tag": "p",
-  "value": "BeautyMax, BeautyMax Azərbaycan şirkətinin brendidir. Kolleksiyaya beş lidokain əsaslı dermal doldurucu variantı, eləcə də NAD+ daxildir."
+  "value": "BeautyMax, BeautyMax Azərbaycan şirkətinin brendidir. Kolleksiyaya lidokainli dermal doldurucular (Fine, Deep, Sub-Q), NAD+ və Facial PN daxildir."
  },
  "index.086": {
   "g": "index",
@@ -1797,7 +1803,7 @@
   "g": "index",
   "type": "attr",
   "tag": "[aria-label]",
-  "value": "BeautyMax dörd məhsuldan ibarət tam kolleksiya."
+  "value": "BeautyMax məhsullarının tam kolleksiyası."
  },
  "katalog.001": {
   "g": "katalog",
@@ -2837,102 +2843,6 @@
   "tag": "p",
   "value": "məhsul"
  },
- "urunler.006": {
-  "g": "urunler",
-  "type": "img",
-  "tag": "img",
-  "value": "/assets/fine-transparent-20261116.webp"
- },
- "urunler.007": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "img[alt]",
-  "value": "BeautyMax Fine qutusu"
- },
- "urunler.008": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "h3",
-  "value": "Fine"
- },
- "urunler.009": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "p",
-  "value": "Lidokain ilə · 1 ml"
- },
- "urunler.010": {
-  "g": "urunler",
-  "type": "img",
-  "tag": "img",
-  "value": "/assets/deep-transparent-20261116.webp"
- },
- "urunler.011": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "img[alt]",
-  "value": "BeautyMax Deep qutu"
- },
- "urunler.012": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "h3",
-  "value": "Deep"
- },
- "urunler.013": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "p",
-  "value": "Lidokain ilə · 1 ml"
- },
- "urunler.014": {
-  "g": "urunler",
-  "type": "img",
-  "tag": "img",
-  "value": "/assets/sub-q-transparent-20261116.webp"
- },
- "urunler.015": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "img[alt]",
-  "value": "BeautyMax Sub-Q qutusu"
- },
- "urunler.016": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "h3",
-  "value": "Sub-Q"
- },
- "urunler.017": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "p",
-  "value": "Lidokain ilə · 1 ml"
- },
- "urunler.018": {
-  "g": "urunler",
-  "type": "img",
-  "tag": "img",
-  "value": "/assets/nad-plus-transparent-20261116.webp"
- },
- "urunler.019": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "img[alt]",
-  "value": "BeautyMax NAD+ qutusu"
- },
- "urunler.020": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "h3",
-  "value": "NAD+"
- },
- "urunler.021": {
-  "g": "urunler",
-  "type": "text",
-  "tag": "p",
-  "value": "Gənclik Eliksiri · 2 flakon"
- },
  "urunler.a01": {
   "g": "urunler",
   "type": "attr",
@@ -2944,30 +2854,6 @@
   "type": "attr",
   "tag": "[aria-label]",
   "value": "Məhsul kateqoriyaları"
- },
- "urunler.a03": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "[aria-label]",
-  "value": "BeautyMax Fine məhsuluna baxın"
- },
- "urunler.a04": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "[aria-label]",
-  "value": "BeautyMax Deep məhsuluna baxın"
- },
- "urunler.a05": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "[aria-label]",
-  "value": "BeautyMax Sub-Q məhsuluna baxın"
- },
- "urunler.a06": {
-  "g": "urunler",
-  "type": "attr",
-  "tag": "[aria-label]",
-  "value": "BeautyMax NAD+ məhsuluna baxın"
  },
  "uzman-notlari.001": {
   "g": "uzman-notlari",
@@ -2985,7 +2871,7 @@
   "g": "products",
   "type": "text",
   "tag": "категория",
-  "value": "NAD+"
+  "value": "NAD+ və Facial PN"
  },
  "products.cat-baxim": {
   "g": "products",

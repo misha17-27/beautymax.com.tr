@@ -27,7 +27,7 @@
   "slug": "hakkimizda",
   "title": "About BeautyMax | A BNC Global Türkiye Brand",
   "meta_description": "BeautyMax is a brand of BNC Global Türkiye. Discover the BeautyMax product range, BNC Global Türkiye's corporate approach and communication channels.",
-  "content": "<section class=\"bm-full-hero\"><div class=\"container\"><p class=\"bm-eyebrow\">CORPORATE / BEAUTYMAX</p><h1>A strong brand. <em>A strong corporate foundation.</em></h1><p>BeautyMax is a product brand of BNC Global Türkiye. We bring together product diversity and corporate communication in the field of medical aesthetics.</p></div></section><section class=\"bm-section\"><div class=\"container bm-text-grid\"><div class=\"bm-white-panel\"><p class=\"bm-eyebrow\">BNC GLOBAL Türkiye</p><h2>A vision that began in Istanbul.</h2><p>According to its official corporate statement, BNC Global Türkiye was founded in Istanbul in 2020. The company's aim is to provide services in the aesthetics and beauty sector through innovative products and professional partnerships.</p><p>BeautyMax's corporate affiliation is a core component of its brand identity.</p></div><div class=\"bm-white-panel\"><p class=\"bm-eyebrow\">BEAUTYMAX COLLECTION</p><h2>Explore the product range.</h2><p>BeautyMax offers a range of products, including dermal fillers and NAD+. You can find technical and packaging information for all products in the catalogue.</p><p>Assessments regarding the use and supply of the products depend on the product classification and the judgement of qualified professionals.</p><a class=\"bm-outline-link\" href=\"urunler\" style=\"margin-top:22px\">View products <span class=\"bm-premium-arrow\" aria-hidden=\"true\"></span></a></div></div></section><section class=\"bm-section bm-bnc\"><div class=\"container bm-bnc-grid\"><div><p class=\"bm-eyebrow\">CORPORATE AFFILIATION</p><h2>BeautyMax is a <em>BNC Global Türkiye</em> brand.</h2><p>For detailed corporate information about the brand, you can visit the official BNC Global Türkiye website.</p><a class=\"button button-gold\" href=\"https://www.bncglobal.com.tr/hakkimizda/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"margin-top:26px\">Discover BNC Global <span class=\"bm-premium-arrow\" aria-hidden=\"true\"></span></a></div><div class=\"bm-bnc-identity\"><img src=\"/assets/beautymax-logo.webp\" alt=\"BeautyMax logo\"><small>A BNC Global Türkiye brand.</small></div></div></section>"
+  "content": "<section class=\"bm-full-hero\"><div class=\"container\"><p class=\"bm-eyebrow\">CORPORATE / BEAUTYMAX</p><h1>A strong brand. <em>A strong corporate foundation.</em></h1><p>BeautyMax is a product brand of BNC Global Türkiye. We bring together product diversity and corporate communication in the field of medical aesthetics.</p></div></section><section class=\"bm-section\"><div class=\"container bm-text-grid\"><div class=\"bm-white-panel\"><p class=\"bm-eyebrow\">BNC GLOBAL Türkiye</p><h2>A vision that began in Istanbul.</h2><p>According to its official corporate statement, BNC Global Türkiye was founded in Istanbul in 2020. The company's aim is to provide services in the aesthetics and beauty sector through innovative products and professional partnerships.</p><p>BeautyMax's corporate affiliation is a core component of its brand identity.</p></div><div class=\"bm-white-panel\"><p class=\"bm-eyebrow\">BEAUTYMAX COLLECTION</p><h2>Explore the product range.</h2><p>BeautyMax offers a range of products, including dermal fillers, NAD+ and Facial PN. You can find technical and packaging information for all products in the catalogue.</p><p>Assessments regarding the use and supply of the products depend on the product classification and the judgement of qualified professionals.</p><a class=\"bm-outline-link\" href=\"urunler\" style=\"margin-top:22px\">View products <span class=\"bm-premium-arrow\" aria-hidden=\"true\"></span></a></div></div></section><section class=\"bm-section bm-bnc\"><div class=\"container bm-bnc-grid\"><div><p class=\"bm-eyebrow\">CORPORATE AFFILIATION</p><h2>BeautyMax is a <em>BNC Global Türkiye</em> brand.</h2><p>For detailed corporate information about the brand, you can visit the official BNC Global Türkiye website.</p><a class=\"button button-gold\" href=\"https://www.bncglobal.com.tr/hakkimizda/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"margin-top:26px\">Discover BNC Global <span class=\"bm-premium-arrow\" aria-hidden=\"true\"></span></a></div><div class=\"bm-bnc-identity\"><img src=\"/assets/beautymax-logo.webp\" alt=\"BeautyMax logo\"><small>A BNC Global Türkiye brand.</small></div></div></section>"
  },
  {
   "slug": "iletisim",
@@ -38,7 +38,7 @@
  {
   "slug": "index",
   "title": "BeautyMax Azerbaijan | Dermal Fillers and Professional Products",
-  "meta_description": "BeautyMax Azerbaijan product catalogue: dermal filler series, NAD+. Discover the BeautyMax Azerbaijan brand and explore product information and supply options.",
+  "meta_description": "BeautyMax Azerbaijan product catalogue: dermal filler series, NAD+ and Facial PN. Discover the BeautyMax Azerbaijan brand and explore product information and supply options.",
   "content": null
  },
  {
@@ -61,8 +61,8 @@
  },
  {
   "slug": "urunler",
-  "title": "BeautyMax Products | Dermal Fillers and NAD+",
-  "meta_description": "Discover BeautyMax Fine, Deep, Sub-Q and NAD+. Review product ingredients, packaging and information from professional sources.",
+  "title": "BeautyMax Products | Dermal Fillers, NAD+ and Facial PN",
+  "meta_description": "Discover BeautyMax Fine, Deep, Sub-Q, NAD+ and Facial PN. Review product ingredients, packaging and information from professional sources.",
   "content": null
  },
  {

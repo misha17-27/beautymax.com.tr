@@ -174,6 +174,76 @@ function db_migrate(PDO $pdo): void
     if ($pdo->query("SELECT value FROM settings WHERE key = 'legal_az_2026'")->fetchColumn() === false) {
         db_migrate_legal_pages($pdo);
     }
+    // BeautyMax Facial PN added; About page and product lists corrected (once).
+    if ($pdo->query("SELECT value FROM settings WHERE key = 'content_2026_12'")->fetchColumn() === false) {
+        db_migrate_content_2026_12($pdo);
+    }
+}
+
+/**
+ * Adds BeautyMax Facial PN from app/seed (unless a product with that address already
+ * exists) and corrects texts saved in the database: the misplaced brand sentence on
+ * the About page and the product lists that now include Facial PN. Each fix replaces
+ * one exact phrase, so a text rewritten in the admin panel stays as it is.
+ */
+function db_migrate_content_2026_12(PDO $pdo): void
+{
+    $slug = 'beautymax-facial-pn';
+    $pdo->beginTransaction();
+    $st = $pdo->prepare('SELECT 1 FROM products WHERE slug = ?');
+    $st->execute([$slug]);
+    if (!$st->fetchColumn()) {
+        foreach (json_decode((string) @file_get_contents(APP_PATH . '/seed/products.json'), true) ?: [] as $p) {
+            if (($p['slug'] ?? '') !== $slug) {
+                continue;
+            }
+            $p['specs'] = json_encode($p['specs'], JSON_UNESCAPED_UNICODE);
+            $p['brief_facts'] = json_encode($p['brief_facts'], JSON_UNESCAPED_UNICODE);
+            $p['sort_order'] = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM products')->fetchColumn();
+            $id = product_save($p);
+            $tr = $pdo->prepare('INSERT OR IGNORE INTO product_translations(product_id, lang, data) VALUES(?,?,?)');
+            foreach (array_keys(languages()) as $lang) {
+                $fields = (json_decode((string) @file_get_contents(APP_PATH . "/seed/products.$lang.json"), true) ?: [])[$slug] ?? null;
+                if ($lang !== default_lang() && $fields) {
+                    $tr->execute([$id, $lang, json_encode($fields, JSON_UNESCAPED_UNICODE)]);
+                }
+            }
+        }
+    }
+    // [language, page, field, old phrase, new phrase] — the seed files already have the new text.
+    $fixes = [
+        ['az', 'hakkimizda', 'content', 'KORPORATİV / GÖZƏLLİK MAX', 'KORPORATİV / BEAUTYMAX'],
+        ['az', 'hakkimizda', 'content', '<p class="bm-eyebrow">BNC GLOBAL Türkiyə</p>', '<p class="bm-eyebrow">BNC GLOBAL TÜRKİYE</p>'],
+        ['az', 'hakkimizda', 'content', '<h2>GözəllikMaks, <em>BNC Qlobal Türkiyə</em> Bu, bir brenddir.</h2>', '<h2>BeautyMax — <em>BNC Global Türkiye</em> brendidir.</h2>'],
+        ['az', 'hakkimizda', 'content', 'BeautyMax dermal doldurucular və NAD+ da daxil olmaqla bir sıra məhsullar təklif edir.', 'BeautyMax dermal doldurucular, NAD+ və Facial PN daxil olmaqla bir sıra məhsullar təklif edir.'],
+        ['az', 'hakkimizda', 'title', 'BNC Global Türkiyə Brendi', 'BNC Global Türkiye brendi'],
+        ['az', 'hakkimizda', 'meta_description', 'BeautyMax, BNC Global Türkiyənin bir brendidir.', 'BeautyMax BNC Global Türkiye şirkətinin brendidir.'],
+        ['az', 'hakkimizda', 'meta_description', 'BNC Global Türkiyənin korporativ', 'BNC Global Türkiye-nin korporativ'],
+        ['az', 'katalog', 'title', 'İncə, Dərin və Alt-Q müqayisəsi', 'Fine, Deep və Sub-Q müqayisəsi'],
+        ['az', 'katalog', 'meta_description', 'spesifikasiyalarını türk dilində müqayisə edin.', 'spesifikasiyalarını müqayisə edin.'],
+        ['az', 'urunler', 'title', 'Dermal Doldurucular və NAD+', 'Dermal Doldurucular, NAD+ və Facial PN'],
+        ['az', 'urunler', 'meta_description', 'Fine, Deep, Sub-Q və NAD+ məhsullarını', 'Fine, Deep, Sub-Q, NAD+ və Facial PN məhsullarını'],
+        ['az', 'index', 'meta_description', 'dermal doldurucu seriyası, NAD+.', 'dermal doldurucu seriyası, NAD+ və Facial PN.'],
+        ['ru', 'hakkimizda', 'content', 'дермальные филлеры и NAD+', 'дермальные филлеры, NAD+ и Facial PN'],
+        ['ru', 'urunler', 'title', 'Дермальные филлеры и NAD+', 'Дермальные филлеры, NAD+ и Facial PN'],
+        ['ru', 'urunler', 'meta_description', 'Fine, Deep, Sub-Q и NAD+', 'Fine, Deep, Sub-Q, NAD+ и Facial PN'],
+        ['ru', 'index', 'meta_description', 'линейка дермальных филлеров, NAD+.', 'линейка дермальных филлеров, NAD+ и Facial PN.'],
+        ['en', 'hakkimizda', 'content', 'including dermal fillers and NAD+', 'including dermal fillers, NAD+ and Facial PN'],
+        ['en', 'urunler', 'title', 'Dermal Fillers and NAD+', 'Dermal Fillers, NAD+ and Facial PN'],
+        ['en', 'urunler', 'meta_description', 'Fine, Deep, Sub-Q and NAD+', 'Fine, Deep, Sub-Q, NAD+ and Facial PN'],
+        ['en', 'index', 'meta_description', 'dermal filler series, NAD+.', 'dermal filler series, NAD+ and Facial PN.'],
+    ];
+    foreach ($fixes as [$lang, $page, $field, $old, $new]) {
+        if ($lang === default_lang()) {
+            $pdo->prepare("UPDATE pages SET $field = REPLACE($field, ?, ?), updated_at = CURRENT_TIMESTAMP WHERE slug = ? AND instr($field, ?) > 0")
+                ->execute([$old, $new, $page, $old]);
+        } else {
+            $pdo->prepare("UPDATE page_translations SET $field = REPLACE($field, ?, ?), updated_at = CURRENT_TIMESTAMP WHERE slug = ? AND lang = ? AND instr($field, ?) > 0")
+                ->execute([$old, $new, $page, $lang, $old]);
+        }
+    }
+    $pdo->prepare("INSERT OR REPLACE INTO settings(key, value) VALUES('content_2026_12', '1')")->execute();
+    $pdo->commit();
 }
 
 /**

@@ -459,4 +459,5 @@ return [
     'Картинки оформления сайта. Их можно использовать повторно. Удалить можно картинку, которая нигде не показывается: сначала поставьте на её место другую в «Текстах сайта» или в карточке товара.' => 'Sayt dizaynının şəkilləri. Onlardan təkrar istifadə etmək olar. Heç yerdə göstərilməyən şəkli silmək olar: əvvəlcə onun yerinə «Sayt mətnləri»ndə və ya məhsul kartında başqa şəkil qoyun.',
     'Удалённые картинки оформления' => 'Silinmiş dizayn şəkilləri',
     'Файлы остаются на сервере, потому что входят в код сайта. Картинку можно вернуть в медиатеку.' => 'Fayllar serverdə qalır, çünki saytın kodunun bir hissəsidir. Şəkli media kitabxanasına qaytarmaq olar.',
+    'Сессия истекла, поэтому изменения не сохранились. Войдите снова и повторите действие.' => 'Sessiyanın vaxtı bitdi, ona görə dəyişikliklər saxlanılmadı. Yenidən daxil olun və əməliyyatı təkrarlayın.',
 ];

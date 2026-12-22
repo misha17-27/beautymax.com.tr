@@ -15,10 +15,10 @@ function site_dispatch(string $path): void
         $path = $m[2];
     } elseif (preg_match('#^/az(?:/(.*))?$#', $path, $m)) {
         // Old URLs of the original site lived under /az/ — keep their SEO value.
-        redirect_permanent(clean_path('/' . ($m[1] ?? '')));
+        redirect_permanent(lang_url(clean_path('/' . ($m[1] ?? ''))));
     }
-    // Pages have clean addresses (/urunler). Old ones — /urunler.html, /index.html,
-    // /urunler/ — answer with a permanent redirect so links and rankings carry over.
+    // Pages have clean addresses (/mehsullar). Old ones — /urunler.html, /index.html,
+    // /mehsullar/ — answer with a permanent redirect so links and rankings carry over.
     if ($path !== '/' && clean_path($path) !== $path) {
         redirect_permanent(lang_url(clean_path($path)));
     }
@@ -48,8 +48,14 @@ function site_dispatch(string $path): void
             render('product.php', ['product' => $product, 'current_slug' => 'urunler']);
             return;
         }
-        if (is_file(TEMPLATE_PATH . "/pages/$slug.php") && $slug !== 'index') {
-            show_page($slug);
+        $key = page_key($slug);
+        if ($key !== null && is_file(TEMPLATE_PATH . "/pages/$key.php")) {
+            if (page_slug($key) !== $slug) {
+                // The old Turkish address (/urunler) or another language's (/products on
+                // the Azerbaijani site): send to this language's address.
+                redirect_permanent(lang_url('/' . $key));
+            }
+            show_page($key);
             return;
         }
     }
@@ -108,7 +114,7 @@ function sitemap(): void
         foreach (array_keys(languages()) as $code) {
             $alternates .= '<xhtml:link rel="alternate" hreflang="' . $code . '" href="' . e(site_url(lang_url($path, $code))) . '"/>';
         }
-        $alternates .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . e(site_url($path)) . '"/>';
+        $alternates .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . e(site_url(lang_url($path, default_lang()))) . '"/>';
         foreach (array_keys(languages()) as $code) {
             echo '  <url><loc>' . e(site_url(lang_url($path, $code))) . '</loc><lastmod>' . e(substr((string) $mod, 0, 10))
                 . '</lastmod><priority>' . $prio . '</priority>' . $alternates . "</url>\n";
